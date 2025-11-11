@@ -1,5 +1,9 @@
+import 'dart:developer';
+
 import 'package:eazifly_student/presentation/view/layout/my_account/student_management_view/lecture_history_view/widgets/lecture_report_modal_sheet.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
+
+import '../../../../../../controller/lecture/lecture_cubit.dart';
 
 class LectureHistoryDetails extends StatelessWidget {
   final String title;
@@ -7,7 +11,10 @@ class LectureHistoryDetails extends StatelessWidget {
   final String sessionDate;
   final String sessionTime;
   final String sessionDuration;
-  final int index;
+  final LectureCubit cubit;
+  final int sessionId;
+
+  // final int index;
 
   const LectureHistoryDetails({
     super.key,
@@ -16,7 +23,9 @@ class LectureHistoryDetails extends StatelessWidget {
     required this.sessionDate,
     required this.sessionTime,
     required this.sessionDuration,
-    required this.index,
+    required this.cubit,
+    required this.sessionId,
+    // required this.index,
   });
 
   @override
@@ -73,17 +82,33 @@ class LectureHistoryDetails extends StatelessWidget {
                       width: 60.w,
                       text: status,
                     ),
-                    // SessionStatusArea(
-                    //   status: status,
-                    // )
                   ],
                 ),
               ),
-              const Spacer(),
-              InkWell(
-                onTap: () => lectureReportModelSheet(context, index),
-                child: SvgPicture.asset(Assets.iconsHorizontalDots),
-              ),
+              if (status == "finished") const Spacer(),
+              if (status == "finished")
+                InkWell(
+                  onTap: () {
+                    log("session id is $sessionId");
+                    int reportIndex =
+                        cubit.getUserReportsEntity?.data?.indexWhere((element) {
+                          log("session id is ${element.meetingSessionId}");
+                          return int.tryParse(element.meetingSessionId ?? "") ==
+                              sessionId;
+                        }) ??
+                        0;
+                    log("session id is $reportIndex");
+                    if (reportIndex == -1) {
+                      delightfulToast(
+                        message: "تقرير المحاضرة غير متوفر",
+                        context: context,
+                      );
+                      return;
+                    }
+                    lectureReportModelSheet(context, reportIndex);
+                  },
+                  child: SvgPicture.asset(Assets.iconsHorizontalDots),
+                ),
             ],
           ),
           const CustomHorizontalDivider(),

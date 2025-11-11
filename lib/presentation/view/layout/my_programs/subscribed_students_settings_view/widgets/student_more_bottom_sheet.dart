@@ -1,5 +1,8 @@
+import 'dart:developer';
+
 import 'package:eazifly_student/presentation/controller/account_data/update_child_profile_controller/updatechildprofile_cubit.dart';
 import 'package:eazifly_student/presentation/controller/my_programs/myprograms_cubit.dart';
+import 'package:eazifly_student/presentation/view/layout/home_page/home_page.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 Future<dynamic> studentMoreBottomSheet(
@@ -43,11 +46,22 @@ Future<dynamic> studentMoreBottomSheet(
             ),
           ),
           InkWell(
-            onTap: () => Navigator.pushNamed(
-              arguments: {"userId": userId, "fromSettings": true},
-              context,
-              RoutePaths.updateChildProfile,
-            ),
+            onTap: () {
+              bool isParent = loginData?.parentId == null;
+              log("$isParent");
+              log("parent id ${loginData?.parentId}");
+
+              log("$userId");
+              // if (isParent) {
+                Navigator.pushNamed(
+                  arguments: {"userId": userId, "fromSettings": true},
+                  context,
+                  RoutePaths.updateChildProfile,
+                );
+              // } else {
+              //   delightfulToast(message: "ليس لديك صلاحيات", context: context);
+              // }
+            },
             child: SizedBox(
               height: 45.h,
               child: Text(

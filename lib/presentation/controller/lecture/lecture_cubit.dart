@@ -1081,7 +1081,10 @@ class LectureCubit extends Cubit<LectureState> {
 
   PageController studentPageViewController = PageController();
 
-  Future<void> getReportQuestions({required int index}) async {
+  Future<void> getReportQuestions({
+    required int index,
+    required BuildContext context,
+  }) async {
     log(
       "this is report maker ${int.tryParse(getUserReportsEntity?.data?[index].reportMakerId ?? "") ?? 0}",
     );
@@ -1090,14 +1093,23 @@ class LectureCubit extends Cubit<LectureState> {
     );
     getReportQuestionsLoader = true;
     emit(GetReportQuestionsLoadingState());
+    int meetingSessionId =
+        int.tryParse(
+          getUserReportsEntity?.data?[index].meetingSessionId ?? "0",
+        ) ??
+        0;
+    if (meetingSessionId == 0 || meetingSessionId == -1) {
+      delightfulToast(message: "المحاضرة لم تعد متوفرة", context: context);
+      getReportQuestionsLoader = false;
+      emit(
+        GetReportQuestionsErrorState(errorMessage: "المحاضرة لم تعد متوفرة"),
+      );
+      return;
+    }
 
     final result = await getReportQuestionsUsecase.call(
       parameter: GetQuizQuestionsParameters(
-        meetingSessionId:
-            int.tryParse(
-              getUserReportsEntity?.data?[index].meetingSessionId ?? "0",
-            ) ??
-            0,
+        meetingSessionId: meetingSessionId,
         reportForId:
             int.tryParse(
               getUserReportsEntity?.data?[index].reportForId ?? "0",
@@ -1117,12 +1129,13 @@ class LectureCubit extends Cubit<LectureState> {
     result.fold(
       (failure) {
         getReportQuestionsLoader = false;
+        delightfulToast(message: failure.message, context: context);
         emit(GetReportQuestionsErrorState(errorMessage: failure.message));
       },
       (data) {
         getReportQuestionsLoader = false;
         reportQuestionsEntity = data;
-        log("${data.data?[0].program}");
+        log("${data.data?.first.program}");
         log(
           "${int.tryParse(getUserReportsEntity?.data?[index].reportMakerId ?? "") ?? 0}",
         );

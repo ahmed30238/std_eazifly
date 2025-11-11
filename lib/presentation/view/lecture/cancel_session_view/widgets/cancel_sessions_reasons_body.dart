@@ -2,8 +2,8 @@ import 'package:eazifly_student/presentation/controller/cancel_session_controlle
 import 'package:eazifly_student/presentation/view/lecture/cancel_session_view/widgets/texted_checkbox_loader.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
-class CacnelSessionsReasonsBody extends StatelessWidget {
-  const CacnelSessionsReasonsBody({super.key});
+class CancelSessionsReasonsBody extends StatelessWidget {
+  const CancelSessionsReasonsBody({super.key});
 
   @override
   Widget build(BuildContext context) {

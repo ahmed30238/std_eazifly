@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:eazifly_student/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly_student/presentation/controller/my_programs/myprograms_cubit.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/student_management_view/lecture_history_view/widgets/lecture_history_details.dart';
+import 'package:eazifly_student/presentation/view/layout/my_account/student_management_view/lecture_history_view/widgets/program_details_card.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 class LectureHistoryView extends StatefulWidget {
@@ -48,101 +49,11 @@ class _LectureHistoryViewState extends State<LectureHistoryView> {
         children: [
           16.ph,
           // Program Details Container with Loading State
-          BlocBuilder(
-            bloc: myProgramsCubit,
-            builder: (context, state) {
-              bool isLoadingProgramDetails =
-                  myProgramsCubit.getAssignedChildrenLoader ||
-                  myProgramsCubit.getAssignedChildrenToProgramEntity?.data ==
-                      null;
-
-              return Container(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                height: 74.h,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  borderRadius: 12.cr,
-                  color: MainColors.inputFill,
-                ),
-                child: isLoadingProgramDetails
-                    ? const Center(child: CircularProgressIndicator.adaptive())
-                    : Row(
-                        children: [
-                          Padding(
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                            child: SizedBox(
-                              width: 216.w,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    "إسم البرنامج",
-                                    style: MainTextStyle.boldTextStyle(
-                                      fontSize: 11,
-                                      color: MainColors.onSurfaceSecondary,
-                                    ),
-                                  ),
-                                  10.5.ph,
-                                  Text(
-                                    lectureCubit
-                                            .showProgramDetailsEntity
-                                            ?.data
-                                            ?.title ??
-                                        "no title",
-                                    style: MainTextStyle.boldTextStyle(
-                                      fontSize: 12,
-                                      color: MainColors.onSecondary,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          20.pw,
-                          BlocBuilder(
-                            bloc: myProgramsCubit,
-                            builder: (context, state) {
-                              String? expireDate = myProgramsCubit
-                                  .getAssignedChildrenToProgramEntity
-                                  ?.data?[lectureCubit.currentUserIndex]
-                                  .expireDate
-                                  .toString();
-
-                              return Padding(
-                                padding: EdgeInsets.symmetric(vertical: 13.5.h),
-                                child: SizedBox(
-                                  height: 50.h,
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        "موعد تجديد الإشتراك",
-                                        style: MainTextStyle.boldTextStyle(
-                                          fontSize: 11,
-                                          color: MainColors.onSurfaceSecondary,
-                                        ),
-                                      ),
-                                      4.ph,
-                                      TextedContainer(
-                                        width: 85.w,
-                                        height: 26.h,
-                                        text:
-                                            expireDate?.substring(0, 10) ?? "",
-                                        containerColor: MainColors.onError,
-                                        textColor: MainColors.error,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ],
-                      ),
-              );
-            },
+          ProgramDetailsCard(
+            myProgramsCubit: myProgramsCubit,
+            lectureCubit: lectureCubit,
           ),
+
           16.ph,
           // Sessions Container with Loading State
           Container(
@@ -210,8 +121,9 @@ class _LectureHistoryViewState extends State<LectureHistoryView> {
                         itemBuilder: (context, index) {
                           var session = sessions[index];
                           return LectureHistoryDetails(
+                            sessionId: session.id ?? 0,
+                            cubit: lectureCubit,
                             title: session.programTitle ?? "",
-                            index: index,
                             sessionDate:
                                 session.sessionDatetime
                                     ?.toIso8601String()

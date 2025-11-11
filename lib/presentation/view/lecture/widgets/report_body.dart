@@ -43,7 +43,6 @@ class ReportBody extends StatelessWidget {
   }
 }
 
-// دالة لتنسيق التاريخ والوقت بنظام AM/PM
 String formatDateWithAmPm(String? dateString) {
   if (dateString == null || dateString.isEmpty) {
     return "غير محدد";
@@ -52,15 +51,12 @@ String formatDateWithAmPm(String? dateString) {
   try {
     DateTime date = DateTime.parse(dateString);
 
-    // تنسيق التاريخ
     String formattedDate = DateFormat('dd-MM-yyyy').format(date);
 
-    // تنسيق الوقت بنظام AM/PM
     String formattedTime = DateFormat('hh:mm a').format(date);
 
     return "$formattedDate في $formattedTime";
   } catch (e) {
-    // إذا فشل parsing التاريخ، أرجع النص كما هو
     return dateString;
   }
 }

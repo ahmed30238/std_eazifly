@@ -11,11 +11,11 @@ Future<dynamic> lectureReportModelSheet(BuildContext context, int index) {
         padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 24.h),
         child: InkWell(
           onTap: () {
-            //   Navigator.pushNamed(
-            //   arguments: index,
-            //   context,
-            //   RoutePaths.lectureReportView,
-            // );
+              Navigator.pushNamed(
+              arguments: index,
+              context,
+              RoutePaths.lectureReportView,
+            );
           },
           child: Container(
             padding: EdgeInsets.symmetric(vertical: 12.h),

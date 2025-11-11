@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class TitledFormFieldItem extends StatelessWidget {
+  final bool absorbing;
   final String titleText;
   final int? maxLines;
   final Color? enTextColor;
@@ -26,6 +27,7 @@ class TitledFormFieldItem extends StatelessWidget {
   final Widget? suffIcon;
   const TitledFormFieldItem({
     this.controller,
+    this.absorbing = false,
     super.key,
     this.enabled,
     this.verticalSpace,
@@ -83,6 +85,7 @@ class TitledFormFieldItem extends StatelessWidget {
         SizedBox(
           // height: formFieldheight ?? 44.h,
           child: CustomTextFormField(
+            absorbing: absorbing,
             isSecured: isPassword,
             keyboardType: keyboardType,
             enabledBorder: enabledBorder,

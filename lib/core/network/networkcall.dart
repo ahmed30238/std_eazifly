@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:eazifly_student/core/network/api_constances.dart';
+import 'package:eazifly_student/core/network/dio_interceptors/retry_interceptor.dart';
 import 'package:eazifly_student/core/network/handle_token.dart';
 import 'package:eazifly_student/core/routes/paths.dart';
 import 'package:eazifly_student/core/routes/router.dart';
@@ -15,7 +16,10 @@ class NetworkCall {
   final Dio _dio = Dio();
 
   NetworkCall._() {
-    _dio.interceptors.add(RequestsInspectorInterceptor());
+    _dio.interceptors.addAll([
+      RequestsInspectorInterceptor(),
+      RetryInterceptor(dio: _dio),
+    ]);
   }
 
   static final _instance = NetworkCall._();

@@ -113,7 +113,7 @@ class CustomElevatedButton extends StatelessWidget {
   final double? radius;
   final Widget? child;
   final double? textSize;
-  final Function() onPressed;
+  final Function()? onPressed;
   final Color? color;
   final Color? textColor;
   final Color? borderColor;

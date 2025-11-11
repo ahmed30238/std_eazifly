@@ -5,6 +5,7 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 
 class LectureReportView extends StatefulWidget {
   final int index;
+
   const LectureReportView({super.key, required this.index});
 
   @override
@@ -18,7 +19,7 @@ class _LectureReportViewState extends State<LectureReportView> {
   void initState() {
     cubit = context.read<LectureCubit>();
     super.initState();
-    cubit.getReportQuestions(index: widget.index);
+    cubit.getReportQuestions(index: widget.index, context: context);
   }
 
   @override
@@ -83,7 +84,7 @@ class _LectureReportViewState extends State<LectureReportView> {
                         "حدث خطأ في تحميل البيانات",
                         style: MainTextStyle.mediumTextStyle(
                           fontSize: 14,
-                          color: MainColors.onError,
+                          color: MainColors.error,
                         ),
                       ),
                     ),

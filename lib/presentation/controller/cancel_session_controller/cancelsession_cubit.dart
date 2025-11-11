@@ -115,7 +115,7 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
   }
 
   List<Widget> bodies = [
-    const CacnelSessionsReasonsBody(),
+    const CancelSessionsReasonsBody(),
     const ChooseNewDatesOptionsBody(),
     // const SpecifyNewDatesBody(),
     // const ChooseProperLecturerBody(),

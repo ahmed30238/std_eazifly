@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTextFormField extends StatelessWidget {
+  final bool absorbing;
   final Widget? prefixIconWidget;
   final String hintText;
   final String? suffixText;
@@ -37,6 +38,7 @@ class CustomTextFormField extends StatelessWidget {
 
   const CustomTextFormField({
     required this.hintText,
+    this.absorbing = false,
     this.suffixText,
     this.isDense,
     this.borderRadius,
@@ -69,76 +71,79 @@ class CustomTextFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      initialValue: initialValue,
-      focusNode: focusNode,
-      inputFormatters: inputFormatter,
-      onFieldSubmitted: onFieldSubmitted,
-      maxLines: maxLines,
-      minLines: minLines,
-      validator: validator,
-      obscureText: isSecured ?? false,
-      controller: controller,
-      keyboardType: keyboardType,
-      decoration: InputDecoration(
-        isDense: isDense,
-        hintText: hintText,
-        hintStyle: MainTextStyle.boldTextStyle(
-          fontSize: 12,
-          color: MainColors.onSurfaceVariant,
-        ),
-        suffixText: suffixText ?? "",
-        suffixStyle: MainTextStyle.boldTextStyle(
-          fontSize: 12,
-          color: MainColors.onSurfaceVariant,
-        ),
-        prefixText: prefixText ?? "",
-        prefixStyle: MainTextStyle.boldTextStyle(
-          fontSize: 12,
-          color: MainColors.onSurfaceVariant,
-        ),
-        suffixIconConstraints: BoxConstraints(minHeight: 2.h, minWidth: 2.w),
-        prefixIconConstraints: BoxConstraints(minHeight: 2.h, minWidth: 2.w),
-        disabledBorder:
-            disabledBorder ??
-            OutlineInputBorder(
-              borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
-              borderRadius: 12.cr,
-            ),
-        prefixIcon: prefixIconWidget,
-        suffixIcon:
-            suffixIconWidget ??
-            (suffixIcon != null
-                ? IconButton(icon: Icon(suffixIcon), onPressed: onSuffixPressed)
-                : null),
-        contentPadding: EdgeInsets.symmetric(
-          vertical: vPadding ?? 16.h,
-          horizontal: 9.w,
-        ),
-        enabledBorder:
-            enabledBorder ??
-            OutlineInputBorder(
-              borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
-              borderRadius: borderRadius ?? 12.cr,
-            ),
-        enabled: enabled ?? true,
-        filled: filled ?? true,
-        fillColor: filledColor ?? MainColors.inputFill,
-        border:
-            border ??
-            OutlineInputBorder(
-              borderSide: BorderSide(width: 1.5.w),
-              borderRadius: borderRadius ?? 12.cr,
-            ),
-        focusedBorder:
-            focusedBorder ??
-            OutlineInputBorder(
-              borderSide: BorderSide(
-                width: 1.5.w,
-                color: borderColor ?? MainColors.surfaceVariant,
+    return AbsorbPointer(
+      absorbing: absorbing,
+      child: TextFormField(
+        initialValue: initialValue,
+        focusNode: focusNode,
+        inputFormatters: inputFormatter,
+        onFieldSubmitted: onFieldSubmitted,
+        maxLines: maxLines,
+        minLines: minLines,
+        validator: validator,
+        obscureText: isSecured ?? false,
+        controller: controller,
+        keyboardType: keyboardType,
+        decoration: InputDecoration(
+          isDense: isDense,
+          hintText: hintText,
+          hintStyle: MainTextStyle.boldTextStyle(
+            fontSize: 12,
+            color: MainColors.onSurfaceVariant,
+          ),
+          suffixText: suffixText ?? "",
+          suffixStyle: MainTextStyle.boldTextStyle(
+            fontSize: 12,
+            color: MainColors.onSurfaceVariant,
+          ),
+          prefixText: prefixText ?? "",
+          prefixStyle: MainTextStyle.boldTextStyle(
+            fontSize: 12,
+            color: MainColors.onSurfaceVariant,
+          ),
+          suffixIconConstraints: BoxConstraints(minHeight: 2.h, minWidth: 2.w),
+          prefixIconConstraints: BoxConstraints(minHeight: 2.h, minWidth: 2.w),
+          disabledBorder:
+              disabledBorder ??
+              OutlineInputBorder(
+                borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
+                borderRadius: 12.cr,
               ),
-              borderRadius: borderRadius ?? 12.cr,
-            ),
+          prefixIcon: prefixIconWidget,
+          suffixIcon:
+              suffixIconWidget ??
+              (suffixIcon != null
+                  ? IconButton(icon: Icon(suffixIcon), onPressed: onSuffixPressed)
+                  : null),
+          contentPadding: EdgeInsets.symmetric(
+            vertical: vPadding ?? 16.h,
+            horizontal: 9.w,
+          ),
+          enabledBorder:
+              enabledBorder ??
+              OutlineInputBorder(
+                borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
+                borderRadius: borderRadius ?? 12.cr,
+              ),
+          enabled: enabled ?? true,
+          filled: filled ?? true,
+          fillColor: filledColor ?? MainColors.inputFill,
+          border:
+              border ??
+              OutlineInputBorder(
+                borderSide: BorderSide(width: 1.5.w),
+                borderRadius: borderRadius ?? 12.cr,
+              ),
+          focusedBorder:
+              focusedBorder ??
+              OutlineInputBorder(
+                borderSide: BorderSide(
+                  width: 1.5.w,
+                  color: borderColor ?? MainColors.surfaceVariant,
+                ),
+                borderRadius: borderRadius ?? 12.cr,
+              ),
+        ),
       ),
     );
   }

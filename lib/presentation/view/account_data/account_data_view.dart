@@ -79,7 +79,7 @@ class _AccountDataState extends State<AccountData> {
                 ),
                 32.ph,
                 TitledFormFieldItem(
-                  enabled: false,
+                  absorbing: true,
                   iconWidget: 0.ph,
                   controller: TextEditingController(
                     text: "${loginData?.userName}",
@@ -90,7 +90,7 @@ class _AccountDataState extends State<AccountData> {
                 16.ph,
                 TitledFormFieldItem(
                   iconWidget: 0.ph,
-                  enabled: false,
+                  absorbing: true,
                   titleText: lang.phoneNumber,
                   formfieldHintText: "",
                   controller: TextEditingController(
@@ -100,7 +100,7 @@ class _AccountDataState extends State<AccountData> {
                 ),
                 16.ph,
                 TitledFormFieldItem(
-                  enabled: false,
+                  absorbing: true,
                   titleText: lang.email,
                   formfieldHintText: "",
                   formfieldEnText: "${loginData?.email}",
@@ -109,16 +109,7 @@ class _AccountDataState extends State<AccountData> {
                     color: MainColors.secondaryDark,
                   ),
                 ),
-                // 16.ph,
-                // const TitledFormFieldItem(
-                //   enabled: false,
-                //   titleText: "كلمة المرور",
-                //   iconWidget: Icon(
-                //     Icons.done_all_outlined,
-                //     color: MainColors.blueMoreTextColor,
-                //   ),
-                //   formfieldHintText: "Ahmed@gmail.com",
-                // ),
+
                 32.ph,
                 GestureDetector(
                   onTap: () {
@@ -139,7 +130,6 @@ class _AccountDataState extends State<AccountData> {
                                   onPressed: cubit.deleteAccountLoader
                                       ? () {}
                                       : () async {
-                                          // هنا يمكنك إضافة منطق حذف الحساب
                                           await cubit.deleteAccount(context);
                                         },
                                   child: cubit.deleteAccountLoader
