@@ -24,6 +24,7 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
     hide InitTabBarControllerState, TypeControllerIndexState;
 
 import '../../../data/models/order_and_subscribe/get_plan_with_details_model.dart';
+import '../global_cubit/subscription_plan_cubit.dart';
 
 class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
   ProgramSubscriptionPlanCubit({
@@ -442,7 +443,6 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
 
     try {
       String? imagePath;
-      // إذا كان في صورة جديدة
       if (images.isNotEmpty) {
         final File file = images[0];
 
@@ -472,6 +472,7 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
       result.fold(
         (l) {
           createOrderLoader = false;
+          delightfulToast(message: l.message, context: context);
           emit(CreateOrderErrorState(errorMessage: l.message));
         },
         (r) {
@@ -548,4 +549,7 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
     controller?.dispose();
     return super.close();
   }
+
+  @override
+  FilterPlansEntity? get filterPlan => filterPlansEntity;
 }

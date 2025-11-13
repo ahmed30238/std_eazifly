@@ -5,6 +5,8 @@ import 'package:eazifly_student/presentation/controller/add_to_library_package_d
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/confirm_payment_view/confirm_payment_view.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
+import '../../my_account/subscriptions_management_view/confirm_payment_view/widgets/helper_methods.dart';
+
 class ConfirmLibraryPaymentView extends StatefulWidget {
   final int methodId;
   const ConfirmLibraryPaymentView({super.key, required this.methodId});
@@ -332,7 +334,7 @@ class ProgramDetailsItem extends StatelessWidget {
                   textStyle ??
                   MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.borderPrimary,
+                    color: MainColors.primary,
                   ),
             ),
             Text(
@@ -341,7 +343,7 @@ class ProgramDetailsItem extends StatelessWidget {
                   textStyle ??
                   MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.borderPrimary,
+                    color: MainColors.primary,
                   ),
             ),
           ],

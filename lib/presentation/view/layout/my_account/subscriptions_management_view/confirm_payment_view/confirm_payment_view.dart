@@ -3,7 +3,10 @@ import 'dart:developer';
 import 'package:eazifly_student/data/models/order_and_subscribe/filter_plans_model.dart';
 import 'package:eazifly_student/data/models/order_and_subscribe/get_plan_with_details_model.dart';
 import 'package:eazifly_student/presentation/controller/program_subscription_plan/programsubscriptionplan_cubit.dart';
+import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/confirm_payment_view/widgets/helper_methods.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
+
+import '../../../library/payment/library_confirm_payment_view.dart';
 
 class ConfirmPaymentView extends StatefulWidget {
   final int methodId;
@@ -101,40 +104,44 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
                       orderData?.discountPrice ??
                       filteredOrderData?.discountPrice ??
                       "";
+
                   double priceValue = double.tryParse(price) ?? 0.0;
                   double discountPriceValue =
                       double.tryParse(discountPrice) ?? 0.0;
-                  double discountValue = priceValue - discountPriceValue;
+                  double discountAmount = priceValue - discountPriceValue;
+
+                  int studentCount =
+                      programsubscriptionplanCubit
+                          .studentNumberController
+                          .text
+                          .isEmpty
+                      ? programsubscriptionplanCubit.studentCount
+                      : int.tryParse(
+                              programsubscriptionplanCubit
+                                  .studentNumberController
+                                  .text,
+                            ) ??
+                            1;
 
                   return ProgramDetailsItem(
                     title: cashDetailsTitles[index],
-                    value: index == 0
-                        ? price
-                        : index == 1
-                        ? discountValue.toInt().toString()
-                        : () {
-                            String? discount =
-                                orderData?.discountPrice ??
-                                filteredOrderData?.discountPrice;
-                            if (discount != null && discount.isNotEmpty) {
-                              int parsedValue = int.tryParse(discount) ?? 0;
-                              int studentCount =
-                                  programsubscriptionplanCubit
-                                      .studentNumberController
-                                      .text
-                                      .isEmpty
-                                  ? programsubscriptionplanCubit.studentCount
-                                  : int.tryParse(
-                                          programsubscriptionplanCubit
-                                              .studentNumberController
-                                              .text,
-                                        ) ??
-                                        1;
-
-                              return (parsedValue * studentCount).toString();
-                            }
-                            return "0";
-                          }(),
+                    value: () {
+                      switch (index) {
+                        case 0:
+                          return price.isNotEmpty ? price : "0";
+                        case 1:
+                          return discountAmount.toInt().toString();
+                        case 2:
+                          if (discountPrice.isNotEmpty) {
+                            return (discountPriceValue * studentCount)
+                                .toInt()
+                                .toString();
+                          }
+                          return (priceValue * studentCount).toInt().toString();
+                        default:
+                          return "0";
+                      }
+                    }(),
                     textStyle: index == 2
                         ? MainTextStyle.boldTextStyle(
                             fontSize: 15,
@@ -156,95 +163,101 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
             ),
           ),
           8.ph,
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
-            height: 82.h,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: 12.cr,
-              color: MainColors.inputFill,
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 24.w,
-                  height: 24.h,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: MainColors.primary,
-                  ),
-                  child: Center(
-                    child: Text(
-                      "1",
-                      style: MainTextStyle.boldTextStyle(
-                        fontSize: 12,
-                        color: Colors.white,
+          BlocBuilder(
+            bloc: programsubscriptionplanCubit,
+            builder: (context, state) {
+              return Container(
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
+                height: 82.h,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: 12.cr,
+                  color: MainColors.inputFill,
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 24.w,
+                      height: 24.h,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: MainColors.primary,
+                      ),
+                      child: Center(
+                        child: Text(
+                          "1",
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 12,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                ),
-                16.pw,
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
-                        getPaymentInstructionText(
-                          currency: orderData?.currency ?? "ج.م",
-                          programsubscriptionplanCubit
-                              .getPaymentMethodDetailsEntity
-                              ?.data
-                              ?.title,
-                          () {
-                            String? discount =
-                                orderData?.discountPrice ??
-                                filteredOrderData?.discountPrice;
-                            if (discount != null && discount.isNotEmpty) {
-                              double parsedValue =
-                                  double.tryParse(discount) ?? 0.0;
-                              int studentCount =
-                                  programsubscriptionplanCubit
-                                      .studentNumberController
-                                      .text
-                                      .isEmpty
-                                  ? programsubscriptionplanCubit.studentCount
-                                  : int.tryParse(
-                                          programsubscriptionplanCubit
-                                              .studentNumberController
-                                              .text,
-                                        ) ??
-                                        1;
-
-                              return parsedValue * studentCount;
-                            }
-                            return 0.0;
-                          }(),
-                        ),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: MainTextStyle.boldTextStyle(
-                          fontSize: 12,
-                          color: MainColors.onSecondary,
-                        ),
+                    16.pw,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            getPaymentInstructionText(
+                              currency: orderData?.currency ?? "ج.م",
+                              programsubscriptionplanCubit
+                                  .getPaymentMethodDetailsEntity
+                                  ?.data
+                                  ?.title,
+                              () {
+                                String? discount =
+                                    orderData?.discountPrice ??
+                                    filteredOrderData?.discountPrice;
+                                if (discount != null && discount.isNotEmpty) {
+                                  double parsedValue =
+                                      double.tryParse(discount) ?? 0.0;
+                                  int studentCount =
+                                      programsubscriptionplanCubit
+                                          .studentNumberController
+                                          .text
+                                          .isEmpty
+                                      ? programsubscriptionplanCubit
+                                            .studentCount
+                                      : int.tryParse(
+                                              programsubscriptionplanCubit
+                                                  .studentNumberController
+                                                  .text,
+                                            ) ??
+                                            1;
+                                  log("std count is $studentCount");
+                                  return parsedValue * studentCount;
+                                }
+                                return 0.0;
+                              }(),
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 12,
+                              color: MainColors.onSecondary,
+                            ),
+                          ),
+                          8.ph,
+                          Text(
+                            programsubscriptionplanCubit
+                                    .getPaymentMethodDetailsEntity
+                                    ?.data
+                                    ?.payOn ??
+                                'معلومات الدفع',
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 10,
+                              color: MainColors.onSurfaceSecondary,
+                            ),
+                          ),
+                        ],
                       ),
-                      8.ph,
-                      Text(
-                        programsubscriptionplanCubit
-                                .getPaymentMethodDetailsEntity
-                                ?.data
-                                ?.payOn ??
-                            'معلومات الدفع',
-                        style: MainTextStyle.regularTextStyle(
-                          fontSize: 10,
-                          color: MainColors.onSurfaceSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              );
+            },
           ),
           16.ph,
           GestureDetector(
@@ -342,7 +355,7 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
                   "قم بأخد سكرين شوت من المبلغ المحول كما في المثال ",
                   style: MainTextStyle.boldTextStyle(
                     fontSize: 12,
-                    color: MainColors.borderPrimary,
+                    color: MainColors.primary,
                   ),
                 ),
                 4.ph,
@@ -366,6 +379,13 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
               onPressed: programsubscriptionplanCubit.createOrderLoader
                   ? () {}
                   : () async {
+                      if (programsubscriptionplanCubit.images.isEmpty) {
+                        delightfulToast(
+                          message: "لم يتم رفع الصورة",
+                          context: context,
+                        );
+                        return;
+                      }
                       await programsubscriptionplanCubit.createOrder(
                         programId: programsubscriptionplanCubit.programId,
                         context: context,
@@ -382,101 +402,5 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
         ],
       ),
     );
-  }
-}
-
-var programDetailsTitles = [
-  "خطة اللإشتراك",
-  "مدة الدرس",
-  "عدد الطلاب",
-  "عدد الحصص الإسبوعية",
-  "تاريخ البدء",
-];
-var cashDetailsTitles = ["المبلغ ", "الخصم", "الإجمالي"];
-
-class ProgramDetailsItem extends StatelessWidget {
-  final TextStyle? textStyle;
-  final String title;
-  final String value;
-
-  const ProgramDetailsItem({
-    required this.title,
-    required this.value,
-    this.textStyle,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 40.h,
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Text(
-              title,
-              style:
-                  textStyle ??
-                  MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    color: MainColors.primary,
-                  ),
-            ),
-            Text(
-              value,
-              style:
-                  textStyle ??
-                  MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    color: MainColors.primary,
-                  ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// دالة مساعدة لتنسيق نص تعليمات الدفع
-String getPaymentInstructionText(
-  String? paymentMethodTitle,
-  double amount, {
-  String? currency,
-}) {
-  final formattedAmount = "${amount.toStringAsFixed(0)} $currency";
-
-  switch (paymentMethodTitle?.toLowerCase()) {
-    case 'فودافون كاش':
-    case 'vodafone cash':
-      return "قم بتحويل مبلغ $formattedAmount عبر فودافون كاش";
-
-    case 'انستاباي':
-    case 'instapay':
-      return "قم بالدفع بمبلغ $formattedAmount عبر انستاباي";
-
-    case 'اورانج مني':
-    case 'orange money':
-      return "قم بتحويل مبلغ $formattedAmount عبر اورانج مني";
-
-    case 'اتصالات كاش':
-    case 'etisalat cash':
-      return "قم بتحويل مبلغ $formattedAmount عبر اتصالات كاش";
-
-    case 'فيزا':
-    case 'visa':
-    case 'ماستركارد':
-    case 'mastercard':
-      return "قم بالدفع بمبلغ $formattedAmount عبر البطاقة الائتمانية";
-
-    case 'محفظة الكترونية':
-    case 'e-wallet':
-      return "قم بالدفع بمبلغ $formattedAmount عبر المحفظة الالكترونية";
-
-    default:
-      return "قم بدفع مبلغ $formattedAmount عبر ${paymentMethodTitle ?? 'طريقة الدفع المحددة'}";
   }
 }

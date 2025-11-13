@@ -16,8 +16,7 @@ class StartDateField extends StatelessWidget {
           context: context,
           initialDate: DateTime.now(),
           firstDate: DateTime.now(),
-          lastDate: DateTime(2030),
-          // locale: const Locale('ar', 'SA'),
+          lastDate: DateTime(2050),
           builder: (context, child) {
             return Theme(
               data: Theme.of(context).copyWith(
@@ -39,10 +38,10 @@ class StartDateField extends StatelessWidget {
       child: TitledFormFieldItem(
         titleText: lang.startDate,
         iconWidget: 0.ph,
-        formfieldHintText: lang.startDateHint,
+        formfieldHintText: "${lang.example}${lang.startDateHint}",
         controller: cubit.startDate,
         validator: customValidation,
-        enabled: false,
+        absorbing: true,
       ),
     );
   }

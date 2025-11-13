@@ -127,13 +127,23 @@ class AllBodyListItemWidget extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    "${lang.remain} $daysLeft ${lang.days}",
-                    style: MainTextStyle.boldTextStyle(
-                      fontSize: 10,
-                      color: MainColors.onSurfaceSecondary,
+                  if (int.tryParse(daysLeft)! >= 0) ...{
+                    Text(
+                      "${lang.remain} $daysLeft ${lang.days}",
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 10,
+                        color: MainColors.onSurfaceSecondary,
+                      ),
                     ),
-                  ),
+                  } else ...{
+                    Text(
+                      "انتهى الاشتراك",
+                      style: MainTextStyle.boldTextStyle(
+                        fontSize: 10,
+                        color: MainColors.onSurfaceSecondary,
+                      ),
+                    ),
+                  },
                   Text(
                     expireDate,
                     style: MainTextStyle.boldTextStyle(

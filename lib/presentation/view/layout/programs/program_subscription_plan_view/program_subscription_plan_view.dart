@@ -1,44 +1,13 @@
 import 'dart:developer';
-
 import 'package:eazifly_student/core/component/avatar_image.dart';
 import 'package:eazifly_student/core/component/custom_drop_down.dart';
 import 'package:eazifly_student/core/component/shimmer_widget.dart';
 import 'package:eazifly_student/core/component/titled_form_field.dart';
-import 'package:eazifly_student/domain/entities/get_plans_entities.dart';
 import 'package:eazifly_student/presentation/view/layout/programs/program_subscription_plan_view/widgets/lesson_duration_card_item.dart';
 import 'package:eazifly_student/presentation/view/layout/programs/program_subscription_plan_view/widgets/subscribtion_plan_card_item.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 import 'package:flutter_html/flutter_html.dart';
-
-// إنشاء Abstract Class للـ Cubit
-abstract class SubscriptionPlanCubit extends Cubit<dynamic> {
-  // الخصائص المشتركة
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController studentNumberController = TextEditingController();
-  TextEditingController startDate = TextEditingController();
-  TextEditingController couponController = TextEditingController();
-
-  bool getPlansLoader = false;
-  int planSubscribeDaysIndex = 0;
-  int lessonDurationIndex = 0;
-
-  SubscriptionPlanCubit(super.initialState);
-
-  // الوظائف المشتركة التي يجب تنفيذها في كل Cubit
-  void getPlans({required int programId});
-  void changePlanIndex(int index);
-  void changeLessonDurationIndex(int index);
-  void updateStartDate(DateTime date);
-  void filterPlans({
-    required int programId,
-    required BuildContext context,
-    required String numberOfSessionsPerWeek,
-  });
-  void checkCopouns({required BuildContext context});
-
-  // الـ Entity المشترك (يمكن أن يكون مختلف حسب النوع)
-  GetPlansEntity? get getPlansEntity;
-}
+import '../../../../controller/global_cubit/subscription_plan_cubit.dart';
 
 class ProgramSubscriptionPlanView extends StatefulWidget {
   final int programId;
@@ -73,14 +42,13 @@ class _ProgramSubscriptionPlanViewState
 
   @override
   void initState() {
-    cubit = widget.cubit; // استخدام الـ Cubit الممرر
+    cubit = widget.cubit;
     cubit.getPlans(programId: widget.programId);
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
-    // var lang = context.loc!;
     return Scaffold(
       appBar: CustomAppBar(
         context,
@@ -131,6 +99,7 @@ class _ProgramSubscriptionPlanViewState
                   12.ph,
                   SizedBox(
                     height: 69.h,
+                    width: 375.w,
                     child: BlocBuilder(
                       bloc: cubit,
                       builder: (context, state) {
@@ -146,28 +115,27 @@ class _ProgramSubscriptionPlanViewState
                           );
                         }
 
-                        if (!cubit.getPlansLoader) {
-                          final subscribeDays = _getSubscribeDays();
+                        final subscribeDays = _getSubscribeDays();
 
-                          return ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemBuilder: (context, index) =>
-                                SubscriptionPlanCardItem(
-                                  isSelected:
-                                      index == cubit.planSubscribeDaysIndex,
-                                  day: subscribeDays?[index] ?? "no data",
-                                  icons: planIcons[index],
-                                  onTap: () {
-                                    cubit.changePlanIndex(index);
-                                  },
-                                ),
-                            separatorBuilder: (context, index) =>
-                                const SizedBox(width: 10),
-                            itemCount: subscribeDays?.length ?? 0,
-                          );
+                        if (subscribeDays == null || subscribeDays.isEmpty) {
+                          return const Center(child: Text('لا توجد خطط متاحة'));
                         }
 
-                        return const Center(child: CircularProgressIndicator());
+                        return ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context, index) {
+                            return SubscriptionPlanCardItem(
+                              isSelected: index == cubit.planSubscribeDaysIndex,
+                              day: "${subscribeDays[index]} يوم",
+                              icons: planIcons[index % planIcons.length],
+                              onTap: () {
+                                cubit.changePlanIndex(index);
+                              },
+                            );
+                          },
+                          separatorBuilder: (context, index) => 10.pw,
+                          itemCount: subscribeDays.length,
+                        );
                       },
                     ),
                   ),
@@ -192,7 +160,7 @@ class _ProgramSubscriptionPlanViewState
                               LessonDurationCardItem(
                                 duration: lessonDuration?[index] ?? "",
                                 isSelected: index == cubit.lessonDurationIndex,
-                                icons: planIcons[index],
+                                icons: planIcons[index % planIcons.length],
                                 onTap: () {
                                   cubit.changeLessonDurationIndex(index);
                                 },
@@ -239,14 +207,24 @@ class _ProgramSubscriptionPlanViewState
                             val == null ? "من فضلك اختر الحصص" : null,
                         items: _getNumberOfSessionPerWeek()
                             ?.map(
-                              (e) => DropdownMenuItem(value: e, child: Text(e)),
+                              (e) => DropdownMenuItem(
+                                value: e,
+                                child: Text(
+                                  "$e حصص",
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ),
                             )
                             .toList(),
                         onChanged: (val) {
                           log(
                             "this is programId ${widget.programId.toString()}",
                           );
-                          log("val is sessio Per week count ${val.toString()}");
+                          log(
+                            "val is session Per week count ${val.toString()}",
+                          );
                           cubit.filterPlans(
                             programId: widget.programId,
                             context: context,
@@ -263,7 +241,7 @@ class _ProgramSubscriptionPlanViewState
                         context: context,
                         initialDate: DateTime.now(),
                         firstDate: DateTime.now(),
-                        lastDate: DateTime(2030),
+                        lastDate: DateTime(2050),
                         locale: const Locale('ar', 'SA'),
                         builder: (context, child) {
                           return Theme(
@@ -289,12 +267,11 @@ class _ProgramSubscriptionPlanViewState
                       formfieldHintText: "12-5-2025",
                       controller: cubit.startDate,
                       validator: customValidation,
-                      enabled: false,
+                      absorbing: true,
                     ),
                   ),
                   16.ph,
                   const CustomHorizontalDivider(),
-                  16.ph,
                   16.ph,
                   SizedBox(
                     height: 21.h,
@@ -311,8 +288,7 @@ class _ProgramSubscriptionPlanViewState
                         child: TitledFormFieldItem(
                           titleText: "كوبون خصم",
                           iconWidget: 0.ph,
-                          formfieldHintText: "asd151",
-                          // validator: customValidation,
+                          formfieldHintText: "ضع الكوبون هنا",
                           controller: cubit.couponController,
                         ),
                       ),
@@ -395,11 +371,11 @@ class _ProgramSubscriptionPlanViewState
             onPressed: () async {
               if (cubit.formKey.currentState!.validate()) {
                 log("message");
-                log("${cubit.getPlansEntity?.data?.numberOfSessionPerWeek}");
-                if (cubit.getPlansEntity?.data == null) {
+                log("no of sessions ${cubit.filterPlan?.message}");
+                if (cubit.filterPlan?.data == null) {
                   log("make sure that you have plans");
                   delightfulToast(
-                    message: "لا توجد خطط متاحة",
+                    message: "لا توجد خطط متاحة طبقا لهذه المواصفات",
                     context: context,
                   );
                   return;
@@ -426,10 +402,8 @@ class _ProgramSubscriptionPlanViewState
     );
   }
 
-  // Helper methods لاستخراج البيانات من الـ Entity المختلف
   List<String>? _getSubscribeDays() {
     final entity = cubit.getPlansEntity;
-    // تحقق من نوع الـ Entity وقم باستخراج البيانات المناسبة
     if (entity?.data != null) {
       return entity?.data?.subscripeDays;
     }

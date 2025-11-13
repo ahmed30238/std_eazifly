@@ -20,16 +20,11 @@ class SubscriptionManagementView extends StatefulWidget {
 
 class _SubscriptionManagementViewState extends State<SubscriptionManagementView>
     with SingleTickerProviderStateMixin {
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   SubscriptionmanagementCubit.get(context)
-  //       .initTabBarController(this, context);
-  // }
+
 
   @override
   void didChangeDependencies() {
-    SubscriptionmanagementCubit.get(
+    SubscriptionManagementCubit.get(
       context,
     ).initTabBarController(this, context);
     super.didChangeDependencies();
@@ -38,7 +33,7 @@ class _SubscriptionManagementViewState extends State<SubscriptionManagementView>
   @override
   Widget build(BuildContext context) {
     var lang = context.loc!;
-    final cubit = SubscriptionmanagementCubit.get(context);
+    final cubit = SubscriptionManagementCubit.get(context);
     return Scaffold(
       appBar: CustomAppBar(
         context,
@@ -76,7 +71,6 @@ class _SubscriptionManagementViewState extends State<SubscriptionManagementView>
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Show error messages if any
               if (state is GetProgramSubscriptionErrorState) {
                 return Center(
                   child: Column(

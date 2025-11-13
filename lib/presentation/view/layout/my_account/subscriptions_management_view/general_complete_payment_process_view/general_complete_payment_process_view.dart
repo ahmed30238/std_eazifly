@@ -21,12 +21,12 @@ class GeneralCompletePaymentProcessView extends StatefulWidget {
 class _GeneralCompletePaymentProcessViewState
     extends State<GeneralCompletePaymentProcessView> {
   late PaymentCubit cubit;
-  late SubscriptionmanagementCubit subscriptionmanagementCubit;
+  late SubscriptionManagementCubit subscriptionmanagementCubit;
 
   @override
   void initState() {
     cubit = context.read<PaymentCubit>();
-    subscriptionmanagementCubit = context.read<SubscriptionmanagementCubit>();
+    subscriptionmanagementCubit = context.read<SubscriptionManagementCubit>();
     cubit.getProgramPaymentMethod(programId: widget.itemId);
     super.initState();
   }

@@ -13,7 +13,7 @@ class SubProgramsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = SubscriptionmanagementCubit.get(context);
+    final cubit = SubscriptionManagementCubit.get(context);
     final lang = context.loc!;
     return BlocBuilder(
       bloc: cubit,

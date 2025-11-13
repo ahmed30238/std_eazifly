@@ -4,7 +4,7 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 
 void showCancelSubscriptionDialog(
   BuildContext context, {
-  required SubscriptionmanagementCubit cubit,
+  required SubscriptionManagementCubit cubit,
   required int mainId,
 }) {
   showDialog(

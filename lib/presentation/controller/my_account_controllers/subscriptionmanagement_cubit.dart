@@ -1,4 +1,3 @@
-// Updated subscriptionmanagement_cubit.dart
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
@@ -43,8 +42,10 @@ import 'package:eazifly_student/presentation/view/layout/programs/program_subscr
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class SubscriptionmanagementCubit extends SubscriptionPlanCubit {
-  SubscriptionmanagementCubit({
+import '../global_cubit/subscription_plan_cubit.dart';
+
+class SubscriptionManagementCubit extends SubscriptionPlanCubit {
+  SubscriptionManagementCubit({
     required this.getProgramSubscriptionUsecase,
     required this.getLibrarySubscriptionUsecase,
     required this.cancelSubscriptionUsecase,
@@ -60,8 +61,8 @@ class SubscriptionmanagementCubit extends SubscriptionPlanCubit {
     required this.getPaymentMethodDetailsUsecase,
   }) : super(SubscriptionmanagementInitial());
 
-  static SubscriptionmanagementCubit get(BuildContext context) =>
-      BlocProvider.of<SubscriptionmanagementCubit>(context);
+  static SubscriptionManagementCubit get(BuildContext context) =>
+      BlocProvider.of<SubscriptionManagementCubit>(context);
 
   final List<Widget> body = [
     const AllSubBody(),
@@ -76,10 +77,7 @@ class SubscriptionmanagementCubit extends SubscriptionPlanCubit {
     return [lang.all, lang.programs, lang.library];
   }
 
-  // int programId = -1;
-  // void initProgramId(int programId) {
-  //   this.programId = programId;
-  // }
+
   bool getPaymentMethodDetailsLoader = false;
   GetPaymentMethodDetailsEntity? getPaymentMethodDetailsEntity;
   GetPaymentMethodDetailsUsecase getPaymentMethodDetailsUsecase;
@@ -490,7 +488,6 @@ class SubscriptionmanagementCubit extends SubscriptionPlanCubit {
     return true;
   }
 
-  // 8. تحسين filterPlans للتأكد من وجود البيانات
   @override
   Future<void> filterPlans({
     required int programId,
@@ -511,7 +508,6 @@ class SubscriptionmanagementCubit extends SubscriptionPlanCubit {
 
     final plan = getPlansEntity!.data!;
 
-    // التحقق من وجود البيانات المطلوبة
     if (plan.duration == null ||
         plan.duration!.isEmpty ||
         plan.numberOfSessionPerWeek == null ||
@@ -700,4 +696,7 @@ class SubscriptionmanagementCubit extends SubscriptionPlanCubit {
       },
     );
   }
+
+  @override
+  FilterPlansEntity? get filterPlan => filterPlansEntity;
 }

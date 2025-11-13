@@ -3,10 +3,12 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 
 class RenewSubscriptionButton extends StatelessWidget {
   RenewSubscriptionButton({super.key});
+
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
   @override
   Widget build(BuildContext context) {
-    var cubit = context.read<SubscriptionmanagementCubit>();
+    var cubit = context.read<SubscriptionManagementCubit>();
     return CustomElevatedButton(
       text: "جدد الإشتراك الأن",
       height: 48.h,
@@ -85,7 +87,8 @@ class RenewSubscriptionButton extends StatelessWidget {
                                                 Navigator.pushNamed(
                                                   arguments: {
                                                     "cubit": cubit,
-                                                    "itemId": 1, //TODO
+                                                    "itemId": cubit.programId,
+                                                    //TODO
                                                   },
                                                   context,
                                                   RoutePaths
@@ -119,7 +122,7 @@ class RenewSubscriptionButton extends StatelessWidget {
                           Navigator.pushNamed(
                             arguments: {
                               "cubit": cubit,
-                              "itemId": 1, //TODO
+                              "itemId": cubit.programId,
                             },
                             context,
                             RoutePaths.generalCompletePaymentProcessScreen,

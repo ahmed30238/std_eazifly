@@ -55,6 +55,13 @@ class _ProgramPlanFilterState extends State<ProgramPlanFilter>
               color: MainColors.primary,
               radius: 16.r,
               onPressed: () {
+                if (cubit.startDate.text.isEmpty) {
+                  delightfulToast(
+                    message: "يجب اختيار تاريخ البدء",
+                    context: context,
+                  );
+                  return;
+                }
                 Navigator.pushNamed(
                   arguments: {"itemId": cubit.programId, "cubit": cubit},
                   context,

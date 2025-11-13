@@ -7,28 +7,28 @@ import 'package:eazifly_student/presentation/view/layout/my_account/subscription
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 import 'package:flutter_html/flutter_html.dart';
 
-class SubscriptiopnPackageDetails extends StatefulWidget {
+class SubscriptionPackageDetails extends StatefulWidget {
   final int mainId;
   final int planId;
-  const SubscriptiopnPackageDetails({
+  const SubscriptionPackageDetails({
     super.key,
     required this.mainId,
     required this.planId,
   });
 
   @override
-  State<SubscriptiopnPackageDetails> createState() =>
-      _SubscriptiopnPackageDetailsState();
+  State<SubscriptionPackageDetails> createState() =>
+      _SubscriptionPackageDetailsState();
 }
 
-class _SubscriptiopnPackageDetailsState
-    extends State<SubscriptiopnPackageDetails> {
-  late SubscriptionmanagementCubit cubit;
+class _SubscriptionPackageDetailsState
+    extends State<SubscriptionPackageDetails> {
+  late SubscriptionManagementCubit cubit;
 
   @override
   void initState() {
     super.initState();
-    cubit = context.read<SubscriptionmanagementCubit>();
+    cubit = context.read<SubscriptionManagementCubit>();
     cubit.showPlan(planId: widget.planId);
   }
 
@@ -90,7 +90,7 @@ class _SubscriptiopnPackageDetailsState
                       "تفاصيل الاشتراك",
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
-                        color: MainColors.borderPrimary,
+                        color: MainColors.primary,
                       ),
                     ),
                     8.ph,
@@ -116,7 +116,7 @@ class _SubscriptiopnPackageDetailsState
                       "مميزات الباقة",
                       style: MainTextStyle.boldTextStyle(
                         fontSize: 12,
-                        color: MainColors.borderPrimary,
+                        color: MainColors.primary,
                       ),
                     ),
                     8.ph,

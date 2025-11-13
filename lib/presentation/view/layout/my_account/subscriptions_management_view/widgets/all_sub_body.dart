@@ -1,6 +1,4 @@
-// all_sub_body.dart - Updated to fetch all subscriptions
 import 'dart:developer';
-
 import 'package:eazifly_student/presentation/controller/my_account_controllers/subscriptionmanagement_cubit.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/widgets/all_body_list_item_widget.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
@@ -10,7 +8,7 @@ class AllSubBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit = SubscriptionmanagementCubit.get(context);
+    final cubit = SubscriptionManagementCubit.get(context);
     final lang = context.loc!;
     return BlocBuilder(
       bloc: cubit,
@@ -20,19 +18,16 @@ class AllSubBody extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
 
-        // Combine both program and library subscriptions
         List<Widget> allSubscriptions = [];
 
-        // Add program subscriptions
         if (cubit.getProgramSubscriptionEntity?.data?.isNotEmpty ?? false) {
           allSubscriptions.addAll(
-            List.generate(cubit.getProgramSubscriptionEntity!.data!.length, (
+            List.generate(cubit.getProgramSubscriptionEntity?.data?.length ?? 0, (
               index,
             ) {
               final subscription =
                   cubit.getProgramSubscriptionEntity!.data![index];
 
-              // حساب الأيام المتبقية
               var daysToExpire =
                   subscription.expireDate
                       ?.difference(DateTime.now())
@@ -40,12 +35,10 @@ class AllSubBody extends StatelessWidget {
                       .toString() ??
                   "0";
 
-              // الحصول على إجمالي أيام الباقة
               var totalDays =
                   int.tryParse(subscription.plan?.subscripeDays ?? "0") ?? 0;
               var remainingDays = int.tryParse(daysToExpire) ?? 0;
 
-              // حساب نسبة الأيام المستهلكة (للـ progress indicator)
               double progressPercent = 0.0;
               if (totalDays > 0) {
                 var consumedDays = totalDays - remainingDays;
@@ -63,6 +56,7 @@ class AllSubBody extends StatelessWidget {
                   );
                   cubit.fillProgramId(subscription.programId ?? -1);
                   Future.delayed(const Duration(milliseconds: 100), () {
+                    if (!context.mounted) return;
                     Navigator.pushNamed(
                       context,
                       RoutePaths.subscriptionPackageDetails,
@@ -91,7 +85,6 @@ class AllSubBody extends StatelessWidget {
                     },
                   );
                 },
-                // استخدام نسبة الأيام المستهلكة للـ progress indicator
                 progressPercent: progressPercent,
                 subscriptionPrice: subscription.price?.toString() ?? "0",
               );
@@ -99,13 +92,8 @@ class AllSubBody extends StatelessWidget {
           );
         }
 
-        // Add library subscription (single subscription)
         if (cubit.getLibrarySubscriptionEntity?.data != null) {
           final librarySubscription = cubit.getLibrarySubscriptionEntity!.data!;
-          // final daysLeft = calculateDaysLeft(
-          //     librarySubscription.fromDate, librarySubscription.expireDate);
-          // final isActive = daysLeft > 0;
-
           allSubscriptions.add(
             AllBodyListItemWidget(
               onTap: () {
@@ -115,7 +103,8 @@ class AllSubBody extends StatelessWidget {
                   RoutePaths.subscriptionPackageDetails,
                 );
               },
-              currency: "ج.م", // TODO:
+              currency: "ج.م",
+              // TODO:
               courseTitle: librarySubscription.plan?.title ?? "اشتراك المكتبة",
               inProgress: false,
               daysLeft: librarySubscription.expireDate != null
@@ -128,9 +117,7 @@ class AllSubBody extends StatelessWidget {
                 librarySubscription.expireDate ?? DateTime.now(),
               ).substring(0, 10),
               noOfStudents: "جميع الطلاب",
-              onRenewTap: () {
-                // Handle renew action
-              },
+              onRenewTap: () {},
               progressPercent: .45,
               subscriptionPrice:
                   librarySubscription.plan?.price?.toString() ?? "0",

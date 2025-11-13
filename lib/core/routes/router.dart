@@ -165,7 +165,7 @@ class AppRouter {
       case RoutePaths.subscriptionManagmentPath:
         return createRoute(
           BlocProvider(
-            create: (context) => SubscriptionmanagementCubit(
+            create: (context) => SubscriptionManagementCubit(
               getLibrarySubscriptionUsecase: sl(),
               getProgramSubscriptionUsecase: sl(),
               cancelSubscriptionUsecase: sl(),
@@ -436,7 +436,7 @@ class AppRouter {
 
       case RoutePaths.orderSubscriptionPlan:
         var arguments = settings.arguments as Map<String, dynamic>?;
-        var cubit = arguments?["cubit"] as SubscriptionmanagementCubit;
+        var cubit = arguments?["cubit"] as SubscriptionManagementCubit;
         int programId = arguments?["programId"] ?? "";
         String programTitle = arguments?["programTitle"] ?? "";
         String programDescription = arguments?["programDescription"] ?? "";
@@ -557,7 +557,7 @@ class AppRouter {
       case RoutePaths.generalConfirmPaymentView:
         var arguments = settings.arguments as Map<String, dynamic>?;
         int methodId = arguments?["methodId"] as int? ?? 0;
-        var cubit = arguments?["cubit"] as SubscriptionmanagementCubit;
+        var cubit = arguments?["cubit"] as SubscriptionManagementCubit;
         return createRoute(
           BlocProvider.value(
             value: cubit,
@@ -572,7 +572,7 @@ class AppRouter {
       case RoutePaths.generalConfirmUpgradePaymentView:
         var arguments = settings.arguments as Map<String, dynamic>?;
         int methodId = arguments?["methodId"] as int? ?? 0;
-        var cubit = arguments?["cubit"] as SubscriptionmanagementCubit;
+        var cubit = arguments?["cubit"] as SubscriptionManagementCubit;
         return createRoute(
           BlocProvider.value(
             value: cubit,
@@ -586,13 +586,13 @@ class AppRouter {
 
       case RoutePaths.subscriptionPackageDetails:
         var arguments = settings.arguments as Map<String, dynamic>;
-        var cubit = arguments["cubit"] as SubscriptionmanagementCubit;
+        var cubit = arguments["cubit"] as SubscriptionManagementCubit;
         int mainId = arguments["mainId"] as int? ?? -1;
         int planId = arguments["planId"] as int? ?? -1;
         return createRoute(
           BlocProvider.value(
             value: cubit,
-            child: SubscriptiopnPackageDetails(planId: planId, mainId: mainId),
+            child: SubscriptionPackageDetails(planId: planId, mainId: mainId),
           ),
           settings,
         );
@@ -685,7 +685,7 @@ class AppRouter {
 
       case RoutePaths.generalCompletePaymentProcessScreen:
         var arguments = settings.arguments as Map<String, dynamic>?;
-        var cubit = arguments?["cubit"] as SubscriptionmanagementCubit;
+        var cubit = arguments?["cubit"] as SubscriptionManagementCubit;
         int itemId = arguments?["itemId"] as int;
         return createRoute(
           MultiBlocProvider(
@@ -703,7 +703,7 @@ class AppRouter {
 
       case RoutePaths.generalCompleteUpgradePaymentProcessScreen:
         var arguments = settings.arguments as Map<String, dynamic>?;
-        var cubit = arguments?["cubit"] as SubscriptionmanagementCubit;
+        var cubit = arguments?["cubit"] as SubscriptionManagementCubit;
         int itemId = arguments?["itemId"] as int;
         return createRoute(
           MultiBlocProvider(
