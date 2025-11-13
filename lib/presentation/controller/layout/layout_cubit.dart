@@ -75,32 +75,32 @@ class LayoutCubit extends Cubit<LayoutState> {
     List<BottomNavBarItemModel> bottomNavigationBarItem = [
       BottomNavBarItemModel(
         icon: isActive
-            ? Assets.bottom_nav_bar_iconsActiveMain
-            : Assets.bottom_nav_bar_iconsInactiveMain,
+            ? Assets.bottomNavBarIconsActiveMain
+            : Assets.bottomNavBarIconsInactiveMain,
         label: lang.main,
       ),
       BottomNavBarItemModel(
         icon: isActive
-            ? Assets.bottom_nav_bar_iconsActivePrograms
-            : Assets.bottom_nav_bar_iconsInactivePrograms,
+            ? Assets.bottomNavBarIconsActivePrograms
+            : Assets.bottomNavBarIconsInactivePrograms,
         label: lang.thePrograms,
       ),
       BottomNavBarItemModel(
         icon: isActive
-            ? Assets.bottom_nav_bar_iconsActiveMyPrograms
-            : Assets.bottom_nav_bar_iconsInactiveMyPrograms,
+            ? Assets.bottomNavBarIconsActiveMyPrograms
+            : Assets.bottomNavBarIconsInactiveMyPrograms,
         label: lang.myPrograms,
       ),
       BottomNavBarItemModel(
         icon: isActive
-            ? Assets.bottom_nav_bar_iconsActiveLibrary
-            : Assets.bottom_nav_bar_iconsInactiveLibrary,
+            ? Assets.bottomNavBarIconsActiveLibrary
+            : Assets.bottomNavBarIconsInactiveLibrary,
         label: lang.library,
       ),
       BottomNavBarItemModel(
         icon: isActive
-            ? Assets.bottom_nav_bar_iconsActiveProfile
-            : Assets.bottom_nav_bar_iconsInactiveProfile,
+            ? Assets.bottomNavBarIconsActiveProfile
+            : Assets.bottomNavBarIconsInactiveProfile,
         label: lang.myAccount,
       ),
     ];

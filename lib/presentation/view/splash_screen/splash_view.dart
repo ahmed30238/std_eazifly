@@ -19,7 +19,6 @@ class SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-
     _controller = AnimationController(
       duration: const Duration(seconds: 2),
       vsync: this,
@@ -28,9 +27,12 @@ class SplashScreenState extends State<SplashScreen>
     _animation = CurvedAnimation(parent: _controller, curve: Curves.easeInOut);
 
     _controller.forward();
+    _onNavigating(context);
+  }
 
-    // الانتقال للشاشة التالية بعد انتهاء المؤقت
+  _onNavigating(BuildContext context) {
     Future.delayed(const Duration(seconds: 1), () {
+      if (!context.mounted) return;
       final String token = TokenUtil.getTokenFromMemory();
       if (token.isEmpty) {
         Navigator.pushNamedAndRemoveUntil(
@@ -55,15 +57,16 @@ class SplashScreenState extends State<SplashScreen>
   }
 
   bool init = true;
+
   @override
   void didChangeDependencies() {
     if (init) {
-      Future.delayed(const Duration(milliseconds: 200), () {
-        var notificationCubit = context.read<HomeNotificationCubit>();
-        var chatCubit = context.read<ChatsCubit>();
-        NotificationService.instance.setCubit(notificationCubit);
-        NotificationService.instance.setChatsCubit(chatCubit);
-      });
+      // Future.delayed(const Duration(milliseconds: 200), () {
+      var notificationCubit = context.read<HomeNotificationCubit>();
+      var chatCubit = context.read<ChatsCubit>();
+      NotificationService.instance.setCubit(notificationCubit);
+      NotificationService.instance.setChatsCubit(chatCubit);
+      // });
     }
     init = false;
     super.didChangeDependencies();

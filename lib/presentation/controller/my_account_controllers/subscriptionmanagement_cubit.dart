@@ -38,7 +38,6 @@ import 'package:eazifly_student/presentation/view/layout/home_page/home_page.dar
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/widgets/all_sub_body.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/widgets/sub_programs_body.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/widgets/subscriptions_body.dart';
-import 'package:eazifly_student/presentation/view/layout/programs/program_subscription_plan_view/program_subscription_plan_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -76,7 +75,6 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
     var lang = context.loc!;
     return [lang.all, lang.programs, lang.library];
   }
-
 
   bool getPaymentMethodDetailsLoader = false;
   GetPaymentMethodDetailsEntity? getPaymentMethodDetailsEntity;

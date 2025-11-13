@@ -106,6 +106,8 @@ class UpdatechildprofileCubit extends Cubit<UpdatechildprofileState> {
           emit(UpdateProfileSuccessState());
 
           Future.delayed(const Duration(milliseconds: 100), () {
+            if (!context.mounted) return;
+
             Navigator.pushReplacementNamed(
               context,
               fromSettings == true

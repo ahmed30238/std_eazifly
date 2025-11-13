@@ -227,6 +227,7 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
       (data) {
         delightfulToast(message: "${data.message}", context: context);
         Future.delayed(const Duration(milliseconds: 300), () {
+          if (!context.mounted) return;
           Navigator.pushNamedAndRemoveUntil(
             context,
             RoutePaths.layoutPath,

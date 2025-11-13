@@ -53,11 +53,11 @@ Future<dynamic> studentMoreBottomSheet(
 
               log("$userId");
               // if (isParent) {
-                Navigator.pushNamed(
-                  arguments: {"userId": userId, "fromSettings": true},
-                  context,
-                  RoutePaths.updateChildProfile,
-                );
+              Navigator.pushNamed(
+                arguments: {"userId": userId, "fromSettings": true},
+                context,
+                RoutePaths.updateChildProfile,
+              );
               // } else {
               //   delightfulToast(message: "ليس لديك صلاحيات", context: context);
               // }
@@ -172,6 +172,8 @@ void showDeleteConfirmationDialog(
                           programId: programId,
                         )
                         .then((value) {
+                          if (!context.mounted) return;
+
                           back(context);
                           myProgramsCubit.getAssignedChildrenToProgram(
                             programId: programId,

@@ -232,6 +232,8 @@ class _CurrentSessionState extends State<CurrentSession> {
                                         "chat id is ${checkChatData.latestMessage?.chatId.toString()}",
                                       );
                                       final int chatId = checkChatData.id ?? 0;
+                                      if (!context.mounted) return;
+
                                       var chatsCubit = context
                                           .read<ChatsCubit>();
                                       await chatsCubit.getMyChats();
@@ -239,6 +241,8 @@ class _CurrentSessionState extends State<CurrentSession> {
                                       log(
                                         "this is instructor name ${chatsCubit.currentInstructor?.name}",
                                       );
+                                      if (!context.mounted) return;
+
                                       Navigator.pushNamed(
                                         context,
                                         arguments: {

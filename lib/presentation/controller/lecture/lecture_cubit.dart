@@ -997,11 +997,15 @@ class LectureCubit extends Cubit<LectureState> {
       if (context.mounted) {
         return;
       }
+      if (!context.mounted) return;
+
       await _openDownloadedFile(filePath: filePath, context: context);
     } catch (e) {
       _isDownloading[fileUrl] = false;
       _downloadingProgress.remove(fileUrl);
       emit(DownLoadPdfErrorState());
+      if (!context.mounted) return;
+
       delightfulToast(message: 'فشل في تحميل الملف: $e', context: context);
     }
   }
@@ -1013,15 +1017,15 @@ class LectureCubit extends Cubit<LectureState> {
     try {
       final result = await OpenFile.open(filePath);
       if (result.type != ResultType.done) {
+        if (!context.mounted) return;
+
         delightfulToast(
           message: 'لا يوجد تطبيق مناسب لفتح هذا الملف',
           context: context,
         );
       }
     } catch (e) {
-      if (context.mounted) {
-        return;
-      }
+      if (!context.mounted) return;
       delightfulToast(message: 'فشل في فتح الملف: $e', context: context);
     }
   }
@@ -1054,6 +1058,7 @@ class LectureCubit extends Cubit<LectureState> {
           delightfulToast(context: context, message: "نوع الملف غير مدعوم");
       }
     } catch (e) {
+      if (!context.mounted) return;
       delightfulToast(message: 'حدث خطأ في فتح الملف: $e', context: context);
     }
   }

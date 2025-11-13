@@ -95,9 +95,10 @@ class ChildrenModalSheet extends StatelessWidget {
                         read.changeCurrentUserIndex(index);
                         log("child index is $index");
 
-                        // read.updateChildIndex(index);
                         back(context);
                         Future.delayed(const Duration(milliseconds: 100), () {
+                          if (!context.mounted) return;
+
                           Navigator.pushNamed(
                             context,
                             arguments: {"programId": programId},

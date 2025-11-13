@@ -67,6 +67,8 @@ handleTap({
           userId: cubit.selectedStudentId,
         )
         .then((value) {
+          if (!context.mounted) return;
+
           cubit.incrementBodyIndex(context);
         });
   }

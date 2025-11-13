@@ -1,4 +1,4 @@
-import 'package:eazifly_student/presentation/view/layout/my_account/copouns_and_discounts_view/explain_point_view/widgets/time-line_widget.dart';
+import 'package:eazifly_student/presentation/view/layout/my_account/copouns_and_discounts_view/explain_point_view/widgets/time_line_widget.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 class ExplainPointsSystemView extends StatelessWidget {

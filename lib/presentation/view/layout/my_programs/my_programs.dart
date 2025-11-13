@@ -263,6 +263,8 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                         await cubit.joinSession(
                           sessionId: item.currentSession?.id ?? -1,
                         );
+                        if (!context.mounted) return;
+
                         Navigator.pushNamed(
                           context,
                           arguments: {
@@ -280,6 +282,8 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                                     programId: item.id ?? -1,
                                   )
                                   .then((value) {
+                                    if (!context.mounted) return;
+
                                     onMyProgramTap(
                                       context: context,
                                       cubit: cubit,

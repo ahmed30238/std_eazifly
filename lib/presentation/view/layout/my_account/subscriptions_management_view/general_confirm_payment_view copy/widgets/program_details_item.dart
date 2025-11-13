@@ -24,7 +24,7 @@ class ProgramDetailsItem extends StatelessWidget {
             Text(
               title,
               style:
-              textStyle ??
+                  textStyle ??
                   MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: MainColors.primary,
@@ -33,7 +33,7 @@ class ProgramDetailsItem extends StatelessWidget {
             Text(
               value,
               style:
-              textStyle ??
+                  textStyle ??
                   MainTextStyle.boldTextStyle(
                     fontSize: 12,
                     color: MainColors.primary,

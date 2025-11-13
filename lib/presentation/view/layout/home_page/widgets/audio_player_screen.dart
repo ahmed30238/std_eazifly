@@ -17,7 +17,7 @@ class AudioPlayerScreen extends StatelessWidget {
             height: 238.h,
             width: double.infinity,
             decoration: BoxDecoration(
-              color: MainColors.background.withOpacity(.5),
+              color: MainColors.background.withValues(alpha: .5),
               borderRadius: 8.cr,
             ),
             child: Column(

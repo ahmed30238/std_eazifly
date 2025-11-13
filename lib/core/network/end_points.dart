@@ -1,5 +1,3 @@
-
-
 class EndPoints {
   EndPoints._();
 

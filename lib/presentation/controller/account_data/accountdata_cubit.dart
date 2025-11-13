@@ -148,6 +148,7 @@ class AccountdataCubit extends Cubit<AccountdataState> {
         logoutEntity = data;
         emit(LogoutSuccessState());
         await TokenUtil.clearToken().then((value) {
+          if (!context.mounted) return;
           Navigator.pushNamedAndRemoveUntil(
             context,
             RoutePaths.loginPath,
@@ -182,6 +183,8 @@ class AccountdataCubit extends Cubit<AccountdataState> {
         deleteAccountEntity = data;
         emit(DeleteAccountSuccessState());
         await TokenUtil.clearToken().then((value) {
+          if (!context.mounted) return;
+
           Navigator.pushNamedAndRemoveUntil(
             context,
             RoutePaths.loginPath,

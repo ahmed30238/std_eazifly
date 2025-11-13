@@ -61,7 +61,9 @@ class SubProgramsBody extends StatelessWidget {
                   int.tryParse(subscription.studentNumber ?? "-1") ?? -1,
                 );
                 cubit.fillProgramId(subscription.programId ?? -1);
+
                 Future.delayed(const Duration(milliseconds: 100), () {
+                  if (!context.mounted) return;
                   Navigator.pushNamed(
                     context,
                     RoutePaths.subscriptionPackageDetails,

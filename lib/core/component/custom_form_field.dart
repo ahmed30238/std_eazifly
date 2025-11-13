@@ -113,7 +113,10 @@ class CustomTextFormField extends StatelessWidget {
           suffixIcon:
               suffixIconWidget ??
               (suffixIcon != null
-                  ? IconButton(icon: Icon(suffixIcon), onPressed: onSuffixPressed)
+                  ? IconButton(
+                      icon: Icon(suffixIcon),
+                      onPressed: onSuffixPressed,
+                    )
                   : null),
           contentPadding: EdgeInsets.symmetric(
             vertical: vPadding ?? 16.h,

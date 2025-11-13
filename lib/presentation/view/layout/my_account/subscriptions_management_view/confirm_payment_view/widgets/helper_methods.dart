@@ -1,8 +1,8 @@
 String getPaymentInstructionText(
-    String? paymentMethodTitle,
-    double amount, {
-      String? currency,
-    }) {
+  String? paymentMethodTitle,
+  double amount, {
+  String? currency,
+}) {
   final formattedAmount = "${amount.toStringAsFixed(0)} $currency";
 
   switch (paymentMethodTitle?.toLowerCase()) {

@@ -11,7 +11,7 @@ Future<dynamic> lectureReportModelSheet(BuildContext context, int index) {
         padding: EdgeInsets.symmetric(horizontal: 16.h, vertical: 24.h),
         child: InkWell(
           onTap: () {
-              Navigator.pushNamed(
+            Navigator.pushNamed(
               arguments: index,
               context,
               RoutePaths.lectureReportView,

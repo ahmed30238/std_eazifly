@@ -20,8 +20,6 @@ class SubscriptionManagementView extends StatefulWidget {
 
 class _SubscriptionManagementViewState extends State<SubscriptionManagementView>
     with SingleTickerProviderStateMixin {
-
-
   @override
   void didChangeDependencies() {
     SubscriptionManagementCubit.get(

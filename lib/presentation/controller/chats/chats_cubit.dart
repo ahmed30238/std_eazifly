@@ -102,12 +102,12 @@ class ChatsCubit extends Cubit<ChatsState> {
         isPlaying = true;
         emit(PlayRecordState());
       } catch (e) {
-        print('Error playing audio: $e');
+        log('Error playing audio: $e');
         isPlaying = false;
       }
     } else {
       isPlaying = false;
-      print('No recording found to play');
+      log('No recording found to play');
     }
   }
 

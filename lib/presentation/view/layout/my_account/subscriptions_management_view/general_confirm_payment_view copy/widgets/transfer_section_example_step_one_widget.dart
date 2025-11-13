@@ -1,6 +1,5 @@
 import 'package:eazifly_student/presentation/controller/add_to_library_package_details_controller/addtolibrarypackagedetails_state.dart';
 import 'package:eazifly_student/presentation/controller/my_account_controllers/subscriptionmanagement_cubit.dart';
-import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/confirm_payment_view/confirm_payment_view.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 import '../../confirm_payment_view/widgets/helper_methods.dart';
@@ -61,13 +60,17 @@ class TransferSectionExampleStepOneWidget extends StatelessWidget {
                   Text(
                     getPaymentInstructionText(
                       subscriptionmanagementCubit
-                          .getPaymentMethodDetailsEntity
-                          ?.data
-                          ?.title ??
+                              .getPaymentMethodDetailsEntity
+                              ?.data
+                              ?.title ??
                           "",
-                      (double.tryParse(currentData?.discountPrice ?? '') ?? 0.0) *
-                          (int.tryParse(subscriptionmanagementCubit
-                              .studentNumberController.text) ??
+                      (double.tryParse(currentData?.discountPrice ?? '') ??
+                              0.0) *
+                          (int.tryParse(
+                                subscriptionmanagementCubit
+                                    .studentNumberController
+                                    .text,
+                              ) ??
                               0),
                       currency: currency,
                     ),

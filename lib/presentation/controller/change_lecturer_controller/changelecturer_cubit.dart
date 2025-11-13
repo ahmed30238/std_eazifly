@@ -41,6 +41,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   }) : super(ChangelecturerInitial());
 
   static ChangelecturerCubit get(context) => BlocProvider.of(context);
+
   // تعديل method getInstructors لتعمل بناءً على نوع المواعيد المختارة
   Future<void> getInstructors(BuildContext context) async {
     log("started");
@@ -489,6 +490,8 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     );
 
     if (picked != null) {
+      if (!context.mounted) return;
+
       switch (timeType) {
         case 'session':
           changeSelectedTime(picked, sessionIndex, context);
@@ -616,13 +619,14 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   void incrementBodyIndex(BuildContext context) async {
     if (bodyIndex < bodies.length - 1) {
       if (sameDates) {
-        // إذا اختار نفس المواعيد، احصل على المواعيد المتبقية أولاً ثم المحاضرين
         try {
           await getRemainingProgramSessions(
             programId: context.read<LectureCubit>().currentProgramId,
             userId: selectedStudentId,
           );
           log("here");
+          if (!context.mounted) return;
+
           await getInstructors(context);
           bodyIndex += 2;
           linearIndicatorPercent += .5;
@@ -710,6 +714,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   }
 
   List<bool> changeLecturerReason = [];
+
   bool noChosenReason() {
     bool allFalse = changeLecturerReason.every((element) => element == false);
     return allFalse;
@@ -727,6 +732,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   final GlobalKey<FormState> specifiedFormKey = GlobalKey<FormState>();
 
   List<TextEditingController> dayController = [];
+
   changeSpecifiedDay(String day, int sessionIndex) {
     dayController[sessionIndex].text = day;
     emit(ChangeSpecifiedDayState());
@@ -742,6 +748,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   }
 
   TabController? controller;
+
   void initTabBarController(TickerProvider vsync) {
     controller = TabController(length: tabs.length, vsync: vsync);
     controller?.addListener(() {
@@ -757,6 +764,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   }
 
   TabController? fixedDateController;
+
   void initFixedDateTabBarController(TickerProvider vsync) {
     fixedDateController = TabController(length: tabs.length, vsync: vsync);
     fixedDateController?.addListener(() {
@@ -781,10 +789,12 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   List<TextEditingController> hoursControllers = [];
   List<TextEditingController> fromControllers = [];
   List<TextEditingController> toControllers = [];
+
   //! ui
   List<TextEditingController> specifyAlldayController = [];
 
   int selectedLecturerIndex = -1;
+
   changeLecturerIndex(int index) {
     selectedLecturerIndex = index;
     emit(ChangeLecturerIndexState());
@@ -841,6 +851,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
 
   bool sameDates = false;
   bool newDates = false;
+
   void toggleSameDates() {
     sameDates = !sameDates;
     newDates = false;
@@ -969,6 +980,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   List<String> selectedFromTimesDisplay = [];
   List<TimeOfDay?> selectedTimesOfDay = [];
   List<String> selectedTimes = [];
+
   void initializeToTimes(int numberOfSessions) {
     selectedToTimes = List.filled(numberOfSessions, null);
     selectedToTimesDisplay = List.filled(numberOfSessions, "24 ساعة");
@@ -980,6 +992,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   }
 
   List<GetRemainigProgramSessionsDatumEntity> specifiedDates = [];
+
   Future<void> showTimePickerDialog(
     BuildContext context,
     int sessionIndex,
@@ -996,6 +1009,8 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     );
 
     if (picked != null) {
+      if (!context.mounted) return;
+
       changeSelectedTime(picked, sessionIndex, context);
     }
   }
@@ -1032,6 +1047,8 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     );
 
     if (picked != null) {
+      if (!context.mounted) return;
+
       changeSelectedFromTime(context, picked, sessionIndex);
     }
   }
@@ -1052,12 +1069,15 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     );
 
     if (picked != null) {
+      if (!context.mounted) return;
+
       changeSelectedToTime(context, picked, sessionIndex);
     }
   }
 
   List<bool> chosenDays = [];
   int limit = 3;
+
   void changeChosenDays(int index) {
     chosenDays[index] = !chosenDays[index];
     emit(ChangeChosenDaysState());
@@ -1125,6 +1145,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   RequestToFindInstructorUsecase requestToFindInstructorUsecase;
   RequestToFindInstructorEntity? requestToFindInstructorEntity;
   bool requestTofindInstructorLoader = false;
+
   Future<void> findInstructor({required BuildContext context}) async {
     requestTofindInstructorLoader = true;
     List<GetRemainigProgramSessionsDatumEntity> sessionsToSend = [];

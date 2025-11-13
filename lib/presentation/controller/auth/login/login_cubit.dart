@@ -136,22 +136,26 @@ class LoginCubit extends Cubit<LoginState> {
                   await NotificationService.instance.getFcmToken() ??
                   "noFcmToken";
               log("from login this is stored FCMToken $fcmToken");
+              if (!context.mounted) return;
+
               await HomeCubit.get(context).updateFcmToken(fcmToken: fcmToken);
 
               loginLoader = false;
               entities = r;
               emit(LoginSuccessState());
+              if (!context.mounted) return;
 
               delightfulToast(message: r.message ?? "", context: context);
 
-              Future.delayed(
-                Duration.zero,
-                () => Navigator.pushNamedAndRemoveUntil(
-                  context,
-                  RoutePaths.layoutPath,
-                  (route) => false,
-                ),
-              );
+              Future.delayed(Duration.zero, () {
+                if (context.mounted) {
+                  return Navigator.pushNamedAndRemoveUntil(
+                    context,
+                    RoutePaths.layoutPath,
+                    (route) => false,
+                  );
+                }
+              });
             } else {
               loginLoader = false;
               emit(LoginFailedState());
@@ -170,6 +174,8 @@ class LoginCubit extends Cubit<LoginState> {
     } catch (e) {
       loginLoader = false;
       emit(LoginFailedState());
+      if (!context.mounted) return;
+
       delightfulToast(
         message: "حدث خطأ غير متوقع",
         context: context,

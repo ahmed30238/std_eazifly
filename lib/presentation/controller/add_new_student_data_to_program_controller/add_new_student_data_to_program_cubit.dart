@@ -228,6 +228,8 @@ class AddNewStudentDataToProgramCubit
         },
       );
     } catch (e) {
+      if (!context.mounted) return;
+
       delightfulToast(message: "حدث خطأ $e", context: context);
       createNewChildLoader = false;
       log("Error in updateProfile: $e");

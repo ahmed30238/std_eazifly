@@ -1,9 +1,7 @@
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 class TheExampleImage extends StatelessWidget {
-  const TheExampleImage({
-    super.key,
-  });
+  const TheExampleImage({super.key});
 
   @override
   Widget build(BuildContext context) {

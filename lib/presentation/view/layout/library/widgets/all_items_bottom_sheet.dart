@@ -105,6 +105,8 @@ class _AllItemsBottomSheetState extends State<AllItemsBottomSheet> {
                   ? () {}
                   : () async {
                       await cubit.storeFavouriteList();
+                      if (!context.mounted) return;
+
                       back(context);
                     },
               child: cubit.storeFavouriteListLoader

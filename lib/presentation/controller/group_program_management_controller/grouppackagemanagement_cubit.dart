@@ -131,8 +131,8 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     if (picked != null) {
       // تقريب الوقت إلى أقرب نصف ساعة
       TimeOfDay correctedTime = _roundToNearestHalfHour(picked);
+      if (!context.mounted) return;
 
-      // استدعاء الدالة المناسبة بناءً على النوع
       switch (timeType) {
         case 'regular':
           changeSelectedTime(correctedTime, sessionIndex, context, programId);
@@ -281,9 +281,10 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
       }
     }
 
-    // إذا كانت جميع الـ sessions مكتملة، استدعي addWeeklyAppointments
     if (allSessionsComplete) {
       await addWeeklyAppointments(context);
+      if (!context.mounted) return;
+
       await getInstructors(context, programId);
     }
   }

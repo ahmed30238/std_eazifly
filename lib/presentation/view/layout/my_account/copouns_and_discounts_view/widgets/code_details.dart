@@ -47,6 +47,8 @@ class CodeDetails extends StatelessWidget {
                       Clipboard.setData(ClipboardData(text: code)).then((
                         value,
                       ) {
+                        if (!context.mounted) return;
+
                         ScaffoldMessenger.of(
                           context,
                         ).showSnackBar(const SnackBar(content: Text("copied")));

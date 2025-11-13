@@ -16,8 +16,7 @@ class TransferSectionExampleStepTwoWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         isUpgrade
-            ? subscriptionmanagementCubit
-            .pickupgradeOrderImageFroGallery()
+            ? subscriptionmanagementCubit.pickupgradeOrderImageFroGallery()
             : subscriptionmanagementCubit.pickOrderImageFromGallery();
       },
       child: Container(

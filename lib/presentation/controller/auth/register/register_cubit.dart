@@ -211,6 +211,8 @@ class RegisterCubit extends Cubit<RegisterState> {
             emit(RegisterSuccessState());
 
             // عرض رسالة النجاح
+            if (!context.mounted) return;
+
             delightfulToast(
               message: response.message ?? "تم التسجيل بنجاح!",
               context: context,
@@ -259,6 +261,7 @@ class RegisterCubit extends Cubit<RegisterState> {
       log("💥 خطأ غير متوقع في التسجيل: $e");
       registerLoader = false;
       emit(RegisterFailedState("حدث خطأ غير متوقع: ${e.toString()}"));
+      if (!context.mounted) return;
       delightfulToast(
         message: "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى",
         context: context,
@@ -277,6 +280,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     while (attemptCount < maxRetries) {
       attemptCount++;
       log("🔄 محاولة التسجيل رقم $attemptCount من $maxRetries");
+      if (!context.mounted) return;
 
       await register(context);
 

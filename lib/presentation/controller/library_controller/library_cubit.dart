@@ -516,6 +516,8 @@ class LibraryCubit extends Cubit<LibraryState> {
           showErrorSnackBar("نوع الملف غير مدعوم", context);
       }
     } catch (e) {
+      if (!context.mounted) return;
+
       showErrorSnackBar('حدث خطأ في فتح الملف: $e', context);
     }
   }
@@ -541,7 +543,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       isPlaying = true;
       emit(AudioPlayingState());
 
-      // عرض مشغل الصوت في Bottom Sheet
+      if (!context.mounted) return;
       showAudioPlayerBottomSheet(context, title, this);
     } catch (e) {
       showErrorSnackBar('فشل في تشغيل الملف الصوتي: $e', context);
@@ -598,12 +600,13 @@ class LibraryCubit extends Cubit<LibraryState> {
     try {
       final result = await OpenFile.open(filePath);
       if (result.type != ResultType.done) {
+        if (!context.mounted) return;
+
         showErrorSnackBar('لا يوجد تطبيق مناسب لفتح هذا الملف', context);
       }
     } catch (e) {
-      if (context.mounted) {
-        return;
-      }
+      if (!context.mounted) return;
+
       showErrorSnackBar('فشل في فتح الملف: $e', context);
     }
   }
@@ -648,14 +651,15 @@ class LibraryCubit extends Cubit<LibraryState> {
       _isDownloading[fileUrl] = false;
       _downloadingProgress[fileUrl] = 1.0;
       emit(DownLoadPdfSuccessState());
-      if (context.mounted) {
-        return;
-      }
+      if (!context.mounted) return;
+
       await _openDownloadedFile(filePath: filePath, context: context);
     } catch (e) {
       _isDownloading[fileUrl] = false;
       _downloadingProgress.remove(fileUrl);
       emit(DownLoadPdfErrorState());
+      if (!context.mounted) return;
+
       showErrorSnackBar('فشل في تحميل الملف: $e', context);
     }
   }

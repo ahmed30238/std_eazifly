@@ -3,7 +3,7 @@ import 'package:eazifly_student/core/component/icons_container.dart';
 import 'package:eazifly_student/core/component/suffix_menu_form_field.dart';
 import 'package:eazifly_student/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly_student/presentation/controller/chats/chats_state.dart';
-import 'package:eazifly_student/presentation/view/chat/widgets/instrutors-tap.dart';
+import 'package:eazifly_student/presentation/view/chat/widgets/instructors_tap.dart';
 import 'package:eazifly_student/presentation/view/chat/widgets/management_tap_widget.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
