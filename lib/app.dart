@@ -23,7 +23,7 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
   // after update google play json key
   // delete released version
-  // update ci/cd + google play json key
+  // update ci/cd + google play json key..
 
   @override
   Widget build(BuildContext context) {
