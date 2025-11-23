@@ -699,7 +699,6 @@ class LectureCubit extends Cubit<LectureState> {
     double passPercentage = 50.0, // النسبة المطلوبة للنجاح
     double excellentPercentage = 85.0, // النسبة المطلوبة للامتياز
   }) {
-    // إذا كان الامتحان في حالة انتظار أو لم يتم حله بعد
     if (quizStatus == "pending" || totalMark == null || fullMark == null) {
       return StudentStatus.pending;
     }
@@ -731,14 +730,12 @@ class LectureCubit extends Cubit<LectureState> {
       return StudentStatus.pending;
     }
 
-    // حساب النسبة المئوية
     double percentage = (studentMark / maxMark) * 100;
 
     log(
       "Student Mark: $studentMark, Full Mark: $maxMark, Percentage: ${percentage.toStringAsFixed(2)}%",
     );
 
-    // تحديد الحالة بناءً على النسبة المئوية
     if (percentage >= excellentPercentage) {
       return StudentStatus.successful; // ناجح (ممتاز)
     } else if (percentage >= passPercentage) {
@@ -748,7 +745,6 @@ class LectureCubit extends Cubit<LectureState> {
     }
   }
 
-  /// دالة لحساب النسبة المئوية للعلامة
   static double calculatePercentage({
     required dynamic totalMark,
     required dynamic fullMark,
@@ -800,11 +796,11 @@ class LectureCubit extends Cubit<LectureState> {
         log("تم إلغاء اختيار الملف");
       }
     } on MissingPluginException catch (e) {
-      log("❌ Plugin غير مدعوم أو لم يتم تهيئته بعد: $e");
+      log(" Plugin غير مدعوم أو لم يتم تهيئته بعد: $e");
     } on PlatformException catch (e) {
-      log("❌ خطأ من النظام الأساسي: ${e.message}");
+      log(" خطأ من النظام الأساسي: ${e.message}");
     } catch (e) {
-      log("❌ حصل استثناء غير متوقع: $e");
+      log(" حصل استثناء غير متوقع: $e");
     }
     emit(PickedFileSuccessfully());
   }
@@ -813,7 +809,19 @@ class LectureCubit extends Cubit<LectureState> {
     required String sessionAssignmentId,
     required BuildContext context,
   }) async {
+    log("try");
+    log(sessionAssignmentId);
+    log(assignmentAnswerController.text);
+    log("file $selectedFile");
     try {
+      if (selectedFile == null) {
+        delightfulToast(message: "يجب ارفاق الملف", context: context);
+        return;
+      }
+      if (assignmentAnswerController.text.isEmpty) {
+        delightfulToast(message: "يجب ادخال الاجابة", context: context);
+        return;
+      }
       postAssignmentLoader = true;
       emit(PostAssignmentLoadingState());
 
@@ -821,12 +829,13 @@ class LectureCubit extends Cubit<LectureState> {
         sessionAssignmentId: sessionAssignmentId,
         studentAnswer: assignmentAnswerController.text,
         file: selectedFile!,
-        voiceNote: File(recordPath),
+        voiceNote: recordPath.isNotEmpty ? File(recordPath) : null,
       );
-
+      log("send data");
       final result = await postAssignmentUsecase.call(
         parameter: PostAssignmentParameters(data: data),
       );
+      log("data sent");
 
       result.fold(
         (failure) {
@@ -841,14 +850,17 @@ class LectureCubit extends Cubit<LectureState> {
           deleteRecording();
           assignmentAnswerController.clear();
 
-          Navigator.pushReplacementNamed(
-            context,
-            RoutePaths.lectureView,
-            arguments: {"programId": currentProgramId},
-          );
+          back(context);
+          // Navigator.pushReplacementNamed(
+          //   context,
+          //   RoutePaths.lectureView,
+          //   arguments: {"programId": currentProgramId},
+          // );
         },
       );
     } catch (error) {
+      if (!context.mounted) return;
+      delightfulToast(message: error.toString(), context: context);
       postAssignmentLoader = false;
       emit(PostAssignmentErrorState(error.toString()));
     }

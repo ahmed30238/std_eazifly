@@ -734,8 +734,8 @@ class Repository extends BaseRepository {
   Future<Either<Failure, PostAssignmentModel>> postAssignment({
     required PostAssignmentTojson data,
   }) async {
-    final result = await baseRemoteDataSource.postAssignment(data: data);
     try {
+      final result = await baseRemoteDataSource.postAssignment(data: data);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

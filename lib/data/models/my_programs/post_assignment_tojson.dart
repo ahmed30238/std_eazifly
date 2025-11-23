@@ -19,7 +19,6 @@ class PostAssignmentTojson {
 
     data['session_assignment_id'] = sessionAssignmentId;
     data['answer'] = studentAnswer;
-
     data['file'] = await MultipartFile.fromFile(
       file.path,
       filename: file.path.split('/').last,

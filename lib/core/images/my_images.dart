@@ -3,54 +3,54 @@ class Assets {
   Assets._();
 
   /// Assets for bottomNavBarIconsActiveLibrary
-  /// assets/bottomNavBarIcons/active-library.svg
+  /// assets/bottom_nav_bar_icons/active-library.svg
   static const String bottomNavBarIconsActiveLibrary =
-      "assets/bottomNavBarIcons/active-library.svg";
+      "assets/bottom_nav_bar_icons/active-library.svg";
 
   /// Assets for bottomNavBarIconsActiveMain
-  /// assets/bottomNavBarIcons/active-main.svg
+  /// assets/bottom_nav_bar_icons/active-main.svg
   static const String bottomNavBarIconsActiveMain =
-      "assets/bottomNavBarIcons/active-main.svg";
+      "assets/bottom_nav_bar_icons/active-main.svg";
 
   /// Assets for bottomNavBarIconsActiveMyPrograms
-  /// assets/bottomNavBarIcons/active-my-programs.svg
+  /// assets/bottom_nav_bar_icons/active-my-programs.svg
   static const String bottomNavBarIconsActiveMyPrograms =
-      "assets/bottomNavBarIcons/active-my-programs.svg";
+      "assets/bottom_nav_bar_icons/active-my-programs.svg";
 
   /// Assets for bottomNavBarIconsActiveProfile
-  /// assets/bottomNavBarIcons/active-profile.svg
+  /// assets/bottom_nav_bar_icons/active-profile.svg
   static const String bottomNavBarIconsActiveProfile =
-      "assets/bottomNavBarIcons/active-profile.svg";
+      "assets/bottom_nav_bar_icons/active-profile.svg";
 
   /// Assets for bottomNavBarIconsActivePrograms
-  /// assets/bottomNavBarIcons/active-programs.svg
+  /// assets/bottom_nav_bar_icons/active-programs.svg
   static const String bottomNavBarIconsActivePrograms =
-      "assets/bottomNavBarIcons/active-programs.svg";
+      "assets/bottom_nav_bar_icons/active-programs.svg";
 
   /// Assets for bottomNavBarIconsInactiveLibrary
-  /// assets/bottomNavBarIcons/inactive-library.svg
+  /// assets/bottom_nav_bar_icons/inactive-library.svg
   static const String bottomNavBarIconsInactiveLibrary =
-      "assets/bottomNavBarIcons/inactive-library.svg";
+      "assets/bottom_nav_bar_icons/inactive-library.svg";
 
   /// Assets for bottomNavBarIconsInactiveMain
-  /// assets/bottomNavBarIcons/inactive-main.svg
+  /// assets/bottom_nav_bar_icons/inactive-main.svg
   static const String bottomNavBarIconsInactiveMain =
-      "assets/bottomNavBarIcons/inactive-main.svg";
+      "assets/bottom_nav_bar_icons/inactive-main.svg";
 
   /// Assets for bottomNavBarIconsInactiveMyPrograms
-  /// assets/bottomNavBarIcons/inactive-my-programs.svg
+  /// assets/bottom_nav_bar_icons/inactive-my-programs.svg
   static const String bottomNavBarIconsInactiveMyPrograms =
-      "assets/bottomNavBarIcons/inactive-my-programs.svg";
+      "assets/bottom_nav_bar_icons/inactive-my-programs.svg";
 
   /// Assets for bottomNavBarIconsInactiveProfile
-  /// assets/bottomNavBarIcons/inactive-profile.svg
+  /// assets/bottom_nav_bar_icons/inactive-profile.svg
   static const String bottomNavBarIconsInactiveProfile =
-      "assets/bottomNavBarIcons/inactive-profile.svg";
+      "assets/bottom_nav_bar_icons/inactive-profile.svg";
 
   /// Assets for bottomNavBarIconsInactivePrograms
-  /// assets/bottomNavBarIcons/inactive-programs.svg
+  /// assets/bottom_nav_bar_icons/inactive-programs.svg
   static const String bottomNavBarIconsInactivePrograms =
-      "assets/bottomNavBarIcons/inactive-programs.svg";
+      "assets/bottom_nav_bar_icons/inactive-programs.svg";
 
   /// Assets for iconsAboutApp
   /// assets/icons/about_app.svg
