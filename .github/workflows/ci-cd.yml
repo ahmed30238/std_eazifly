@@ -114,7 +114,7 @@ jobs:
         uses: shorebirdtech/setup-shorebird@v1
 
       - name: 🏗️ Create Shorebird Release
-        run: shorebird release android --force
+        run: shorebird release android --no-confirm
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
