@@ -118,11 +118,15 @@ jobs:
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
+      - name: 🔑 Create Google Play Service Account JSON
+        run: |
+          echo '${{ secrets.GOOGLE_PLAY_JSON_KEY }}' > service_account.json
+
       - name: 📤 Upload to Google Play
         uses: r0adkll/upload-google-play@v1
         with:
-          serviceAccountJson: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
-          packageName: com.hodaelnas.hodaelnas
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
+          packageName: com.eazifly.student
           releaseFiles: build/app/outputs/bundle/release/app-release.aab
           track: internal
           status: completed
