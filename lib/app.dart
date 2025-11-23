@@ -21,7 +21,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  // release version
+  // after update google play json key
 
   @override
   Widget build(BuildContext context) {
