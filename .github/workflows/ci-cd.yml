@@ -59,7 +59,7 @@ jobs:
         uses: shorebirdtech/setup-shorebird@v1
 
       - name: 🔧 Create Shorebird Patch
-        run: shorebird patch android --force
+        run: shorebird patch android --no-confirm
         env:
           SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
 
