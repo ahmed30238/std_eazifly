@@ -6,12 +6,11 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 
 import 'assignment_helper_methods.dart';
 
-
 Widget buildAttachments(
-    List<String> attachments, {
-      required LectureCubit cubit,
-      required String title,
-    }) {
+  List<String> attachments, {
+  required LectureCubit cubit,
+  required String title,
+}) {
   if (attachments.isEmpty || attachments.first.isEmpty) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
