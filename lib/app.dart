@@ -22,7 +22,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
   // after update google play json key
-  // delete released version +2
+  // delete released version +3
   // update ci/cd + google play json key..
   // app id correction
   // give permission
