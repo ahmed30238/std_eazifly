@@ -24,6 +24,7 @@ class MyApp extends StatelessWidget {
   // after update google play json key
   // delete released version +2
   // update ci/cd + google play json key..
+  // app id correction
 
   @override
   Widget build(BuildContext context) {
