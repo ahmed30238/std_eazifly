@@ -2,7 +2,10 @@
 
 import 'dart:developer';
 
+import 'package:dartz/dartz.dart';
+import 'package:eazifly_student/core/enums/session_type.dart';
 import 'package:eazifly_student/core/enums/week_days.dart';
+import 'package:eazifly_student/core/general_failure/failure.dart';
 import 'package:eazifly_student/core/service_locator/service_locator.dart';
 import 'package:eazifly_student/data/models/find_instructor/request_to_find_instructor_tojson.dart';
 import 'package:eazifly_student/data/models/order_and_subscribe/assign_appointments/add_weekly_appointments_tojson.dart';
@@ -15,6 +18,7 @@ import 'package:eazifly_student/domain/entities/create_meeting_sessions_entity.d
 import 'package:eazifly_student/domain/entities/find_instructor/request_to_find_instructor_entity.dart';
 import 'package:eazifly_student/domain/entities/get_instructors_entity.dart';
 import 'package:eazifly_student/domain/entities/get_order_details_entity.dart';
+import 'package:eazifly_student/domain/entities/group_programs/get_program_group_entity.dart';
 import 'package:eazifly_student/domain/entities/my_programs/content/get_program_content_entity.dart';
 import 'package:eazifly_student/domain/entities/user/add_user_session_date_and_time_entity.dart';
 import 'package:eazifly_student/domain/use_cases/add_user_session_date_and_time_usecase.dart';
@@ -24,6 +28,7 @@ import 'package:eazifly_student/domain/use_cases/get_children_usecase.dart';
 import 'package:eazifly_student/domain/use_cases/get_instructors_usecase.dart';
 import 'package:eazifly_student/domain/use_cases/get_order_details_usecase.dart';
 import 'package:eazifly_student/domain/use_cases/get_program_content_usecase.dart';
+import 'package:eazifly_student/domain/use_cases/get_program_groups_usecase.dart';
 import 'package:eazifly_student/domain/use_cases/request_to_find_instructor_usecase.dart';
 import 'package:eazifly_student/presentation/controller/add_new_student_data_to_program_controller/add_new_student_data_to_program_cubit.dart';
 import 'package:eazifly_student/presentation/controller/layout/layout_cubit.dart';
@@ -35,6 +40,7 @@ import 'package:eazifly_student/presentation/view/layout/home_page/home_page.dar
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 import 'package:intl/intl.dart';
 
+import '../../../data/models/group_programs_models/get_program_groups.dart';
 import '../../../data/models/user/add_user_session_date_and_time_tojson.dart';
 
 part 'grouppackagemanagement_state.dart';
@@ -49,6 +55,7 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     required this.getProgramContentUsecase,
     required this.requestToFindInstructorUsecase,
     required this.addUserSessionDateAndTimeUseCase,
+    required this.getProgramGroupsUseCase,
   }) : super(GroupPackageManagementInitial());
 
   //! ui
@@ -191,7 +198,11 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
       );
       selectedStudentIndex++;
     } else {
-      Navigator.pushNamed(context, RoutePaths.layoutPath);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        RoutePaths.layoutPath,
+        (route) => false,
+      );
     }
     log("$selectedStudentIndex");
     emit(IncrementSelectedStudentndex());
@@ -889,14 +900,29 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
       emit(CreateMeetingSessionsErrorState("فهرس الطالب غير صحيح"));
       return;
     }
-    if (programContentId == -1) {
-      createMeetingSessionsLoader = false;
-      delightfulToast(message: "اختر الهدف", context: context);
-      emit(CreateMeetingSessionsErrorState("لم يتم اختيار الهدف"));
-      return;
+    int programId =
+        int.tryParse(
+          getOrderDetailsEntity?.data?.programIds?.keys.first ?? "0",
+        ) ??
+        0; // TODO: change it from first key to the requested program in case of there were multiple programs
+    if (!isGroupProgram(programId.toString())) {
+      if (programContentId == -1) {
+        createMeetingSessionsLoader = false;
+        delightfulToast(message: "اختر الهدف", context: context);
+        emit(CreateMeetingSessionsErrorState("لم يتم اختيار الهدف"));
+        return;
+      }
+    } else {
+      if (filteredGroups.isEmpty || selectedGroupIndex == -1) {
+        createMeetingSessionsLoader = false;
+        delightfulToast(message: "يجب اختيار مجموعة محددة", context: context);
+        emit(CreateMeetingSessionsErrorState("لم يتم اختيار الهدف"));
+        return;
+      }
     }
 
     int userId = addedUsersIds[selectedStudentIndex];
+
     if (userId == -1) {
       log("Error: Invalid userId: $userId");
       createMeetingSessionsLoader = false;
@@ -911,26 +937,41 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
 
     int instructorId =
         getInstructorsEntity?.data?[selectedLecturerIndex].id ?? 0;
-    int programId =
-        int.tryParse(getOrderDetailsEntity?.data?.programIds?.first ?? "0") ??
+    int duration =
+        int.tryParse(
+          getOrderDetailsEntity?.data?.duration?.toString() ?? "0",
+        ) ??
         0;
 
-    final result = await createMeetingSessionsUsecase.call(
-      parameter: CreateMeetingSessionsParameters(
-        data: CreateMeetingSessionsTojson(
-          appointments: addWeeklyAppontmentsEntity?.data ?? specifiedDates,
-          instructorId: instructorId,
-          duration:
-              int.tryParse(
-                getOrderDetailsEntity?.data?.duration?.toString() ?? "0",
-              ) ??
-              0,
-          programContentId: programContentId,
-          programId: programId,
-          userId: userId, // استخدام المتغير المتحقق منه
+    final Either<Failure, CreateMeetingSessionsEntity> result;
+    if (isGroupProgram(programId.toString())) {
+      result = await createMeetingSessionsUsecase.call(
+        parameter: CreateMeetingSessionsParameters(
+          data: CreateMeetingSessionsToJson(
+            instructorId: 140,
+            // TODO need to be handled by the backend
+            duration: duration,
+            programId: programId,
+            userId: userId,
+            numberOfSessions: getOrderDetailsEntity?.data?.numberOfSessions,
+            programGroupId: filteredGroups[selectedGroupIndex].id,
+          ),
         ),
-      ),
-    );
+      );
+    } else {
+      result = await createMeetingSessionsUsecase.call(
+        parameter: CreateMeetingSessionsParameters(
+          data: CreateMeetingSessionsToJson(
+            appointments: addWeeklyAppontmentsEntity?.data ?? specifiedDates,
+            instructorId: instructorId,
+            duration: duration,
+            programContentId: programContentId,
+            programId: programId,
+            userId: userId,
+          ),
+        ),
+      );
+    }
 
     result.fold(
       (failure) {
@@ -954,31 +995,34 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
 
         incrementSelectedStudentIndex(context);
         // clearData();
-        String dayToServer = "";
-        for (var day in dayController) {
-          dayToServer = WeekDaysEnum.values
-              .firstWhere((element) => element.title == day.text)
-              .requestValue;
+        if (!isGroupProgram(programId.toString())) {
+          String dayToServer = "";
+          for (var day in dayController) {
+            dayToServer = WeekDaysEnum.values
+                .firstWhere((element) => element.title == day.text)
+                .requestValue;
+          }
+          log("day to server is $dayToServer");
+          final times = addWeeklyAppontmentsEntity?.data
+              ?.map(
+                (e) => Times(
+                  day: dayToServer,
+                  from: DateFormat("H:mm:ss").format(e.start!).toString(),
+                  to: DateFormat("H:mm:ss").format(e.end!).toString(),
+                ),
+              )
+              .toList();
+          await addUserSessionDateAndTime(
+            instructorId: instructorId,
+            programId: programId,
+            times: times!,
+          );
         }
-        log("day to server is $dayToServer");
-        final times = addWeeklyAppontmentsEntity?.data
-            ?.map(
-              (e) => Times(
-                day: dayToServer,
-                from: DateFormat("H:mm:ss").format(e.start!).toString(),
-                to: DateFormat("H:mm:ss").format(e.end!).toString(),
-              ),
-            )
-            .toList();
-        await addUserSessionDateAndTime(
-          instructorId: instructorId,
-          programId: programId,
-          times: times!,
-        );
         createMeetingSessionsLoader = false;
         emit(CreateMeetingSessionsSuccessState());
       },
     );
+
     createMeetingSessionsLoader = false;
   }
 
@@ -1188,6 +1232,7 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     }
     toControllers.clear();
     controller?.dispose();
+    filterProgramGroupsDay.dispose();
     return super.close();
   }
 
@@ -1308,5 +1353,80 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
         emit(AddUserSessionDateAndTimeSuccessState());
       },
     );
+  }
+
+  /// Showing Groups + Filtering Groups
+  GetProgramGroupsEntity? getProgramGroupsEntity;
+  GetProgramGroupsUseCase getProgramGroupsUseCase;
+  bool getProgramGroupsLoader = false;
+
+  Future<void> getProgramGroups() async {
+    getProgramGroupsLoader = true;
+    emit(GetProgramGroupsLoaderState());
+    final result = await getProgramGroupsUseCase.call(
+      parameter: GetProgramGroupsParameters(
+        programPlanId: getOrderDetailsEntity?.data?.planId ?? 0,
+      ),
+    );
+    result.fold(
+      (l) {
+        getProgramGroupsLoader = false;
+        emit(GetProgramGroupsErrorState(message: l.message));
+      },
+      (r) {
+        getProgramGroupsEntity = r;
+        getProgramGroupsLoader = false;
+        if (r.data != null) {
+          filteredGroups = [];
+          filteredGroups.addAll(r.data!);
+        }
+        emit(GetProgramGroupsSuccessState());
+      },
+    );
+  }
+
+  bool isGroupProgram(String programId) =>
+      getOrderDetailsEntity?.data?.programIds?[programId] ==
+      SessionType.oneToMany.requestValue;
+
+  // filtering groups depends on days
+  List<GetProgramGroupsDatum> filteredGroups = [];
+
+  void changeFilteringProgramGroupsDay(String day) {
+    filterProgramGroupsDay.text = day;
+    filterGroups();
+    emit(ChangeFilteringProgramGroupsDayState());
+  }
+
+  final TextEditingController filterProgramGroupsDay = TextEditingController();
+  int selectedGroupIndex = -1;
+
+  changeSelectedGroupIndex(int index) {
+    selectedGroupIndex = index;
+    emit(ChangeSelectedGroupIndexState());
+  }
+
+  void filterGroups() {
+    filteredGroups = [];
+    log("Started filtering");
+    log(
+      "schedule Length ${getProgramGroupsEntity?.data?.first.schedule?.length}",
+    );
+    if (getProgramGroupsEntity?.data != null) {
+      for (var group in getProgramGroupsEntity!.data!) {
+        log("groups list Length ${getProgramGroupsEntity!.data!.length}");
+        if (group.schedule != null) {
+          log("group.schedule != null");
+          for (var item in group.schedule!) {
+            log("group day ${item.keys.first}");
+            if (item.keys.contains(filterProgramGroupsDay.text.toLowerCase())) {
+              log("my controller day ${filterProgramGroupsDay.text}");
+              filteredGroups.add(group);
+            }
+          }
+        }
+      }
+    }
+    emit(FilterProgramGroupsState());
   }
 }

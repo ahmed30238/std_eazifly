@@ -61,6 +61,7 @@ import 'package:eazifly_student/domain/entities/get_program_details_entities.dar
 import 'package:eazifly_student/domain/entities/get_program_payment_methods_entities.dart';
 import 'package:eazifly_student/domain/entities/get_programs_entities.dart';
 import 'package:eazifly_student/domain/entities/get_user_orders_entities.dart';
+import 'package:eazifly_student/domain/entities/group_programs/get_program_group_entity.dart';
 import 'package:eazifly_student/domain/entities/home/get_home_assigments_entity.dart';
 import 'package:eazifly_student/domain/entities/home/get_home_closest_sessions_entity.dart';
 import 'package:eazifly_student/domain/entities/home/get_home_current_session_entity.dart';
@@ -347,7 +348,7 @@ abstract class BaseRepository {
   });
 
   Future<Either<Failure, CreateMeetingSessionsEntity>> createMeetingSessions({
-    required CreateMeetingSessionsTojson data,
+    required CreateMeetingSessionsToJson data,
   });
 
   Future<Either<Failure, GetInstructorsEntity>> getInstructors({
@@ -449,6 +450,11 @@ abstract class BaseRepository {
   });
 
   Future<Either<Failure, CopounHistoryEntity>> copounHistory();
+
+  Future<Either<Failure, GetProgramGroupsEntity>> getProgramGroups({
+    required int programPlanId,
+  });
+
   Future<Either<Failure, AddUserSessionDateAndTimeEntity>>
   addUserSessionDateAndTime({required AddUserSessionDateAndTimeToJson data});
 }

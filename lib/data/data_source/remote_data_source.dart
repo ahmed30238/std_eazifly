@@ -28,6 +28,7 @@ import 'package:eazifly_student/data/models/children/get_my_children_model.dart'
 import 'package:eazifly_student/data/models/find_instructor/request_to_find_instructor_model.dart';
 import 'package:eazifly_student/data/models/find_instructor/request_to_find_instructor_tojson.dart';
 import 'package:eazifly_student/data/models/geidea_settings_model/get_geidea_data_model.dart';
+import 'package:eazifly_student/data/models/group_programs_models/get_program_groups.dart';
 import 'package:eazifly_student/data/models/home/get_home_assigments_model.dart';
 import 'package:eazifly_student/data/models/home/get_home_closest_sessions_model.dart';
 import 'package:eazifly_student/data/models/home/get_home_current_session_model.dart';
@@ -203,6 +204,8 @@ abstract class BaseRemoteDataSource {
 
   Future<GetPlanSubscriptionPeriodModel> getPlanSubscriptionPeriod();
 
+  Future<GetProgramGroupsModel> getProgramGroup({required int programPlanId});
+
   Future<GetLibraryPlansModel> getLibraryPlans({required int days});
 
   Future<LibraryOrderAndSubscriptionModel> libraryOrderAndSubscription({
@@ -307,7 +310,7 @@ abstract class BaseRemoteDataSource {
   });
 
   Future<CreateMeetingSessionsModel> createMeetingSessions({
-    required CreateMeetingSessionsTojson data,
+    required CreateMeetingSessionsToJson data,
   });
 
   Future<GetOrderDetailsModel> getOrderDetails({required int orderId});
@@ -1630,7 +1633,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
   @override
   Future<CreateMeetingSessionsModel> createMeetingSessions({
-    required CreateMeetingSessionsTojson data,
+    required CreateMeetingSessionsToJson data,
   }) async {
     var response = await NetworkCall().post(
       data: FormData.fromMap(data.toJson()),
@@ -2297,6 +2300,23 @@ class RemoteDataSource extends BaseRemoteDataSource {
     if (response?.statusCode == 200) {
       log("${response?.data}");
       return AddUserSessionDateAndTimeModel.fromJson(response?.data);
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<GetProgramGroupsModel> getProgramGroup({
+    required int programPlanId,
+  }) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getProgramGroups(programPlanId: programPlanId),
+    );
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetProgramGroupsModel.fromJson(response?.data);
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),

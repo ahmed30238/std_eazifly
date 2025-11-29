@@ -110,6 +110,22 @@ class FindInstructorLoadingState extends GroupPackageManagementState {}
 
 class ChangeIsDoneAddedState extends GroupPackageManagementState {}
 
+class GetProgramGroupsLoaderState extends GroupPackageManagementState {}
+
+class FilterProgramGroupsState extends GroupPackageManagementState {}
+class ChangeSelectedGroupIndexState extends GroupPackageManagementState {}
+
+class ChangeFilteringProgramGroupsDayState
+    extends GroupPackageManagementState {}
+
+class GetProgramGroupsErrorState extends GroupPackageManagementState {
+  final String message;
+
+  GetProgramGroupsErrorState({required this.message});
+}
+
+class GetProgramGroupsSuccessState extends GroupPackageManagementState {}
+
 class AddUserSessionDateAndTimeLoadingState
     extends GroupPackageManagementState {}
 

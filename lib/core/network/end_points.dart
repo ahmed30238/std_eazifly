@@ -20,6 +20,9 @@ class EndPoints {
   static const logout = "logout";
   static const requestToFindInstrcutor = "request/to/find/instructor";
 
+  static String getProgramGroups({required int programPlanId}) =>
+      "get/program/groups/$programPlanId";
+
   static String getLatestNotification({
     required String type,
     required int offset,

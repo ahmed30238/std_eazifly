@@ -105,6 +105,7 @@ import 'package:eazifly_student/domain/entities/get_plan_with_details_entities.d
 import 'package:eazifly_student/domain/entities/get_plans_entities.dart';
 import 'package:eazifly_student/domain/entities/get_program_details_entities.dart';
 import 'package:eazifly_student/domain/entities/get_programs_entities.dart';
+import 'package:eazifly_student/domain/entities/group_programs/get_program_group_entity.dart';
 import 'package:eazifly_student/domain/entities/home/get_home_assigments_entity.dart';
 import 'package:eazifly_student/domain/entities/home/get_home_library_entity.dart';
 import 'package:eazifly_student/domain/entities/home/get_home_quizzes_entity.dart';
@@ -850,7 +851,7 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, CreateMeetingSessionsEntity>> createMeetingSessions({
-    required CreateMeetingSessionsTojson data,
+    required CreateMeetingSessionsToJson data,
   }) async {
     try {
       final result = await baseRemoteDataSource.createMeetingSessions(
@@ -1291,10 +1292,24 @@ class Repository extends BaseRepository {
   addUserSessionDateAndTime({
     required AddUserSessionDateAndTimeToJson data,
   }) async {
-    final result = await baseRemoteDataSource.addUserSessionDateAndTime(
-      data: data,
-    );
     try {
+      final result = await baseRemoteDataSource.addUserSessionDateAndTime(
+        data: data,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetProgramGroupsEntity>> getProgramGroups({
+    required int programPlanId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getProgramGroup(
+        programPlanId: programPlanId,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(message: e.errorMessageModel.statusMessage));

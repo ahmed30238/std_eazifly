@@ -29,12 +29,15 @@ GetOrderDetailsDataModel _$GetOrderDetailsDataModelFromJson(
   ..subscripeDays = json['subscripe_days'] as String?
   ..duration = json['duration'] as String?
   ..numberOfSessionPerWeek = json['number_of_session_per_week'] as String?
-  ..startDate = json['start_date']
+  ..startDate = json['start_date'] == null
+      ? null
+      : DateTime.parse(json['start_date'] as String)
   ..numberOfSessions = (json['number_of_sessions'] as num?)?.toInt()
-  ..programIds = (json['program_ids'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList()
+  ..programIds = (json['program_ids'] as Map<String, dynamic>?)?.map(
+    (k, e) => MapEntry(k, e as String),
+  )
   ..orderStudentNumber = customInt(json['order_student_number'])
+  ..planId = customInt(json['plan_id'])
   ..numberOfSubscriptions = customInt(json['number_of_subscriptions']);
 
 Map<String, dynamic> _$GetOrderDetailsDataModelToJson(
@@ -43,9 +46,10 @@ Map<String, dynamic> _$GetOrderDetailsDataModelToJson(
   'subscripe_days': instance.subscripeDays,
   'duration': instance.duration,
   'number_of_session_per_week': instance.numberOfSessionPerWeek,
-  'start_date': instance.startDate,
+  'start_date': instance.startDate?.toIso8601String(),
   'number_of_sessions': instance.numberOfSessions,
   'program_ids': instance.programIds,
   'order_student_number': instance.orderStudentNumber,
+  'plan_id': instance.planId,
   'number_of_subscriptions': instance.numberOfSubscriptions,
 };

@@ -21,6 +21,8 @@ class GetProgramsProgramEntity {
   String? label;
   @JsonKey(name: "description")
   String? description;
+  @JsonKey(name: "relation_type")
+  String? relationType;
   @JsonKey(name: "slug")
   String? slug;
   @JsonKey(name: "goals")
@@ -55,6 +57,7 @@ class GetProgramsProgramEntity {
     this.title,
     this.label,
     this.description,
+    this.relationType,
     this.slug,
     this.goals,
     this.content,

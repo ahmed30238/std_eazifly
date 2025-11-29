@@ -16,175 +16,46 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_storage/get_storage.dart';
 
-import '../../../../data/models/auth/login_tojson.dart';
-
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit({required this.loginUsecase}) : super(LoginInitial());
 
   static LoginCubit get(context) => BlocProvider.of(context);
-  TextEditingController passwordController = TextEditingController();
+
+  final LoginUseCase loginUsecase;
+
+  // Controllers
+  final TextEditingController loginController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  final FocusNode emailFocusNode = FocusNode();
+  final FocusNode passwordFocusNode = FocusNode();
+
   bool isVisible = true;
+  bool loginLoader = false;
+  LoginEntity? entities;
 
   void changeVisibility() {
     isVisible = !isVisible;
     emit(ChangePasswordVisibility());
   }
 
-  final FocusNode emailFocusNode = FocusNode();
-  final FocusNode passwordFocusNode = FocusNode();
-
-  LoginUsecase loginUsecase;
-
-  // TextEditingController emailController = TextEditingController();
-  // TextEditingController phoneController = TextEditingController();
-  TextEditingController userNameController = TextEditingController();
-  GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  TextEditingController loginController = TextEditingController();
-
-  // TextEditingController passwordController = TextEditingController();
-  // GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  // دالة لتحديد نوع البيانات المدخلة
   String detectInputType(String input) {
     final trimmedInput = input.trim();
 
-    // التحقق من الإيميل
     final emailRegExp = RegExp(r'^[^@]+@[^@]+\.[^@]+$');
     if (emailRegExp.hasMatch(trimmedInput)) {
       return 'email';
     }
 
-    // التحقق من رقم الهاتف (أرقام فقط وقد يبدأ بـ + أو 0)
     final phoneRegExp = RegExp(r'^[\+]?[0-9\s\-\(\)]{8,15}$');
     if (phoneRegExp.hasMatch(trimmedInput)) {
       return 'phone';
     }
 
-    // إذا لم يكن إيميل أو رقم هاتف، فهو اسم مستخدم
     return 'username';
   }
 
-  LoginToJson createLoginFromSingleController() {
-    final inputValue = loginController.text.trim();
-    final inputType = detectInputType(inputValue);
-
-    switch (inputType) {
-      case 'email':
-        return LoginToJson(
-          email: inputValue,
-          password: passwordController.text,
-        );
-      case 'phone':
-        return LoginToJson(
-          phone: inputValue,
-          password: passwordController.text,
-        );
-      case 'username':
-      default:
-        return LoginToJson(
-          userName: inputValue,
-          password: passwordController.text,
-        );
-    }
-  }
-
-  //! ##################### api ##########################
-
-  bool loginLoader = false;
-  LoginEntity? entities;
-
-  Future<void> tryToLogin(BuildContext context) async {
-    if (loginLoader) return;
-
-    try {
-      loginLoader = true;
-      emit(LoginLoadingState());
-
-      final loginData = createLoginFromSingleController();
-
-      // التحقق من وجود بيانات أساسية فقط
-      if (!loginData.isValid) {
-        loginLoader = false;
-        emit(LoginFailedState());
-        delightfulToast(
-          message: "يجب إدخال رقم الهاتف أو الإيميل أو اسم المستخدم",
-          context: context,
-          toastColor: MainColors.onError,
-        );
-        return;
-      }
-
-      if (formKey.currentState!.validate()) {
-        final data = await loginUsecase.call(
-          parameter: LoginParameter(data: loginData),
-        );
-
-        data.fold(
-          (l) {
-            loginLoader = false;
-            emit(LoginFailedState());
-          },
-          (r) async {
-            context.read<LayoutCubit>().changeIndex(0);
-            if (r.data != null) {
-              await TokenUtil.saveToken(r.data?.token ?? "");
-              await GetStorage().write(
-                StorageEnum.loginModel.name,
-                jsonEncode(r.data),
-              );
-              final String fcmToken =
-                  await NotificationService.instance.getFcmToken() ??
-                  "noFcmToken";
-              log("from login this is stored FCMToken $fcmToken");
-              if (!context.mounted) return;
-
-              await HomeCubit.get(context).updateFcmToken(fcmToken: fcmToken);
-
-              loginLoader = false;
-              entities = r;
-              emit(LoginSuccessState());
-              if (!context.mounted) return;
-
-              delightfulToast(message: r.message ?? "", context: context);
-
-              Future.delayed(Duration.zero, () {
-                if (context.mounted) {
-                  return Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    RoutePaths.layoutPath,
-                    (route) => false,
-                  );
-                }
-              });
-            } else {
-              loginLoader = false;
-              emit(LoginFailedState());
-              delightfulToast(
-                message: r.message ?? "",
-                context: context,
-                toastColor: MainColors.onError,
-              );
-            }
-          },
-        );
-      } else {
-        loginLoader = false;
-        emit(LoginFailedState());
-      }
-    } catch (e) {
-      loginLoader = false;
-      emit(LoginFailedState());
-      if (!context.mounted) return;
-
-      delightfulToast(
-        message: "حدث خطأ غير متوقع",
-        context: context,
-        toastColor: MainColors.onError,
-      );
-    }
-  }
-
-  // دالة مساعدة للحصول على نوع الإدخال (اختيارية للـ UI)
   String getInputTypeDisplayText() {
     final inputValue = loginController.text.trim();
     if (inputValue.isEmpty) return "رقم الهاتف / الإيميل / اسم المستخدم";
@@ -202,10 +73,120 @@ class LoginCubit extends Cubit<LoginState> {
     }
   }
 
+  //! ##################### Login ##########################
+
+  Future<void> tryToLogin(BuildContext context) async {
+    if (loginLoader) return;
+
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
+
+    try {
+      loginLoader = true;
+      emit(LoginLoadingState());
+
+      final inputValue = loginController.text.trim();
+      final inputType = detectInputType(inputValue);
+
+      final loginParams = LoginParameter(
+        email: inputType == 'email' ? inputValue : null,
+        phone: inputType == 'phone' ? inputValue : null,
+        userName: inputType == 'username' ? inputValue : null,
+        password: passwordController.text,
+      );
+
+      final result = await loginUsecase.call(parameter: loginParams);
+
+      result.fold(
+        (failure) {
+          loginLoader = false;
+          emit(LoginFailedState());
+
+          if (!context.mounted) return;
+
+          delightfulToast(
+            message: failure.message,
+            context: context,
+            toastColor: MainColors.onError,
+          );
+        },
+
+        (loginEntity) async {
+          if (loginEntity.data == null) {
+            loginLoader = false;
+            emit(LoginFailedState());
+
+            if (!context.mounted) return;
+
+            delightfulToast(
+              message: loginEntity.message ?? "فشل تسجيل الدخول",
+              context: context,
+              toastColor: MainColors.onError,
+            );
+            return;
+          }
+
+          await TokenUtil.saveToken(loginEntity.data?.token ?? "");
+          await GetStorage().write(
+            StorageEnum.loginModel.name,
+            jsonEncode(loginEntity.data),
+          );
+
+          final String fcmToken =
+              await NotificationService.instance.getFcmToken() ?? "noFcmToken";
+          log("FCM Token: $fcmToken");
+
+          if (!context.mounted) return;
+
+          await HomeCubit.get(context).updateFcmToken(fcmToken: fcmToken);
+          if (!context.mounted) return;
+
+          context.read<LayoutCubit>().changeIndex(0);
+          loginLoader = false;
+          entities = loginEntity;
+          emit(LoginSuccessState());
+
+          if (!context.mounted) return;
+
+          delightfulToast(
+            message: loginEntity.message ?? "تم تسجيل الدخول بنجاح",
+            context: context,
+          );
+
+          Future.delayed(Duration.zero, () {
+            if (context.mounted) {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                RoutePaths.layoutPath,
+                (route) => false,
+              );
+            }
+          });
+        },
+      );
+    } catch (e) {
+      loginLoader = false;
+      emit(LoginFailedState());
+
+      if (!context.mounted) return;
+
+      delightfulToast(
+        message: "حدث خطأ غير متوقع",
+        context: context,
+        toastColor: MainColors.onError,
+      );
+
+      log("Login Error: $e");
+    }
+  }
+
   @override
   Future<void> close() {
     loginController.dispose();
     passwordController.dispose();
+    emailFocusNode.dispose();
+    passwordFocusNode.dispose();
     return super.close();
   }
 }

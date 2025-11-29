@@ -489,6 +489,7 @@ class AppRouter {
                   getInstructorsUsecase: sl(),
                   getProgramContentUsecase: sl(),
                   addUserSessionDateAndTimeUseCase: sl(),
+                  getProgramGroupsUseCase: sl(),
                 ),
               ),
               BlocProvider(

@@ -30,6 +30,7 @@ ProgramDetailsDataModel _$ProgramDetailsDataModelFromJson(
   ..title = json['title'] as String?
   ..label = json['label'] as String?
   ..description = json['description'] as String?
+  ..relationType = json['relation_type'] as String?
   ..slug = json['slug'] as String?
   ..goals = json['goals'] as String?
   ..content = json['content'] as String?
@@ -56,6 +57,7 @@ Map<String, dynamic> _$ProgramDetailsDataModelToJson(
   'title': instance.title,
   'label': instance.label,
   'description': instance.description,
+  'relation_type': instance.relationType,
   'slug': instance.slug,
   'goals': instance.goals,
   'content': instance.content,

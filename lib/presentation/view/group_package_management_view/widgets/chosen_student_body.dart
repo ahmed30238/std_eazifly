@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly_student/presentation/controller/add_new_student_data_to_program_controller/add_new_student_data_to_program_cubit.dart';
 import 'package:eazifly_student/presentation/controller/group_program_management_controller/grouppackagemanagement_cubit.dart';
 import 'package:eazifly_student/presentation/view/group_package_management_view/widgets/add_new_student_area.dart';
@@ -148,8 +150,13 @@ class _ChosenStudentBodyState extends State<ChosenStudentBody> {
                     );
                     return;
                   } else {
-                    cubit.incrementStepperIndex(context, widget.programId);
-                    cubit.fillAddedChildrenData();
+                    // if (cubit.getOrderDetailsEntity?.data?.group != null) {
+                      log("message");
+                    // }
+                    // else {
+                      cubit.incrementStepperIndex(context, widget.programId);
+                      cubit.fillAddedChildrenData();
+                    // }
                   }
                 },
             // : () {

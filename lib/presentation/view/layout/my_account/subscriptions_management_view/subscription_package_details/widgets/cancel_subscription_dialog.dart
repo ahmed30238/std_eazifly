@@ -51,7 +51,7 @@ void showCancelSubscriptionDialog(
             // زر الإلغاء
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(); // إغلاق الـ dialog
+                Navigator.of(context).pop();
               },
               child: Text(
                 "تراجع",
@@ -61,13 +61,10 @@ void showCancelSubscriptionDialog(
                 ),
               ),
             ),
-            // زر التأكيد
             ElevatedButton(
               onPressed: () {
-                Navigator.of(context).pop(); // إغلاق الـ dialog
-                cubit.cancelSubscription(
-                  mainId: mainId,
-                ); // تنفيذ إلغاء الاشتراك
+                Navigator.of(context).pop();
+                cubit.cancelSubscription(mainId: mainId,);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red,

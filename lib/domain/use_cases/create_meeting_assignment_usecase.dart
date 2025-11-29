@@ -24,7 +24,7 @@ class CreateMeetingSessionsUsecase
 }
 
 class CreateMeetingSessionsParameters {
-  final CreateMeetingSessionsTojson data;
+  final CreateMeetingSessionsToJson data;
 
   CreateMeetingSessionsParameters({required this.data});
 }

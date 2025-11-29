@@ -189,5 +189,7 @@
   "emailOrPhone": "البريد الإلكتروني أو رقم الهاتف",
   "example": "مثال : ",
   "getStarted": "بدأ الإستخدام",
-  "noAccount": "ليس لديك حساب..!  "
+  "noAccount": "ليس لديك حساب..!  ",
+  "oneToMany" : "جماعي",
+  "oneToOne": "فردي"
 }

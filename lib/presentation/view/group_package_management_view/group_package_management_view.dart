@@ -7,6 +7,7 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 class GroupPackageManagementView extends StatefulWidget {
   final String orderId;
   final String programId;
+
   const GroupPackageManagementView({
     super.key,
     required this.orderId,
@@ -51,20 +52,31 @@ class _GroupPackageManagementViewState
           Expanded(
             child: Column(
               children: [
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  height: 60.h,
-                  child: BlocBuilder(
-                    bloc: cubit,
-                    builder: (context, state) => StepProgressView(
-                      titles: titles,
-                      key: const Key("value"),
-                      icons: stepIcons,
-                      width: MediaQuery.of(context).size.width,
-                      curStep: cubit.stepperIndex,
-                      color: MainColors.primary,
-                    ),
-                  ),
+                BlocBuilder<
+                  GroupPackageManagementCubit,
+                  GroupPackageManagementState
+                >(
+                  builder: (context, state) {
+                    if (!cubit.isGroupProgram(widget.programId)) {
+                      return Container(
+                        padding: EdgeInsets.symmetric(horizontal: 16.w),
+                        height: 60.h,
+                        child: BlocBuilder(
+                          bloc: cubit,
+                          builder: (context, state) => StepProgressView(
+                            titles: titles,
+                            key: const Key("value"),
+                            icons: stepIcons,
+                            width: MediaQuery.of(context).size.width,
+                            curStep: cubit.stepperIndex,
+                            color: MainColors.primary,
+                          ),
+                        ),
+                      );
+                    } else {
+                      return const SizedBox.shrink();
+                    }
+                  },
                 ),
                 24.ph,
                 Expanded(

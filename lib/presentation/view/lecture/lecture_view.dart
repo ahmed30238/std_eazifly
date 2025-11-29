@@ -39,7 +39,6 @@ class _LectureViewState extends State<LectureView>
   static const String _lectureTutorialCompletedKey =
       'lecture_tutorial_completed';
 
-  // إعداد بيانات الطفل الابتدائي
   void _setupInitialChild() async {
     if (cubit.currentUserIndex != -1 &&
         myProgramsCubit.getAssignedChildrenToProgramEntity?.data != null) {

@@ -590,4 +590,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noAccount => 'Don\'t have an account..!  ';
+
+  @override
+  String get oneToMany => 'One To Many';
+
+  @override
+  String get oneToOne => 'One To One';
 }

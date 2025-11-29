@@ -584,4 +584,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noAccount => 'ليس لديك حساب..!  ';
+
+  @override
+  String get oneToMany => 'جماعي';
+
+  @override
+  String get oneToOne => 'فردي';
 }

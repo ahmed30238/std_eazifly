@@ -97,6 +97,7 @@ import 'package:eazifly_student/presentation/controller/payment_controller/payme
 import 'package:eazifly_student/presentation/controller/programs_under_review/programs_under_review_cubit.dart';
 import 'package:get_it/get_it.dart';
 import '../../domain/use_cases/forgot_password_usecase.dart';
+import '../../domain/use_cases/get_program_groups_usecase.dart';
 import '../../domain/use_cases/register_usecase.dart';
 import '../../domain/use_cases/reset_password_usecase.dart';
 
@@ -108,7 +109,7 @@ class ServiceLocator {
     sl.registerLazySingleton<BaseRepository>(
       () => Repository(baseRemoteDataSource: sl()),
     );
-    sl.registerLazySingleton(() => LoginUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(() => LoginUseCase(baseRepository: sl()));
     sl.registerLazySingleton(() => GetProgramsUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => GetProgramDetailsUsecase(baseRepository: sl()),
@@ -271,6 +272,9 @@ class ServiceLocator {
       () => RemoveAssignedStudentUsecase(baseRepository: sl()),
     );
     sl.registerLazySingleton(() => GetHomeLibraryUsecase(baseRepository: sl()));
+    sl.registerLazySingleton(
+      () => GetProgramGroupsUseCase(baseRepository: sl()),
+    );
     sl.registerLazySingleton(
       () => GetHomeClosestSessionsUsecase(baseRepository: sl()),
     );

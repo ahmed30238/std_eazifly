@@ -27,15 +27,17 @@ class GetOrderDetailsDataEntity {
   String? numberOfSessionPerWeek;
 
   @JsonKey(name: "start_date")
-  dynamic startDate;
+  DateTime? startDate;
 
   @JsonKey(name: "number_of_sessions")
   int? numberOfSessions;
 
   @JsonKey(name: "program_ids")
-  List<String>? programIds;
+  Map<String, String>? programIds;
   @JsonKey(name: "order_student_number", fromJson: customInt)
   int? orderStudentNumber;
+  @JsonKey(name: "plan_id", fromJson: customInt)
+  int? planId;
   @JsonKey(name: "number_of_subscriptions", fromJson: customInt)
   int? numberOfSubscriptions;
 
@@ -48,5 +50,6 @@ class GetOrderDetailsDataEntity {
     this.programIds,
     this.numberOfSubscriptions,
     this.orderStudentNumber,
+    this.planId,
   });
 }

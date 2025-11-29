@@ -19,7 +19,6 @@ class UnderReviewItemShimmer extends StatelessWidget {
         ),
         child: Column(
           children: [
-            // صورة و حالة الطلب
             Container(
               height: 180.h,
               width: double.infinity,
@@ -28,7 +27,6 @@ class UnderReviewItemShimmer extends StatelessWidget {
                 borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
               ),
             ),
-            // معلومات البرنامج
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
               child: Column(
@@ -70,7 +68,6 @@ class UnderReviewLoader extends StatelessWidget {
       child: ListView.separated(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         itemBuilder: (context, index) {
-          // var order = orders?[index];
           return const UnderReviewItemShimmer();
         },
         itemCount: 3,

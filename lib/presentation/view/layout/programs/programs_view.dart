@@ -102,7 +102,6 @@ class _ProgramsViewState extends State<ProgramsView> {
                   message: "لا يوجد برامج متاحة",
                 ).center();
               }
-
               return Expanded(
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),
@@ -111,19 +110,22 @@ class _ProgramsViewState extends State<ProgramsView> {
                     right: 16.w,
                     left: 16.w,
                   ),
-                  itemBuilder: (context, index) => ProgramItem(
-                    programEntity: programsList[index],
-                    onTap: () {
-                      var planPage = programsList[index].planPage;
-                      log("this is planPage $planPage");
-                      log("this is prog id ${programsList[index].id}");
-                      Navigator.pushNamed(
-                        context,
-                        RoutePaths.programPlansFilter,
-                        arguments: programsList[index].id,
-                      );
-                    },
-                  ),
+                  itemBuilder: (context, index) {
+                    var programs = programsList[index];
+                    return ProgramItem(
+                      programEntity: programs,
+                      onTap: () {
+                        var planPage = programs.planPage;
+                        log("this is planPage $planPage");
+                        log("this is prog id ${programs.id}");
+                        Navigator.pushNamed(
+                          context,
+                          RoutePaths.programPlansFilter,
+                          arguments: programs.id,
+                        );
+                      },
+                    );
+                  },
                   separatorBuilder: (context, index) => 16.ph,
                   itemCount: programsList.length,
                 ),

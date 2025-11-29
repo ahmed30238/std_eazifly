@@ -10,6 +10,7 @@ import 'package:flutter_html/flutter_html.dart';
 class SubscriptionPackageDetails extends StatefulWidget {
   final int mainId;
   final int planId;
+
   const SubscriptionPackageDetails({
     super.key,
     required this.mainId,
@@ -42,7 +43,7 @@ class _SubscriptionPackageDetailsState
         leadingText: lang.settings,
         isCenterTitle: true,
       ),
-      body: BlocBuilder(
+      body: BlocConsumer(
         bloc: cubit,
         builder: (context, state) {
           if (cubit.showPlanLoader) {
@@ -167,6 +168,15 @@ class _SubscriptionPackageDetailsState
               24.ph,
             ],
           );
+        },
+        listener: (BuildContext context, state) {
+          if (state is CancelSubscriptionSuccessState) {
+            delightfulToast(
+              message: "تم الغاء الاشتراك بنجاح",
+              context: context,
+            );
+          }
+
         },
       ),
     );

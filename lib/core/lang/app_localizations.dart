@@ -1237,6 +1237,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t have an account..!  '**
   String get noAccount;
+
+  /// No description provided for @oneToMany.
+  ///
+  /// In en, this message translates to:
+  /// **'One To Many'**
+  String get oneToMany;
+
+  /// No description provided for @oneToOne.
+  ///
+  /// In en, this message translates to:
+  /// **'One To One'**
+  String get oneToOne;
 }
 
 class _AppLocalizationsDelegate

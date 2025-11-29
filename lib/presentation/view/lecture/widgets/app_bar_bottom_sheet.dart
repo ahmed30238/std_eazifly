@@ -110,7 +110,7 @@ Future<dynamic> lectureAppBarModalSheet(BuildContext context, int programId) {
               child: Container(
                 padding: EdgeInsets.symmetric(vertical: 12.h),
                 margin: EdgeInsets.symmetric(horizontal: 16.h),
-                height: 45,
+                height: 45.h,
                 child: Text(
                   titles[index],
                   style: MainTextStyle.boldTextStyle(fontSize: 12),

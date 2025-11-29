@@ -23,15 +23,12 @@ class RepeatedWeeklySession extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // تأكد من وجود جلسات قبل إنشاء الـ Form
         if (numberOfSessionPerWeek > 0) ...[
-          // استخدام Flexible بدلاً من Expanded
           Flexible(
             child: Form(
               key: cubit.repeatedFormKey,
               child: ListView.separated(
                 shrinkWrap: true,
-                // مهم: للسماح للـ ListView بأخذ المساحة المطلوبة فقط
                 itemBuilder: (context, sessionIndex) => Column(
                   children: [
                     16.ph,
@@ -116,31 +113,28 @@ class RepeatedWeeklySession extends StatelessWidget {
                                     programId,
                                   );
                                 },
-                                child: AbsorbPointer(
-                                  child: CustomTextFormField(
-                                    onFieldSubmitted: (p0) {
-                                      cubit.addWeeklyAppointments(context);
-                                    },
-                                    hintText:
-                                        sessionIndex <
-                                            cubit.selectedTimes.length
-                                        ? cubit.selectedTimes[sessionIndex]
-                                        : "24 ساعة",
-                                    enabled: false,
-                                    validator: customValidation,
-                                    controller:
-                                        sessionIndex <
-                                            cubit.hoursControllers.length
-                                        ? cubit.hoursControllers[sessionIndex]
-                                        : null,
-                                    suffixIconWidget: Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 16.w,
-                                      ),
-                                      child: const Icon(
-                                        Icons.access_time,
-                                        color: Colors.grey,
-                                      ),
+                                child: CustomTextFormField(
+                                  absorbing: true,
+                                  onFieldSubmitted: (p0) {
+                                    cubit.addWeeklyAppointments(context);
+                                  },
+                                  hintText:
+                                      sessionIndex < cubit.selectedTimes.length
+                                      ? cubit.selectedTimes[sessionIndex]
+                                      : "24 ساعة",
+                                  validator: customValidation,
+                                  controller:
+                                      sessionIndex <
+                                          cubit.hoursControllers.length
+                                      ? cubit.hoursControllers[sessionIndex]
+                                      : null,
+                                  suffixIconWidget: Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 16.w,
+                                    ),
+                                    child: const Icon(
+                                      Icons.access_time,
+                                      color: Colors.grey,
                                     ),
                                   ),
                                 ),
@@ -158,9 +152,8 @@ class RepeatedWeeklySession extends StatelessWidget {
             ),
           ),
         ] else ...[
-          // في حالة عدم وجود جلسات
           SizedBox(
-            height: 200.h, // إعطاء ارتفاع ثابت
+            height: 200.h,
             child: const Center(
               child: Text(
                 "لا توجد جلسات محددة",
@@ -274,9 +267,8 @@ class RepeatedWeeklySession extends StatelessWidget {
             width: 343.w,
             radius: 16.r,
             onPressed: cubit.createMeetingSessionsLoader
-                ? () {} // تعطيل الزر أثناء التحميل
+                ? null
                 : () {
-                    // التحقق من صحة النموذج فقط إذا كان هناك جلسات
                     if (numberOfSessionPerWeek > 0 &&
                         !cubit.repeatedFormKey.currentState!.validate()) {
                       return;
