@@ -837,7 +837,7 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, AddWeeklyAppontmentsModel>> addWeeklyAppointments({
-    required AddWeeklyAppointmentsTojson data,
+    required AddWeeklyAppointmentsToJson data,
   }) async {
     try {
       final result = await baseRemoteDataSource.addWeeklyAppointments(

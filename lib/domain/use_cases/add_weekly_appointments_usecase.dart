@@ -8,7 +8,7 @@ import 'package:eazifly_student/domain/entities/add_weekly_appointments_entity.d
 class AddWeeklyAppointmentsUsecase
     extends
         BaseUsecase<
-          AddWeeklyAppontmentsEntity,
+          AddWeeklyAppointmentsEntity,
           AddWeeklyAppointmentsParameters
         > {
   final BaseRepository baseRepository;
@@ -16,7 +16,7 @@ class AddWeeklyAppointmentsUsecase
   AddWeeklyAppointmentsUsecase({required this.baseRepository});
 
   @override
-  Future<Either<Failure, AddWeeklyAppontmentsEntity>> call({
+  Future<Either<Failure, AddWeeklyAppointmentsEntity>> call({
     required AddWeeklyAppointmentsParameters parameter,
   }) async {
     return await baseRepository.addWeeklyAppointments(data: parameter.data);
@@ -24,7 +24,7 @@ class AddWeeklyAppointmentsUsecase
 }
 
 class AddWeeklyAppointmentsParameters {
-  final AddWeeklyAppointmentsTojson data;
+  final AddWeeklyAppointmentsToJson data;
 
   AddWeeklyAppointmentsParameters({required this.data});
 }

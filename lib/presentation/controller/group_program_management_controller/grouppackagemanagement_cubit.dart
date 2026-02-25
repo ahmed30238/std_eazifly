@@ -532,7 +532,7 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
   bool createMeetingSessionsLoader = false;
   GetOrderDetailsEntity? getOrderDetailsEntity;
   CreateMeetingSessionsEntity? createMeetingSessionsEntity;
-  AddWeeklyAppontmentsEntity? addWeeklyAppontmentsEntity;
+  AddWeeklyAppointmentsEntity? addWeeklyAppontmentsEntity;
   GetOrderDetailsUsecase getOrderDetailsUsecase;
   CreateMeetingSessionsUsecase createMeetingSessionsUsecase;
   AddWeeklyAppointmentsUsecase addWeeklyAppointmentsUsecase;
@@ -609,8 +609,8 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     addWeeklyAppointmentsLoader = true;
     emit(AddWeeklyAppointmentsLoadingState());
 
-    // إنشاء appointments map بناء على الأيام المختارة والأوقات المختارة
-    Map<String, String> appointmentsMap = {};
+    // إنشاء appointments list بناء على الأيام المختارة والأوقات المختارة
+    List<AppointmentData> appointments = [];
 
     // التكرار على كل session وإضافة اليوم مع وقته
     for (int i = 0; i < dayController.length; i++) {
@@ -620,28 +620,26 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
       if (dayText.isNotEmpty && serverTime.isNotEmpty) {
         // تحويل اسم اليوم العربي إلى إنجليزي
         String dayInEnglish = WeekDaysEnum.values
-            .firstWhere((element) => element.title == dayController[i].text)
+            .firstWhere((element) => element.title == dayText)
             .requestValue;
+
         if (dayInEnglish.isNotEmpty) {
-          appointmentsMap[dayInEnglish.toLowerCase()] = serverTime;
+          appointments.add(
+            AppointmentData(day: dayInEnglish.toLowerCase(), time: serverTime),
+          );
         }
       }
     }
 
     final result = await addWeeklyAppointmentsUsecase.call(
       parameter: AddWeeklyAppointmentsParameters(
-        data: AddWeeklyAppointmentsTojson(
-          startDate: DateTime.now().toString(),
-          userId: addedUsersIds[selectedStudentIndex],
-          duration:
-              int.tryParse(getOrderDetailsEntity?.data?.duration ?? "-1") ?? -1,
-          subscripeDays:
-              int.tryParse(
-                getOrderDetailsEntity?.data?.subscripeDays ?? "-1",
-              ) ??
-              -1,
-          numberOfSessions: getOrderDetailsEntity?.data?.numberOfSessions ?? -1,
-          appointments: appointmentsMap,
+        data: AddWeeklyAppointmentsToJson(
+          startDate: DateFormat('yyyy-MM-dd').format(DateTime.now()),
+          subscriptionId: 272,
+          // getOrderDetailsEntity?.data?.subscriptionId ?? -1, ///TODO
+          instructorId: 38,
+          // getOrderDetailsEntity?.data?.instructorId ?? -1, /// TODO
+          appointments: appointments,
         ),
       ),
     );
@@ -650,7 +648,6 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
       (failure) {
         addWeeklyAppointmentsLoader = false;
         emit(AddWeeklyAppointmentsErrorState(failure.message));
-        // delightfulToast(message: failure.message, context: context);
       },
       (data) {
         addWeeklyAppointmentsLoader = false;
@@ -695,7 +692,7 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     log("this is p c id $programContentId");
   }
 
-  List<AddWeeklyAppontmentsDatumEntity> specifiedDates = [];
+  List<AddWeeklyAppointmentsDatumEntity> specifiedDates = [];
 
   // دالة للتحقق من اكتمال جميع المواعيد المحددة
   void checkAndCallSpecifyAllDatesAppointments(
@@ -862,7 +859,7 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
 
           // إضافة الموعد إلى القائمة
           specifiedDates.add(
-            AddWeeklyAppontmentsDatumEntity(
+            AddWeeklyAppointmentsDatumEntity(
               start: startDateTime,
               end: endDateTime,
             ),
@@ -1037,19 +1034,42 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
   Future<void> getInstructors(BuildContext context, int programId) async {
     getInstructorsLoader = true;
     emit(GetInstructorsLoadingState());
-    log(
-      "list length ${addWeeklyAppontmentsEntity?.data?.length ?? specifiedDates.length}",
-    );
+
+    // بناء appointments list من dayController و selectedTimesOfDay
+    List<AppointmentData> appointments = [];
+
+    for (int i = 0; i < dayController.length; i++) {
+      String dayText = dayController[i].text;
+      String serverTime = getTimeForServer(i);
+
+      if (dayText.isNotEmpty && serverTime.isNotEmpty) {
+        String dayInEnglish = WeekDaysEnum.values
+            .firstWhere((element) => element.title == dayText)
+            .requestValue;
+
+        if (dayInEnglish.isNotEmpty) {
+          appointments.add(
+            AppointmentData(day: dayInEnglish.toLowerCase(), time: serverTime),
+          );
+        }
+      }
+    }
+
+    log("appointments length: ${appointments.length}");
     log("pid is $programId");
 
     final result = await getInstructorsUsecase.call(
       parameter: GetInstructorsParameters(
         data: GetInstructorsTojson(
-          appointments: addWeeklyAppontmentsEntity?.data ?? specifiedDates,
           programId: programId,
+          userId: addedUsersIds[selectedStudentIndex],
+          subscriptionId: 272, /// TODO
+          // getOrderDetailsEntity?.data?.subscriptionId ?? -1,
+          appointments: appointments,
         ),
       ),
     );
+
     result.fold(
       (failure) {
         getInstructorsLoader = false;
@@ -1253,7 +1273,7 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     required String programId,
   }) async {
     requestTofindInstructorLoader = true;
-    List<AddWeeklyAppontmentsDatumEntity> currentSessions = [];
+    List<AddWeeklyAppointmentsDatumEntity> currentSessions = [];
 
     currentSessions = addWeeklyAppontmentsEntity?.data ?? specifiedDates;
 

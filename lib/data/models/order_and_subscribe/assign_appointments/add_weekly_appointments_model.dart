@@ -3,7 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 part 'add_weekly_appointments_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
-class AddWeeklyAppontmentsModel extends AddWeeklyAppontmentsEntity {
+class AddWeeklyAppontmentsModel extends AddWeeklyAppointmentsEntity {
   AddWeeklyAppontmentsModel();
 
   factory AddWeeklyAppontmentsModel.fromJson(Map<String, dynamic> json) =>
@@ -13,7 +13,7 @@ class AddWeeklyAppontmentsModel extends AddWeeklyAppontmentsEntity {
 }
 
 @JsonSerializable(explicitToJson: true)
-class AddWeeklyAppontmentsDatumModel extends AddWeeklyAppontmentsDatumEntity {
+class AddWeeklyAppontmentsDatumModel extends AddWeeklyAppointmentsDatumEntity {
   AddWeeklyAppontmentsDatumModel();
 
   factory AddWeeklyAppontmentsDatumModel.fromJson(Map<String, dynamic> json) =>

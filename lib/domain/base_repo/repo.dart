@@ -343,8 +343,8 @@ abstract class BaseRepository {
     required int orderId,
   });
 
-  Future<Either<Failure, AddWeeklyAppontmentsEntity>> addWeeklyAppointments({
-    required AddWeeklyAppointmentsTojson data,
+  Future<Either<Failure, AddWeeklyAppointmentsEntity>> addWeeklyAppointments({
+    required AddWeeklyAppointmentsToJson data,
   });
 
   Future<Either<Failure, CreateMeetingSessionsEntity>> createMeetingSessions({

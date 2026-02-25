@@ -77,13 +77,13 @@ class RepeatedWeeklySession extends StatelessWidget {
                               );
                             },
                             child: CustomTextFormField(
+                              absorbing: true,
                               controller:
                                   sessionIndex < cubit.dayController.length
                                   ? cubit.dayController[sessionIndex]
                                   : null,
                               hintText: "اليوم",
                               validator: customValidation,
-                              enabled: false,
                             ),
                           ),
                         ),

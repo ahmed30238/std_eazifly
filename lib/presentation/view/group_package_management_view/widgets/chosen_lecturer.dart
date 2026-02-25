@@ -168,7 +168,7 @@ class _ChosenLecturerState extends State<ChosenLecturer>
                 >(
                   builder: (context, state) {
                     if (cubit.getProgramGroupsLoader) {
-                      return SizedBox(height: 200.h, child: ShimmerWidget());
+                      return SizedBox(height: 200.h, child: const ShimmerWidget());
                     }
                     if (cubit.getProgramGroupsEntity?.data?.isEmpty == true) {
                       return Container(

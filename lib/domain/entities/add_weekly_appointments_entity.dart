@@ -1,7 +1,7 @@
 import 'package:eazifly_student/data/models/order_and_subscribe/assign_appointments/add_weekly_appointments_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-class AddWeeklyAppontmentsEntity {
+class AddWeeklyAppointmentsEntity {
   @JsonKey(name: "data")
   List<AddWeeklyAppontmentsDatumModel>? data;
 
@@ -11,15 +11,15 @@ class AddWeeklyAppontmentsEntity {
   @JsonKey(name: "message")
   String? message;
 
-  AddWeeklyAppontmentsEntity({this.data, this.status, this.message});
+  AddWeeklyAppointmentsEntity({this.data, this.status, this.message});
 }
 
-class AddWeeklyAppontmentsDatumEntity {
+class AddWeeklyAppointmentsDatumEntity {
   @JsonKey(name: "start")
   DateTime? start;
 
   @JsonKey(name: "end")
   DateTime? end;
 
-  AddWeeklyAppontmentsDatumEntity({this.start, this.end});
+  AddWeeklyAppointmentsDatumEntity({this.start, this.end});
 }

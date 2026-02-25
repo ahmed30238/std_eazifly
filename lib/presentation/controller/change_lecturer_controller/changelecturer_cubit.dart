@@ -5,7 +5,6 @@ import 'package:eazifly_student/core/enums/week_days.dart';
 import 'package:eazifly_student/data/models/change_instructor/change_instructor_tojson.dart';
 import 'package:eazifly_student/data/models/find_instructor/request_to_find_instructor_tojson.dart';
 import 'package:eazifly_student/data/models/order_and_subscribe/assign_appointments/get_instructors_tojson.dart';
-import 'package:eazifly_student/domain/entities/add_weekly_appointments_entity.dart';
 import 'package:eazifly_student/domain/entities/change_instructor/change_instructor_entity.dart';
 import 'package:eazifly_student/domain/entities/change_instructor/get_change_instructor_reasons_entity.dart';
 import 'package:eazifly_student/domain/entities/change_instructor/get_remaining_program_sessions_entity.dart';
@@ -30,6 +29,8 @@ import 'package:eazifly_student/presentation/view/layout/my_programs/change_lect
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart'
     hide InitTabBarControllerState;
 
+import '../../../data/models/order_and_subscribe/assign_appointments/add_weekly_appointments_tojson.dart';
+
 class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   ChangelecturerCubit({
     required this.getRemainingProgramSessionsUsecase,
@@ -48,40 +49,39 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     getInstructorsLoader = true;
     emit(GetInstructorsLoadingState());
 
-    List<AddWeeklyAppontmentsDatumEntity> appointments = [];
+    List<AppointmentData> appointments = [];
 
-    // إذا اختار المستخدم "نفس المواعيد" - استخدم المواعيد من getRemainingProgramSessions
     if (sameDates) {
       log("same start");
-      appointments = List.generate(
-        getRemainingProgramSessionsEntity?.data?.length ?? 0,
-        (index) {
-          return AddWeeklyAppontmentsDatumEntity(
-            end: getRemainingProgramSessionsEntity!.data![index].end,
-            start: getRemainingProgramSessionsEntity!.data![index].start,
-          );
-        },
-      );
+      final data = getRemainingProgramSessionsEntity?.data ?? [];
+      for (var session in data) {
+        if (session.start != null) {
+          // تحويل رقم اليوم لاسم اليوم بالإنجليزي
+          String dayName = _getDayName(session.start!.weekday);
+          // تحويل الوقت لـ HH:mm
+          String time =
+              '${session.start!.hour.toString().padLeft(2, '0')}:${session.start!.minute.toString().padLeft(2, '0')}';
+          appointments.add(AppointmentData(day: dayName, time: time));
+        }
+      }
       log("same end");
+    } else if (newDates) {
+      for (var session in specifiedDates) {
+        if (session.start != null) {
+          String dayName = _getDayName(session.start!.weekday);
+          String time =
+              '${session.start!.hour.toString().padLeft(2, '0')}:${session.start!.minute.toString().padLeft(2, '0')}';
+          appointments.add(AppointmentData(day: dayName, time: time));
+        }
+      }
     }
-    // إذا اختار المستخدم "مواعيد جديدة" - استخدم المواعيد التي اختارها المستخدم
-    else if (newDates) {
-      appointments = List.generate(specifiedDates.length, (index) {
-        return AddWeeklyAppontmentsDatumEntity(
-          end: specifiedDates[index].end,
-          start: specifiedDates[index].start,
-        );
-      });
-    }
-    log("empty dates");
-    // إذا لم يكن هناك مواعيد، أرسل خطأ
+
     if (appointments.isEmpty) {
       getInstructorsLoader = false;
       emit(GetInstructorsErrorState("لا توجد مواعيد محددة"));
-      log("no error");
       return;
     }
-    log("error");
+
     var oldInstructorId = context
         .read<MyProgramsCubit>()
         .getAssignedChildrenToProgramEntity
@@ -93,9 +93,11 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     final result = await getInstructorsUsecase.call(
       parameter: GetInstructorsParameters(
         data: GetInstructorsTojson(
-          instructorId: oldInstructorId,
-          appointments: appointments,
           programId: context.read<LectureCubit>().currentProgramId,
+          userId: selectedStudentId,
+          subscriptionId: 272,
+          ///TODO getUserSubscriptionDataEntity?.data?.subscriptionId ?? -1,
+          appointments: appointments,
         ),
       ),
     );
@@ -111,6 +113,28 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
         emit(GetInstructorsSuccessState());
       },
     );
+  }
+
+  // helper function لتحويل رقم اليوم لاسمه بالإنجليزي
+  String _getDayName(int weekday) {
+    switch (weekday) {
+      case 1:
+        return 'monday';
+      case 2:
+        return 'tuesday';
+      case 3:
+        return 'wednesday';
+      case 4:
+        return 'thursday';
+      case 5:
+        return 'friday';
+      case 6:
+        return 'saturday';
+      case 7:
+        return 'sunday';
+      default:
+        return '';
+    }
   }
 
   // تحسين method createWeeklyAppointments لتتعامل مع أوقات صحيحة

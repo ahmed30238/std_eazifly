@@ -1,35 +1,24 @@
-import 'package:eazifly_student/domain/entities/add_weekly_appointments_entity.dart';
-import 'package:intl/intl.dart';
+import 'add_weekly_appointments_tojson.dart';
 
 class GetInstructorsTojson {
   final int programId;
-  final int? instructorId;
-  final List<AddWeeklyAppontmentsDatumEntity> appointments;
+  final int userId;
+  final int subscriptionId;
+  final List<AppointmentData> appointments;
 
   GetInstructorsTojson({
-    this.instructorId,
     required this.programId,
     required this.appointments,
+    required this.userId,
+    required this.subscriptionId,
   });
 
   Map<String, dynamic> toJson() {
-    final DateFormat formatter = DateFormat('yyyy-MM-dd HH:mm:ss');
-
     return {
+      "user_id": userId,
+      "subscription_id": subscriptionId,
       'program_id': programId,
-      'instructor_id': instructorId,
-      'appointments': appointments
-          .map(
-            (appointment) => {
-              "start": appointment.start != null
-                  ? formatter.format(appointment.start!)
-                  : null,
-              "end": appointment.end != null
-                  ? formatter.format(appointment.end!)
-                  : null,
-            },
-          )
-          .toList(),
+      'appointments': appointments.map((e) => e.toJson()).toList(),
     };
   }
 }

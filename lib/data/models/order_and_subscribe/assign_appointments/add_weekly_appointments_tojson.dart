@@ -1,29 +1,36 @@
-class AddWeeklyAppointmentsTojson {
+class AddWeeklyAppointmentsToJson {
   final String startDate;
-  final int userId;
-  final int duration;
-  final int subscripeDays;
-  final int numberOfSessions;
-  final Map<String, String> appointments;
+  final int subscriptionId;
+  final int instructorId;
+  final List<AppointmentData> appointments;
 
-  AddWeeklyAppointmentsTojson({
+  AddWeeklyAppointmentsToJson({
     required this.startDate,
-    required this.userId,
-    required this.duration,
-    required this.subscripeDays,
-    required this.numberOfSessions,
     required this.appointments,
+    required this.subscriptionId,
+    required this.instructorId,
   });
 
-  // Convert to JSON Map
   Map<String, dynamic> toJson() {
     return {
+      "subscription_id": subscriptionId,
+      "instructor_id": instructorId,
       'start_date': startDate,
-      'user_id': userId,
-      'duration': duration,
-      'subscripe_days': subscripeDays,
-      'number_of_sessions': numberOfSessions,
-      'appointments': appointments,
+      'appointments': appointments.map((e) => e.toJson()).toList(),
+    };
+  }
+}
+
+class AppointmentData {
+  final String day;
+  final String time;
+
+  AppointmentData({required this.day, required this.time});
+
+  Map<String, dynamic> toJson() {
+    return {
+      "day": day,
+      "time": time,
     };
   }
 }

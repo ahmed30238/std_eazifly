@@ -316,7 +316,7 @@ abstract class BaseRemoteDataSource {
   Future<GetOrderDetailsModel> getOrderDetails({required int orderId});
 
   Future<AddWeeklyAppontmentsModel> addWeeklyAppointments({
-    required AddWeeklyAppointmentsTojson data,
+    required AddWeeklyAppointmentsToJson data,
   });
 
   Future<GetInstructorsModel> getInstructors({
@@ -1615,7 +1615,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
   @override
   Future<AddWeeklyAppontmentsModel> addWeeklyAppointments({
-    required AddWeeklyAppointmentsTojson data,
+    required AddWeeklyAppointmentsToJson data,
   }) async {
     var response = await NetworkCall().post(
       data: data.toJson(),

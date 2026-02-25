@@ -1,4 +1,4 @@
-import 'package:eazifly_student/domain/entities/add_weekly_appointments_entity.dart';
+import '../../../../domain/entities/add_weekly_appointments_entity.dart';
 
 class CreateMeetingSessionsToJson {
   final int programId;
@@ -6,19 +6,18 @@ class CreateMeetingSessionsToJson {
   final int userId;
   final int? programContentId;
   final int duration;
-  final List<AddWeeklyAppontmentsDatumEntity>? appointments;
+  final List<AddWeeklyAppointmentsDatumEntity>? appointments;
   final int? numberOfSessions;
   final int? programGroupId;
 
   CreateMeetingSessionsToJson({
     required this.programId,
     required this.instructorId,
-    required this.duration,
     required this.userId,
     this.programContentId,
     this.appointments,
     this.programGroupId,
-    this.numberOfSessions,
+    this.numberOfSessions, required this.duration,
   });
 
   Map<String, dynamic> toJson() {

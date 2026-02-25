@@ -13,7 +13,6 @@ import 'package:requests_inspector/requests_inspector.dart';
 
 void main() async {
   Logger logger = const Logger("Main Logger");
-
   WidgetsFlutterBinding.ensureInitialized();
   // Logger logger = const Logger("Main Logger");
   await ServiceLocator().init();
