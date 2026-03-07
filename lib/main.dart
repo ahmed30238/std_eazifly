@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:quick_log/quick_log.dart';
 import 'package:requests_inspector/requests_inspector.dart';
-
+// everything related to subscripe with group program are deleted in the previous commit, so there is no need to import it here
 void main() async {
   Logger logger = const Logger("Main Logger");
   WidgetsFlutterBinding.ensureInitialized();
