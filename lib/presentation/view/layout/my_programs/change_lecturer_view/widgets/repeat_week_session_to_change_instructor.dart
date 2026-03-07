@@ -17,7 +17,6 @@ class RepeatWeekSessionToChangeInstructor extends StatelessWidget {
               "0",
         ) ??
         0;
-    // var lang = context.loc!;
     return Form(
       key: cubit.repeatedFormKey,
       child: Column(
@@ -70,10 +69,10 @@ class RepeatWeekSessionToChangeInstructor extends StatelessWidget {
                             );
                           },
                           child: CustomTextFormField(
+                            absorbing: true,
                             controller: cubit.dayController[sessionIndex],
                             hintText: "اليوم",
                             validator: customValidation,
-                            enabled: false,
                           ),
                         ),
                       ),
@@ -120,7 +119,7 @@ class RepeatWeekSessionToChangeInstructor extends StatelessWidget {
                                       sessionIndex < cubit.selectedTimes.length
                                       ? cubit.selectedTimes[sessionIndex]
                                       : "24 ساعة",
-                                  enabled: false,
+                                  absorbing: true,
                                   controller:
                                       cubit.hoursControllers[sessionIndex],
                                   suffixIconWidget: Padding(

@@ -221,7 +221,10 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
   RenewSubscriptionEntity? renewSubscriptionEntity;
   RenewSubscriptionUsecase renewSubscriptionUsecase;
 
-  Future<void> renewSubscription({required int programId}) async {
+  Future<void> renewSubscription({
+    required int programId,
+    required BuildContext context,
+  }) async {
     if (planDetailsEntity?.data?.id == null ||
         planDetailsEntity!.data!.id! <= 0) {
       log("planDetailsEntity is null");
@@ -287,6 +290,22 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
           renewSubscriptionLoader = false;
           renewSubscriptionEntity = data;
           emit(RenewSubscriptionSuccessState());
+          showAdaptiveDialog(
+            context: context,
+            builder: (context) => const CustomDialog(
+              title: "جاري مراجعة طلب التحويل",
+              subTitle: "سيتم ارسال اشعار التاكيد في اقرب وقت",
+              loader: true,
+            ),
+          );
+
+          Timer(
+            const Duration(seconds: 2),
+            () => Navigator.pushReplacementNamed(
+              context,
+              RoutePaths.programsUnderReviewView,
+            ),
+          );
         },
       );
     } catch (e) {

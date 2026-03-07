@@ -946,15 +946,13 @@ class Repository extends BaseRepository {
   @override
   Future<Either<Failure, GetInstructorAvailabilitiesEntity>>
   getInstructorAvailabilities({
-    required int instructorId,
-    required int duration,
-    required String expireDate,
+    required int userSubscriptionId,
+
   }) async {
     try {
       final result = await baseRemoteDataSource.getInstructorAvailabilities(
-        instructorId: instructorId,
-        duration: duration,
-        expireDate: expireDate,
+        userSubscriptionId: userSubscriptionId,
+
       );
       return Right(result);
     } on ServerException catch (e) {

@@ -34,6 +34,9 @@ class GetOrderDetailsDataEntity {
 
   @JsonKey(name: "program_ids")
   Map<String, String>? programIds;
+  @JsonKey(name: "subscription_id")
+  String? subscriptionId;
+
   @JsonKey(name: "order_student_number", fromJson: customInt)
   int? orderStudentNumber;
   @JsonKey(name: "plan_id", fromJson: customInt)
@@ -48,6 +51,7 @@ class GetOrderDetailsDataEntity {
     this.startDate,
     this.numberOfSessions,
     this.programIds,
+    this.subscriptionId,
     this.numberOfSubscriptions,
     this.orderStudentNumber,
     this.planId,

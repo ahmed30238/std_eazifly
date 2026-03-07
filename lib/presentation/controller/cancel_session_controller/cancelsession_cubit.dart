@@ -155,22 +155,12 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
     required BuildContext context,
   }) async {
     var lectureCubit = context.read<LectureCubit>();
-    final expireDate = context
-        .read<MyProgramsCubit>()
-        .getAssignedChildrenToProgramEntity
-        ?.data?[lectureCubit.currentUserIndex]
-        .expireDate;
-    String expireDateToApi = '';
-    if (expireDate != null) {
-      expireDateToApi = formatDate(expireDate);
-    }
+    int userSubscriptionId = 1; // TODO
     getInstructorAvailabilitiesLoader = true;
     emit(GetInstructorAvailabilitiesLoadingState());
     final result = await getInstructorAvailabilitiesUsecase.call(
       parameter: GetInstructorAvailabilitiesParameters(
-        instructorId: instructorId,
-        expireDate: expireDateToApi,
-        duration: duration,
+        userSubscriptionId: userSubscriptionId,
       ),
     );
     result.fold(
@@ -208,6 +198,13 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
             .nextSession
             ?.id ??
         -1;
+    if (sessionId == -1) {
+      delightfulToast(message: "حدث خطأ", context: context);
+      postCancelSessionLoader = false;
+      emit(PostCancelSessionErrorState("حدث خطأ"));
+
+      return;
+    }
     log("cancel this session id $sessionId");
     postCancelSessionLoader = true;
     emit(PostCancelSessionLoadingState());
@@ -324,89 +321,11 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
 
   // دالة لتنسيق التاريخ حسب المطلوب من الـ API
   String _formatSessionDate() {
-    // التحقق من وجود البيانات المطلوبة
-    if (dayController.text.isEmpty || selectedTimeSlotData == null) {
-      log("Error: dayController.text or selectedTimeSlotData is null");
-      return "";
-    }
+    if (selectedDate == null) return "";
 
-    final availabilityData = getInstructorAvailabilitiesEntity?.data;
-    if (availabilityData == null) {
-      log("Error: No availability data found");
-      return "";
-    }
-
-    // خريطة الأيام مع البيانات المقابلة
-    final daysMap = {
-      "Saturday": availabilityData.saturday,
-      "Sunday": availabilityData.sunday,
-      "Monday": availabilityData.monday,
-      "Tuesday": availabilityData.tuesday,
-      "Wednesday": availabilityData.wednesday,
-      "Thursday": availabilityData.thursday,
-      "Friday": availabilityData.friday,
-    };
-
-    // الحصول على بيانات اليوم المحدد
-    final selectedDayData = daysMap[dayController.text];
-    if (selectedDayData == null || selectedDayData.isEmpty) {
-      log("Error: No data found for selected day: $dayController.text");
-      return "";
-    }
-
-    // البحث عن الـ time slot المحدد للحصول على التاريخ الصحيح
-    for (var timeSlot in selectedDayData) {
-      if (timeSlot.startTime == selectedTimeSlotData?.startTime &&
-          timeSlot.endTime == selectedTimeSlotData?.endTime) {
-        String fullDate = timeSlot.fullDate.toString();
-        log("Found matching time slot with original date: $fullDate");
-
-        // تنسيق التاريخ ليكون في صورة YYYY-MM-DD فقط
-        if (fullDate.isNotEmpty) {
-          try {
-            // تحويل التاريخ لـ DateTime ثم استخراج التاريخ فقط
-            DateTime dateTime = DateTime.parse(fullDate);
-            String formattedDate =
-                "${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}";
-            log("Formatted date: $formattedDate");
-            return formattedDate;
-          } catch (e) {
-            log("Error parsing date: $e");
-            // في حالة فشل التحويل، نحاول استخراج التاريخ يدوياً
-            if (fullDate.contains(' ')) {
-              String datePart = fullDate.split(' ')[0];
-              log("Extracted date part: $datePart");
-              return datePart;
-            }
-            return fullDate;
-          }
-        }
-        break;
-      }
-    }
-
-    // إذا لم نجد تطابق، نحاول استخدام أول عنصر في اليوم المحدد
-    if (selectedDayData.isNotEmpty) {
-      String fallbackDate = selectedDayData[0].fullDate.toString();
-      log("Using fallback date: $fallbackDate");
-
-      if (fallbackDate.isNotEmpty) {
-        try {
-          DateTime dateTime = DateTime.parse(fallbackDate);
-          String formattedDate =
-              "${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')}";
-          return formattedDate;
-        } catch (e) {
-          if (fallbackDate.contains(' ')) {
-            return fallbackDate.split(' ')[0];
-          }
-          return fallbackDate;
-        }
-      }
-    }
-
-    log("Error: Could not find matching date for selected time slot");
-    return "";
+    return "${selectedDate!.year}-"
+        "${selectedDate!.month.toString().padLeft(2, '0')}-"
+        "${selectedDate!.day.toString().padLeft(2, '0')}";
   }
 
   void saveSelectedScheduleData({
@@ -427,7 +346,7 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
       log("Day: $dayName");
       log("Start Time: ${timeSlotData.startTime}");
       log("End Time: ${timeSlotData.endTime}");
-      log("Full Date: ${timeSlotData.fullDate}");
+      // log("Full Date: ${timeSlotData.fullDate}");
       log("================================");
     }
 
@@ -453,14 +372,14 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
 
     return isComplete;
   }
-
+  DateTime? selectedDate;
   // تحديث دالة changeSpecifiedDay لتكون أكثر شمولية
-  void changeSpecifiedDay(String day) {
+  void changeSpecifiedDay(String day, DateTime? date) {
     dayController.text = day;
+    selectedDate = date; // احفظ التاريخ الفعلي
     selectedTimeSlotData = null;
     timeController.clear();
     selectedTime = null;
-
     emit(ChangeSpecifiedDayState());
   }
 }

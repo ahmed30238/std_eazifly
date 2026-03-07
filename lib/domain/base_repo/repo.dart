@@ -365,11 +365,7 @@ abstract class BaseRepository {
   gettCancelSessionReasons();
 
   Future<Either<Failure, GetInstructorAvailabilitiesEntity>>
-  getInstructorAvailabilities({
-    required int instructorId,
-    required int duration,
-    required String expireDate,
-  });
+  getInstructorAvailabilities({required int userSubscriptionId});
 
   Future<Either<Failure, ChangeSessionDateEntity>> changeSessionDate({
     required ChangeSessionDateTojson data,

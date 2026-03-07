@@ -1,50 +1,34 @@
-import '../../../../domain/entities/add_weekly_appointments_entity.dart';
+import 'package:intl/intl.dart';
 
 class CreateMeetingSessionsToJson {
-  final int programId;
+  final int subscriptionId;
   final int instructorId;
   final int userId;
-  final int? programContentId;
-  final int duration;
-  final List<AddWeeklyAppointmentsDatumEntity>? appointments;
-  final int? numberOfSessions;
-  final int? programGroupId;
+  final List<MeetingAppointment> appointments;
 
   CreateMeetingSessionsToJson({
-    required this.programId,
+    required this.subscriptionId,
     required this.instructorId,
     required this.userId,
-    this.programContentId,
-    this.appointments,
-    this.programGroupId,
-    this.numberOfSessions, required this.duration,
+    required this.appointments,
   });
 
   Map<String, dynamic> toJson() {
-    if (appointments != null) {
-      return {
-        'program_id': programId,
-        'instructor_id': instructorId,
-        'user_id': userId,
-        "duration": duration,
-        'program_content_id': programContentId,
-        "number_of_sessions": numberOfSessions,
-        "program_group_id": programGroupId,
-        'appointments': appointments?.map((appointment) {
-          {
-            return {'start': appointment.start, 'end': appointment.end};
-          }
-        }).toList(),
-      };
-    } else {
-      return {
-        'program_id': programId,
-        'instructor_id': instructorId,
-        'user_id': userId,
-        "duration": duration,
-        "number_of_sessions": numberOfSessions,
-        "program_group_id": programGroupId,
-      };
-    }
+    return {
+      'subscription_id': subscriptionId,
+      'instructor_id': instructorId,
+      'user_id': userId,
+      'start_date': DateFormat('yyyy-MM-dd').format(DateTime.now()),
+      'appointments': appointments.map((e) => e.toJson()).toList(),
+    };
   }
+}
+
+class MeetingAppointment {
+  final String day;
+  final String time;
+
+  MeetingAppointment({required this.day, required this.time});
+
+  Map<String, dynamic> toJson() => {'day': day, 'time': time};
 }

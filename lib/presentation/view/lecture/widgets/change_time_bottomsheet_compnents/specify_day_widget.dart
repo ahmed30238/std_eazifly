@@ -48,14 +48,15 @@ class SpecifyDayWidget extends StatelessWidget {
 
                 cubit.changeSpecifiedDay(
                   weekdayToName(selectedDay?.weekday ?? 0),
+                  selectedDay,
                 );
               },
               child: CustomTextFormField(
+                absorbing: true,
                 controller: cubit.dayController,
                 hintText: cubit.dayController.text.isEmpty
                     ? "اليوم"
                     : cubit.dayController.text,
-                enabled: false,
               ),
             ),
           ),

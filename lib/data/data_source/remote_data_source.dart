@@ -338,9 +338,7 @@ abstract class BaseRemoteDataSource {
   Future<GetCancelSessionReasonModel> getCancelSessionReasons();
 
   Future<GetInstructorAvailabilitiesModel> getInstructorAvailabilities({
-    required int instructorId,
-    required int duration,
-    required String expireDate,
+    required int userSubscriptionId,
   });
 
   Future<CancelSessionModel> cancelSession({required CancelSessionTojson data});
@@ -1812,15 +1810,11 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
   @override
   Future<GetInstructorAvailabilitiesModel> getInstructorAvailabilities({
-    required int instructorId,
-    required int duration,
-    required String expireDate,
+    required int userSubscriptionId,
   }) async {
     var response = await NetworkCall().get(
       path: EndPoints.getInstructorAvailablities(
-        instructorId: instructorId,
-        expireDate: expireDate,
-        duration: duration,
+        userSubscriptionId: userSubscriptionId,
       ),
     );
     if (response?.statusCode == 200) {

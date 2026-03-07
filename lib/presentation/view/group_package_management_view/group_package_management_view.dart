@@ -53,30 +53,21 @@ class _GroupPackageManagementViewState
             child: Column(
               children: [
                 BlocBuilder<
-                  GroupPackageManagementCubit,
-                  GroupPackageManagementState
+                    GroupPackageManagementCubit,
+                    GroupPackageManagementState
                 >(
-                  builder: (context, state) {
-                    if (!cubit.isGroupProgram(widget.programId)) {
-                      return Container(
-                        padding: EdgeInsets.symmetric(horizontal: 16.w),
-                        height: 60.h,
-                        child: BlocBuilder(
-                          bloc: cubit,
-                          builder: (context, state) => StepProgressView(
-                            titles: titles,
-                            key: const Key("value"),
-                            icons: stepIcons,
-                            width: MediaQuery.of(context).size.width,
-                            curStep: cubit.stepperIndex,
-                            color: MainColors.primary,
-                          ),
-                        ),
-                      );
-                    } else {
-                      return const SizedBox.shrink();
-                    }
-                  },
+                  builder: (context, state) => Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16.w),
+                    height: 60.h,
+                    child: StepProgressView(
+                      titles: titles,
+                      key: const Key("value"),
+                      icons: stepIcons,
+                      width: MediaQuery.of(context).size.width,
+                      curStep: cubit.stepperIndex,
+                      color: MainColors.primary,
+                    ),
+                  ),
                 ),
                 24.ph,
                 Expanded(

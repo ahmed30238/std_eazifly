@@ -36,6 +36,7 @@ GetOrderDetailsDataModel _$GetOrderDetailsDataModelFromJson(
   ..programIds = (json['program_ids'] as Map<String, dynamic>?)?.map(
     (k, e) => MapEntry(k, e as String),
   )
+  ..subscriptionId = json['subscription_id'] as String?
   ..orderStudentNumber = customInt(json['order_student_number'])
   ..planId = customInt(json['plan_id'])
   ..numberOfSubscriptions = customInt(json['number_of_subscriptions']);
@@ -49,6 +50,7 @@ Map<String, dynamic> _$GetOrderDetailsDataModelToJson(
   'start_date': instance.startDate?.toIso8601String(),
   'number_of_sessions': instance.numberOfSessions,
   'program_ids': instance.programIds,
+  'subscription_id': instance.subscriptionId,
   'order_student_number': instance.orderStudentNumber,
   'plan_id': instance.planId,
   'number_of_subscriptions': instance.numberOfSubscriptions,

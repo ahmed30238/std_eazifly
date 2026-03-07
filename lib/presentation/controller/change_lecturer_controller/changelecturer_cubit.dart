@@ -56,9 +56,8 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
       final data = getRemainingProgramSessionsEntity?.data ?? [];
       for (var session in data) {
         if (session.start != null) {
-          // تحويل رقم اليوم لاسم اليوم بالإنجليزي
           String dayName = _getDayName(session.start!.weekday);
-          // تحويل الوقت لـ HH:mm
+
           String time =
               '${session.start!.hour.toString().padLeft(2, '0')}:${session.start!.minute.toString().padLeft(2, '0')}';
           appointments.add(AppointmentData(day: dayName, time: time));
@@ -66,36 +65,46 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
       }
       log("same end");
     } else if (newDates) {
+      log("new dates");
       for (var session in specifiedDates) {
+        log("entering loop");
         if (session.start != null) {
+          log("entering condition");
           String dayName = _getDayName(session.start!.weekday);
           String time =
               '${session.start!.hour.toString().padLeft(2, '0')}:${session.start!.minute.toString().padLeft(2, '0')}';
           appointments.add(AppointmentData(day: dayName, time: time));
         }
+        log("quit condition");
       }
+      log("quit loop");
     }
+    log("appointment are ${appointments.first.time}");
 
     if (appointments.isEmpty) {
       getInstructorsLoader = false;
+      log("لا توجد مواعيد محددة");
       emit(GetInstructorsErrorState("لا توجد مواعيد محددة"));
       return;
     }
+    log("1");
 
-    var oldInstructorId = context
-        .read<MyProgramsCubit>()
-        .getAssignedChildrenToProgramEntity
-        ?.data?[context.read<LectureCubit>().currentUserIndex]
-        .currentInstructorId;
+    // var oldInstructorId = context
+    //     .read<MyProgramsCubit>()
+    //     .getAssignedChildrenToProgramEntity
+    //     ?.data?[context.read<LectureCubit>().currentUserIndex]
+    //     .currentInstructorId;
 
-    log("$oldInstructorId is inst id");
+    log("2");
+    // log("$oldInstructorId is inst id");
 
     final result = await getInstructorsUsecase.call(
       parameter: GetInstructorsParameters(
         data: GetInstructorsTojson(
           programId: context.read<LectureCubit>().currentProgramId,
           userId: selectedStudentId,
-          subscriptionId: 272,
+          subscriptionId: 3174,
+
           ///TODO getUserSubscriptionDataEntity?.data?.subscriptionId ?? -1,
           appointments: appointments,
         ),
@@ -118,19 +127,19 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   // helper function لتحويل رقم اليوم لاسمه بالإنجليزي
   String _getDayName(int weekday) {
     switch (weekday) {
-      case 1:
-        return 'monday';
-      case 2:
-        return 'tuesday';
       case 3:
-        return 'wednesday';
+        return 'monday';
       case 4:
-        return 'thursday';
+        return 'tuesday';
       case 5:
-        return 'friday';
+        return 'wednesday';
       case 6:
-        return 'saturday';
+        return 'thursday';
       case 7:
+        return 'friday';
+      case 1:
+        return 'saturday';
+      case 2:
         return 'sunday';
       default:
         return '';
@@ -549,13 +558,6 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     changeInstructorLoader = true;
     emit(ChangeInstructorLoadingState());
 
-    MyProgramsCubit myProgramsCubit = context.read<MyProgramsCubit>();
-    var oldInstructorId = myProgramsCubit
-        .getAssignedChildrenToProgramEntity
-        ?.data
-        ?.first
-        .currentInstructorId; // TODO
-
     // تحديد المواعيد المناسبة بناءً على اختيار المستخدم
     List<GetRemainigProgramSessionsDatumEntity> sessionsToSend = [];
 
@@ -592,16 +594,27 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     }
     log("is new dates $newDates");
 
+    // تحويل الـ sessions إلى appointments بالشكل الجديد {day, time}
+    List<AppointmentData> appointments = sessionsToSend
+        .where((session) => session.start != null)
+        .map(
+          (session) => AppointmentData(
+            day: _getDayName(session.start!.weekday),
+            time:
+                '${session.start!.hour.toString().padLeft(2, '0')}:${session.start!.minute.toString().padLeft(2, '0')}',
+          ),
+        )
+        .toList();
+
     final result = await changeInstructorUsecase.call(
       parameter: ChangeInstructorParameters(
         isNewDate: newDates,
         data: ChangeInstructorTojson(
           reasonToChangeInstructorIds: getSelectedReasonIds(),
           instructorId: instructorId,
-          programId: context.read<LectureCubit>().currentProgramId,
-          oldInstructorId: oldInstructorId ?? -1,
-          userId: selectedStudentId,
-          sessions: sessionsToSend,
+          userSubscriptionId: 1,
+          // getUserSubscriptionDataEntity?.data?.subscriptionId ?? -1, TODO,
+          appointments: appointments,
         ),
       ),
     );
@@ -662,7 +675,9 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
       } else if (newDates) {
         // إذا اختار مواعيد جديدة، احصل على المحاضرين بناءً على المواعيد المحددة
         try {
+          log("getting");
           await getInstructors(context);
+          log("got");
           bodyIndex++;
           linearIndicatorPercent += .25;
         } catch (e) {

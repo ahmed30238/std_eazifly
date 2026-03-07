@@ -27,7 +27,7 @@ class LectureViewAppBar extends StatelessWidget implements PreferredSizeWidget {
           mainTitle: title,
           leadingText: "المواعيد",
           isCenterTitle: true,
-          leadingCustomWidth: 81.w,
+          leadingCustomWidth: 90.w,
           onLeadinTap: () => Navigator.pop(context),
           customAction: [
             InkWell(

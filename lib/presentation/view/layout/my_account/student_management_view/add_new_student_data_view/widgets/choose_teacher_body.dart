@@ -203,7 +203,7 @@ class SuggestedTeachersItem extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return CustomLowSizeButton(
                         btnColor: MainColors.background,
-                        // width: 69.w,
+                        width: 69.w,
                         text: specializations[index],
                         onTap: () {},
                       );

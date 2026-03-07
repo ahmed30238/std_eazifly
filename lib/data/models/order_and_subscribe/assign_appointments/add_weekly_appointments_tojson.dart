@@ -28,9 +28,6 @@ class AppointmentData {
   AppointmentData({required this.day, required this.time});
 
   Map<String, dynamic> toJson() {
-    return {
-      "day": day,
-      "time": time,
-    };
+    return {"day": day, "time": time};
   }
 }

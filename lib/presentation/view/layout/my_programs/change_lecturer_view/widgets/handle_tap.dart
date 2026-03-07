@@ -53,7 +53,7 @@ handleTap({
               "برجاء اختيار الطالب الذي تود تغيير المعلم له",
               style: MainTextStyle.boldTextStyle(
                 fontSize: 15,
-                color: MainColors.onError,
+                color: MainColors.error,
               ),
             ),
           ],

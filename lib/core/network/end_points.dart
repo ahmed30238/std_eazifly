@@ -82,15 +82,13 @@ class EndPoints {
   static const cancelSession = "cancel/session";
   static const checkChat = "check/chat";
 
-  static String changeSessionDate({required int sessionId}) =>
+  static String changeSessionDate({required int sessionId,}) =>
       "change/session/date/$sessionId";
-
+// session_date=2026-03-31&session_time=11:30:00&day=Tuesday
   static String getInstructorAvailablities({
-    required int duration,
-    required int instructorId,
-    required String expireDate,
+    required int userSubscriptionId,
   }) =>
-      "session/availabilities/time/$instructorId?duration=$duration&expire_date=$expireDate";
+      "session/availabilities/time?user_subscription_id=$userSubscriptionId";
 
   static String cancelSubscription({required int mainId}) =>
       "cancel/subscription/$mainId";

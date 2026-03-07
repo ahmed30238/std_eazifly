@@ -19,21 +19,13 @@ class GetInstructorAvailabilitiesUsecase
     required GetInstructorAvailabilitiesParameters parameter,
   }) async {
     return await baseRepository.getInstructorAvailabilities(
-      instructorId: parameter.instructorId,
-      expireDate: parameter.expireDate,
-      duration: parameter.duration,
+      userSubscriptionId: parameter.userSubscriptionId,
     );
   }
 }
 
 class GetInstructorAvailabilitiesParameters {
-  final int instructorId;
-  final int duration;
-  final String expireDate;
+  final int userSubscriptionId;
 
-  GetInstructorAvailabilitiesParameters({
-    required this.instructorId,
-    required this.duration,
-    required this.expireDate,
-  });
+  GetInstructorAvailabilitiesParameters({required this.userSubscriptionId});
 }

@@ -17,7 +17,7 @@ class RepeatedWeeklySession extends StatelessWidget {
         int.tryParse(
           cubit.getOrderDetailsEntity?.data?.numberOfSessionPerWeek ?? "0",
         ) ??
-        0;
+            0;
     var lang = context.loc!;
 
     return Column(
@@ -79,7 +79,7 @@ class RepeatedWeeklySession extends StatelessWidget {
                             child: CustomTextFormField(
                               absorbing: true,
                               controller:
-                                  sessionIndex < cubit.dayController.length
+                              sessionIndex < cubit.dayController.length
                                   ? cubit.dayController[sessionIndex]
                                   : null,
                               hintText: "اليوم",
@@ -91,8 +91,8 @@ class RepeatedWeeklySession extends StatelessWidget {
                     ),
                     16.ph,
                     BlocBuilder<
-                      GroupPackageManagementCubit,
-                      GroupPackageManagementState
+                        GroupPackageManagementCubit,
+                        GroupPackageManagementState
                     >(
                       builder: (context, state) {
                         final cubit = GroupPackageManagementCubit.get(context);
@@ -115,17 +115,15 @@ class RepeatedWeeklySession extends StatelessWidget {
                                 },
                                 child: CustomTextFormField(
                                   absorbing: true,
-                                  onFieldSubmitted: (p0) {
-                                    cubit.addWeeklyAppointments(context);
-                                  },
+                                  onFieldSubmitted: (p0) {},
                                   hintText:
-                                      sessionIndex < cubit.selectedTimes.length
+                                  sessionIndex < cubit.selectedTimes.length
                                       ? cubit.selectedTimes[sessionIndex]
                                       : "24 ساعة",
                                   validator: customValidation,
                                   controller:
-                                      sessionIndex <
-                                          cubit.hoursControllers.length
+                                  sessionIndex <
+                                      cubit.hoursControllers.length
                                       ? cubit.hoursControllers[sessionIndex]
                                       : null,
                                   suffixIconWidget: Padding(
@@ -163,7 +161,7 @@ class RepeatedWeeklySession extends StatelessWidget {
           ),
         ],
         16.ph,
-        if (cubit.addWeeklyAppontmentsEntity != null) ...[
+        if (cubit.getInstructorsEntity != null) ...[
           Text(
             lang.chooseAppropriateLecturer,
             style: MainTextStyle.boldTextStyle(fontSize: 12),
@@ -215,7 +213,7 @@ class RepeatedWeeklySession extends StatelessWidget {
                       ),
                       spaceText: "   ",
                       text1:
-                          "لا يوجد معلمين متوفرين في هذا الوقت برجاء اختيار مواعيد اخري او ارسال طلب لتوفير معلمين في هذا الوقت",
+                      "لا يوجد معلمين متوفرين في هذا الوقت برجاء اختيار مواعيد اخري او ارسال طلب لتوفير معلمين في هذا الوقت",
                       text2: "ارسال طلب ",
                       text2Style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
@@ -269,18 +267,18 @@ class RepeatedWeeklySession extends StatelessWidget {
             onPressed: cubit.createMeetingSessionsLoader
                 ? null
                 : () {
-                    if (numberOfSessionPerWeek > 0 &&
-                        !cubit.repeatedFormKey.currentState!.validate()) {
-                      return;
-                    }
+              if (numberOfSessionPerWeek > 0 &&
+                  !cubit.repeatedFormKey.currentState!.validate()) {
+                return;
+              }
 
-                    if (cubit.getInstructorsEntity?.data != null &&
-                        cubit.getInstructorsEntity!.data!.isNotEmpty) {
-                      cubit.createMeetingSessions(context);
-                    } else {
-                      delightfulToast(message: "غير متوفر", context: context);
-                    }
-                  },
+              if (cubit.getInstructorsEntity?.data != null &&
+                  cubit.getInstructorsEntity!.data!.isNotEmpty) {
+                cubit.createMeetingSessions(context);
+              } else {
+                delightfulToast(message: "غير متوفر", context: context);
+              }
+            },
             child: cubit.createMeetingSessionsLoader
                 ? const CircularProgressIndicator.adaptive()
                 : null,

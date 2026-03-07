@@ -36,6 +36,7 @@ class ConfirmPaymentButton extends StatelessWidget {
                   } else {
                     await subscriptionmanagementCubit.renewSubscription(
                       programId: subscriptionmanagementCubit.programId,
+                      context: context,
                     );
                   }
                 }

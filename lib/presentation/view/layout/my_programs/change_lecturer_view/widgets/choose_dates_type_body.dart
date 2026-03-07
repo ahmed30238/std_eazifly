@@ -15,7 +15,7 @@ class ChooseDatesTypeBody extends StatelessWidget {
           "أختر المواعيد المناسبة ",
           style: MainTextStyle.boldTextStyle(
             fontSize: 14,
-            color: MainColors.borderPrimary,
+            color: MainColors.primary,
           ),
         ),
         20.ph,
