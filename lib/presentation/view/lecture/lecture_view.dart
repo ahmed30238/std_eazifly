@@ -30,7 +30,7 @@ class _LectureViewState extends State<LectureView>
   late MyProgramsCubit myProgramsCubit;
   final GetStorage storage = GetStorage();
 
-  /// 🟡 Tutorial setup
+  /// Tutorial setup
   late TutorialCoachMark tutorialCoachMark;
   List<TargetFocus> targets = [];
   GlobalKey btnKey = GlobalKey();
@@ -94,7 +94,7 @@ class _LectureViewState extends State<LectureView>
     storage.write(_lectureTutorialCompletedKey, true);
   }
 
-  /// 🟡 Show tutorial coach mark
+  ///  Show tutorial coach mark
   void showTutorial() {
     initTargets();
     tutorialCoachMark = TutorialCoachMark(
@@ -112,7 +112,7 @@ class _LectureViewState extends State<LectureView>
     )..show(context: context);
   }
 
-  /// 🟡 Define what elements to highlight
+  /// Define what elements to highlight
   void initTargets() {
     targets.clear();
     targets.add(
@@ -185,7 +185,6 @@ class _LectureViewState extends State<LectureView>
                         children: [
                           buildLectureDataWithLoading(host),
                           8.pw,
-
                           buildLectureLinkWithLoading(
                             context,
                             myProgramsCubit,
@@ -219,14 +218,13 @@ class _LectureViewState extends State<LectureView>
                     0,
                 onPageChanged: (childIndex) {
                   cubit.controller.animateTo(0);
-
                   cubit.changeCurrentUserIndex(childIndex);
-                  // final myProgramsCubit = context.read<MyProgramsCubit>();
                   cubit.studentPageViewController.animateToPage(
                     childIndex,
                     duration: const Duration(microseconds: 500),
                     curve: Curves.bounceIn,
                   );
+
                   int userId =
                       myProgramsCubit
                           .getAssignedChildrenToProgramEntity
@@ -234,13 +232,13 @@ class _LectureViewState extends State<LectureView>
                           .id ??
                       -1;
                   cubit.fillUserId(userId);
+
+                  // ← التغيير هنا: بدل ما بنكال getProgramSessions بس
+                  // نرجع للتاب الأول ونخلي _handleTabChange يتولى الأمر
                   cubit.getProgramSessions(
                     programId: widget.programId,
                     userId: userId,
                   );
-                  // myProgramsCubit.getAssignedChildrenToProgram(
-                  //   programId: widget.programId,
-                  // );
                 },
               );
             },

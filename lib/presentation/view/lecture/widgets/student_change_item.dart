@@ -7,6 +7,7 @@ class StudentsChangeItem extends StatelessWidget {
   final String studentName;
   final VoidCallback onNextTap;
   final VoidCallback onBackTap;
+  final bool isDisabled;
 
   const StudentsChangeItem({
     super.key,
@@ -16,6 +17,7 @@ class StudentsChangeItem extends StatelessWidget {
     required this.studentName,
     required this.onNextTap,
     required this.onBackTap,
+    this.isDisabled = false,
   });
 
   @override
@@ -33,8 +35,13 @@ class StudentsChangeItem extends StatelessWidget {
           mainAxisAlignment: alignment ?? MainAxisAlignment.center,
           children: [
             InkWell(
-              onTap: onNextTap,
-              child: SvgPicture.asset(Assets.iconsArrowRight),
+              onTap: isDisabled ? null : onNextTap,
+              child: SvgPicture.asset(
+                Assets.iconsArrowRight,
+                colorFilter: isDisabled
+                    ? ColorFilter.mode(MainColors.inputFill, BlendMode.srcIn)
+                    : null,
+              ),
             ),
             20.pw,
             Column(
@@ -55,8 +62,13 @@ class StudentsChangeItem extends StatelessWidget {
             ),
             20.pw,
             InkWell(
-              onTap: onBackTap,
-              child: SvgPicture.asset(Assets.iconsArrowLeft),
+              onTap: isDisabled ? null : onBackTap,
+              child: SvgPicture.asset(
+                Assets.iconsArrowLeft,
+                colorFilter: isDisabled
+                    ? ColorFilter.mode(MainColors.inputFill, BlendMode.srcIn)
+                    : null,
+              ),
             ),
           ],
         ),

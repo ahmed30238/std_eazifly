@@ -4,14 +4,13 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 class LectureLink extends StatelessWidget {
   final MainAxisAlignment? linkAlignment;
   final double? width;
-  final String host;
   final LectureStatesEnum? state;
   final VoidCallback onLinkTap;
   final int programId;
+
   const LectureLink({
     super.key,
     this.width,
-    required this.host,
     this.linkAlignment,
     this.state = LectureStatesEnum.pending,
     required this.onLinkTap,
@@ -20,65 +19,49 @@ class LectureLink extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isFinished = state == LectureStatesEnum.finished;
+
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
       width: width ?? 127.w,
-      height: 80.h,
       decoration: BoxDecoration(
         color: MainColors.inputFill,
         borderRadius: BorderRadius.circular(12.r),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          12.ph,
-          Text(
-            "الرابط",
-            style: MainTextStyle.boldTextStyle(
-              fontSize: 12,
-              color: MainColors.onSurfaceSecondary,
-            ),
+          // زرار دخول المحاضرة
+          CustomElevatedButton(
+            text: "دخول",
+            onPressed: isFinished ? null : onLinkTap,
+            height: 36.h,
+            width: null,
+            radius: 32.r,
+            color: isFinished
+                ? MainColors.onSurfaceSecondary
+                : MainColors.primary,
+            textSize: 13,
           ),
-          8.ph,
-          4.pw,
-          Row(
-            children: [
-              InkWell(
-                onTap: onLinkTap,
-                child: Text(
-                  "$host Link",
-                  style:
-                      MainTextStyle.mediumTextStyle(
-                        fontSize: 14,
-                        color: state == LectureStatesEnum.finished
-                            ? MainColors.onSurfaceSecondary
-                            : MainColors.primary,
-                      ).copyWith(
-                        decoration: TextDecoration.underline,
-                        decorationColor: state == LectureStatesEnum.finished
-                            ? MainColors.onSurfaceSecondary
-                            : MainColors.primary,
-                      ),
-                ),
-              ),
-              const Spacer(),
-              InkWell(
-                onTap: () {
-                  Navigator.pushNamed(
-                    context,
-                    RoutePaths.cancelSession,
-                    arguments: programId,
-                  );
-                },
-                child: Text(
-                  "الغاء المحاضرة",
-                  style: MainTextStyle.boldTextStyle(
-                    fontSize: 12,
-                    // color: MainColors.blueTextColor,
-                  ),
-                ),
-              ),
-            ],
+
+          8.pw,
+
+          // زرار إلغاء المحاضرة
+          CustomMaterialButton(
+            text: "الغاء المحاضرة",
+            onPressed: () {
+              Navigator.pushNamed(
+                context,
+                RoutePaths.cancelSession,
+                arguments: programId,
+              );
+            },
+            height: 36.h,
+            radius: 32.r,
+            color: MainColors.surface,
+            borderColor: MainColors.primary,
+            textColor: MainColors.primary,
+            textSize: 13,
           ),
         ],
       ),

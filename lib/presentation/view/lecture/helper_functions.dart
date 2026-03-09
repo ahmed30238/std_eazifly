@@ -36,7 +36,7 @@ Future<void> confirmSelection(
     // التحقق من اكتمال البيانات
     if (cubit.isScheduleDataComplete()) {
       // استدعاء تغيير موعد الجلسة
-      await cubit.changeSessionDate(sessionId: sessionId);
+      await cubit.changeSessionDate(sessionId: sessionId, context: context);
 
       if (!context.mounted) return;
 

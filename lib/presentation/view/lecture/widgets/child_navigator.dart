@@ -85,6 +85,7 @@ class ChildrenNavigator extends StatelessWidget {
           bloc: cubit,
           builder: (context, state) {
             return StudentsChangeItem(
+              isDisabled: children.length == 1,
               studentName:
                   "${currentChild.firstName ?? ""} ${currentChild.lastName ?? ""}",
               onBackTap: () {

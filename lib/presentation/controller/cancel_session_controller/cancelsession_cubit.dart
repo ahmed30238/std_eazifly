@@ -250,7 +250,7 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
   // تحديث دالة changeSessionDate لتستخدم البيانات المحفوظة
   Future<void> changeSessionDate({
     required int sessionId,
-    // required BuildContext context,
+    required BuildContext context,
   }) async {
     // التحقق من وجود البيانات المطلوبة
     if (dayController.text.isEmpty || selectedTimeSlotData == null) {
@@ -307,6 +307,7 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
       (failure) {
         changeSessionDateLoader = false;
         log("Change session date failed: ${failure.message}");
+        delightfulToast(message: failure.message, context: context);
         emit(ChangeSessionDateErrorState(failure.message));
       },
       (data) {

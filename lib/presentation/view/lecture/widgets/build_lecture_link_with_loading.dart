@@ -21,7 +21,6 @@ Widget buildLectureLinkWithLoading(
   );
 
   return LectureLink(
-    host: host,
     programId: programId,
     width: 226.w,
     state: lectureState,
