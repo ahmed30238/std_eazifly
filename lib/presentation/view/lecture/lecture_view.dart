@@ -232,9 +232,6 @@ class _LectureViewState extends State<LectureView>
                           .id ??
                       -1;
                   cubit.fillUserId(userId);
-
-                  // ← التغيير هنا: بدل ما بنكال getProgramSessions بس
-                  // نرجع للتاب الأول ونخلي _handleTabChange يتولى الأمر
                   cubit.getProgramSessions(
                     programId: widget.programId,
                     userId: userId,

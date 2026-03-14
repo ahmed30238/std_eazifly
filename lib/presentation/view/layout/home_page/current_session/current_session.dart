@@ -6,6 +6,7 @@ import 'package:eazifly_student/presentation/controller/chats/chats_cubit.dart';
 import 'package:eazifly_student/presentation/view/layout/home_page/current_session/widgets/session_cards_widget.dart';
 import 'package:eazifly_student/presentation/view/lecture/widgets/lecture_stats_row.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../controller/chats/chats_state.dart';
 import '../../../../controller/my_programs/myprograms_cubit.dart';
@@ -20,13 +21,149 @@ class CurrentSession extends StatefulWidget {
 
 class _CurrentSessionState extends State<CurrentSession> {
   late HomeCubit cubit;
+  late ChatsCubit chatsCubit;
 
   @override
   void initState() {
-    cubit = context.read<HomeCubit>();
     super.initState();
-    cubit.getHomeCurrentSession();
+    cubit = context.read<HomeCubit>();
+    chatsCubit = context.read<ChatsCubit>();
+    _initSequentially();
   }
+
+  Future<void> _initSequentially() async {
+    await cubit.getHomeCurrentSession();
+    await cubit.checkChat();
+  }
+
+  // ─── Shimmer Helpers ───────────────────────────────────────────
+
+  /// مستطيل shimmer عام — بنستخدمه جوه كل skeleton
+  Widget _shimmerBox({
+    required double height,
+    double? width,
+    double radius = 8,
+  }) {
+    return Container(
+      height: height,
+      width: width ?? double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(radius),
+      ),
+    );
+  }
+
+  /// Wrapper واحد للـ shimmer colors عشان منكررش
+  Widget _shimmer({required Widget child}) {
+    return Shimmer.fromColors(
+      baseColor: const Color(0xFFE0E0E0),
+      highlightColor: const Color(0xFFF5F5F5),
+      child: child,
+    );
+  }
+
+  // ─── AppBar Skeleton ───────────────────────────────────────────
+  Widget _appBarSkeleton() {
+    return _shimmer(
+      child: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _shimmerBox(height: 18.h, width: 60.w, radius: 6),
+              _shimmerBox(height: 18.h, width: 120.w, radius: 6),
+              _shimmerBox(height: 18.h, width: 40.w, radius: 6),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ─── Program Card Skeleton ─────────────────────────────────────
+  Widget _programCardSkeleton() {
+    return _shimmer(
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
+        height: 78.h,
+        width: double.infinity,
+        decoration: BoxDecoration(borderRadius: 12.cr, color: Colors.white),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _shimmerBox(height: 11.h, width: 70.w, radius: 4),
+            10.5.ph,
+            _shimmerBox(height: 12.h, width: 140.w, radius: 4),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // ─── LectureStats Skeleton (3 columns) ────────────────────────
+  Widget _lectureStatsSkeleton() {
+    return _shimmer(
+      child: Row(
+        children: List.generate(3, (i) {
+          return Expanded(
+            child: Container(
+              margin: EdgeInsets.symmetric(horizontal: 6.w),
+              padding: EdgeInsets.all(12.w),
+              decoration: BoxDecoration(
+                color: MainColors.surface,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // العنوان الصغير
+                  _shimmerBox(height: 10.h, width: 50.w, radius: 4),
+                  8.ph,
+                  // القيمة
+                  _shimmerBox(height: 14.h, radius: 4),
+                  6.ph,
+                  // تفصيلة اضافية (حالة الجلسة فيها chip)
+                  if (i == 2)
+                    _shimmerBox(height: 24.h, width: 60.w, radius: 12),
+                ],
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  // ─── Buttons Skeleton ──────────────────────────────────────────
+  Widget _buttonsSkeleton() {
+    return _shimmer(
+      child: Row(
+        children: [
+          Container(
+            height: 48.h,
+            width: 196.w,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+          ),
+          8.pw,
+          Container(
+            height: 45.h,
+            width: 138.w,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ──────────────────────────────────────────────────────────────
 
   @override
   Widget build(BuildContext context) {
@@ -37,13 +174,12 @@ class _CurrentSessionState extends State<CurrentSession> {
           bloc: cubit,
           builder: (context, state) {
             if (cubit.getHomeCurrentSessionEntity == null) {
-              return const Center(child: CircularProgressIndicator());
+              return _appBarSkeleton(); // ✅ skeleton
             }
-            String title =
-                cubit.getHomeCurrentSessionEntity?.data?.programTitle ?? "";
             return CustomAppBar(
               context,
-              mainTitle: title,
+              mainTitle:
+                  cubit.getHomeCurrentSessionEntity?.data?.programTitle ?? "",
               leadingText: "المواعيد",
               isCenterTitle: true,
             );
@@ -55,14 +191,16 @@ class _CurrentSessionState extends State<CurrentSession> {
         child: Column(
           children: [
             16.ph,
+
+            // ── Program Card ──────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
                 if (cubit.getHomeCurrentSessionLoader ||
                     cubit.getHomeCurrentSessionEntity == null) {
-                  return const Center(child: CircularProgressIndicator());
+                  return _programCardSkeleton(); // ✅ skeleton
                 }
-                String title =
+                final title =
                     cubit.getHomeCurrentSessionEntity?.data?.programTitle ?? "";
                 return Container(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -102,14 +240,16 @@ class _CurrentSessionState extends State<CurrentSession> {
               },
             ),
             8.ph,
+
+            // ── LectureStats ──────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
                 if (cubit.getHomeCurrentSessionLoader ||
                     cubit.getHomeCurrentSessionEntity == null) {
-                  return const Center(child: CircularProgressIndicator());
+                  return _lectureStatsSkeleton(); // ✅ skeleton
                 }
-                var item = cubit.getHomeCurrentSessionEntity?.data;
+                final item = cubit.getHomeCurrentSessionEntity?.data;
                 log("key: ${item?.status?.key}");
                 return LectureStats(
                   horizontalPadding: 0,
@@ -130,12 +270,15 @@ class _CurrentSessionState extends State<CurrentSession> {
               },
             ),
             8.ph,
+
             SessionCardsWidget(cubit: cubit, stdTitleList: stdTitleList),
             24.ph,
+
+            // ── Late Warning ──────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
-                var item = cubit.getHomeCurrentSessionEntity?.data;
+                final item = cubit.getHomeCurrentSessionEntity?.data;
                 if (item?.status?.key == "started") {
                   return Row(
                     children: [
@@ -148,7 +291,7 @@ class _CurrentSessionState extends State<CurrentSession> {
                       4.pw,
                       Expanded(
                         child: Text(
-                          "انت متاخر  علي المحاضرة قم بالتوجة الي المحاضرة بالضغط علي الرابط المرفق",
+                          "انت متاخر علي المحاضرة قم بالتوجة الي المحاضرة بالضغط علي الرابط المرفق",
                           style: MainTextStyle.boldTextStyle(
                             fontSize: 12,
                             color: MainColors.onError,
@@ -157,19 +300,28 @@ class _CurrentSessionState extends State<CurrentSession> {
                       ),
                     ],
                   );
-                } else {
-                  return 0.ph;
                 }
+                return 0.ph;
               },
             ),
+
             const Spacer(),
+
+            // ── Action Buttons ────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
-                var item = cubit.getHomeCurrentSessionEntity?.data;
+                final item = cubit.getHomeCurrentSessionEntity?.data;
+
+                // لو البيانات لسه بتتحمل نشيل skeleton للأزرار
+                if (cubit.getHomeCurrentSessionLoader ||
+                    cubit.getHomeCurrentSessionEntity == null) {
+                  return _buttonsSkeleton(); // ✅ skeleton
+                }
 
                 return Row(
                   children: [
+                    // ── زرار المحاضرة ───────────────────────────
                     CustomElevatedButton(
                       height: 48.h,
                       width: 196.w,
@@ -182,8 +334,7 @@ class _CurrentSessionState extends State<CurrentSession> {
                             int.tryParse(item?.duration ?? "0") ?? 0;
                         final sessionId = item?.id ?? 0;
                         final meetingUrl = item?.meetingUrl;
-
-                        var lectureState = LectureStateHelper.getLectureState(
+                        final lectureState = LectureStateHelper.getLectureState(
                           nextSession: item?.sessionDatetime.toString(),
                           nextSessionDuration: int.tryParse(
                             item?.duration ?? "0",
@@ -201,6 +352,7 @@ class _CurrentSessionState extends State<CurrentSession> {
                       },
                     ),
                     8.pw,
+
                     BlocConsumer<HomeCubit, HomeState>(
                       listener: (context, state) {},
                       builder: (context, homeState) {
@@ -208,8 +360,6 @@ class _CurrentSessionState extends State<CurrentSession> {
                           selector: (state) =>
                               context.read<ChatsCubit>().getMyChatsLoader,
                           builder: (context, isChatsLoading) {
-                            bool loader =
-                                isChatsLoading || cubit.checkChatLoader;
                             return CustomElevatedButton(
                               height: 45.h,
                               width: 138.w,
@@ -219,42 +369,43 @@ class _CurrentSessionState extends State<CurrentSession> {
                               radius: 16.r,
                               text: "تواصل مع المعلم",
                               textSize: 14,
-                              onPressed: loader
-                                  ? () {}
-                                  : () async {
-                                      await cubit.checkChat();
-                                      var checkChatData =
-                                          cubit.checkChatEntity?.data;
-                                      if (checkChatData == null) {
-                                        return;
-                                      }
-                                      log(
-                                        "chat id is ${checkChatData.latestMessage?.chatId.toString()}",
-                                      );
-                                      final int chatId = checkChatData.id ?? 0;
-                                      if (!context.mounted) return;
+                              onPressed: () async {
+                                var checkChatData = cubit.checkChatEntity?.data;
 
-                                      var chatsCubit = context
-                                          .read<ChatsCubit>();
-                                      await chatsCubit.getMyChats();
-                                      chatsCubit.fillCurrentInstructor(chatId);
-                                      log(
-                                        "this is instructor name ${chatsCubit.currentInstructor?.name}",
-                                      );
-                                      if (!context.mounted) return;
+                                if (checkChatData == null) {
+                                  await cubit.checkChat();
+                                  checkChatData = cubit.checkChatEntity?.data;
+                                  if (checkChatData == null) return;
+                                }
 
-                                      Navigator.pushNamed(
-                                        context,
-                                        arguments: {
-                                          "cubit": chatsCubit,
-                                          "chatId": chatId.toString(),
-                                        },
-                                        RoutePaths.dmViewPath,
-                                      );
-                                    },
-                              child: loader
-                                  ? const CircularProgressIndicator.adaptive()
-                                  : null,
+                                final int chatId = checkChatData.id ?? 0;
+
+                                // ✅ لو getMyChats لسه شغالة نستنى — لو خلصت مش هتعمل حاجة
+                                // if (chatsCubit.getMyChatsLoader) {
+                                //   await chatsCubit.getMyChats();
+                                // }
+
+                                log(
+                                  "partic1 name is ${checkChatData.participant1?.name}",
+                                );
+                                chatsCubit.fillReceiverData(
+                                  participant1: checkChatData.participant1,
+                                  participant2: checkChatData.participant2,
+                                );
+                                log(
+                                  "instructor: ${chatsCubit.currentInstructor?.name}",
+                                );
+                                if (!context.mounted) return;
+
+                                Navigator.pushNamed(
+                                  context,
+                                  RoutePaths.dmViewPath,
+                                  arguments: {
+                                    "cubit": chatsCubit,
+                                    "chatId": chatId.toString(),
+                                  },
+                                );
+                              },
                             );
                           },
                         );

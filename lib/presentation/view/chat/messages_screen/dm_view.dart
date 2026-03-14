@@ -133,19 +133,19 @@ class _DmViewState extends State<DmView> {
           : CustomAppBar(
               context,
               onTitleTapped: () {
-                log("message");
+                log("${cubit.currentInstructor?.name}");
               },
               isDmView: true,
               isCenterTitle: true,
               mainTitle: "",
-              dmTitle: cubit.controller?.index == 0
+              dmTitle: cubit.controller?.index == 0 || cubit.controller == null
                   ? cubit.currentInstructor?.name
                   : "إدارة التطبيق",
               // getTitle(),
-              dmImageUrl: cubit.controller?.index == 0
+              dmImageUrl:
+                  cubit.controller?.index == 0 || cubit.controller == null
                   ? cubit.currentInstructor?.image
                   : "",
-              // getAvatar() ?? ,
               leadingText: "الرسائل",
               leadingIcon: Icons.arrow_back_ios,
               customAction: [

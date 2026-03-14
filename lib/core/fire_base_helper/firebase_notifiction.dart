@@ -15,16 +15,26 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_storage/get_storage.dart';
 
 // Constants
+// في NotificationConstants - ضيف الـ types الجديدة
 class NotificationConstants {
   static const String highImportanceChannelId = 'high_importance_channel';
-  static const String highImportanceChannelName =
-      'High Importance Notifications';
+  static const String highImportanceChannelName = 'High Importance Notifications';
   static const String highImportanceChannelDescription =
       'This channel is used for important notifications.';
   static const String androidIcon = '@mipmap/ic_launcher';
+
+  // Notification Types
   static const String chatNotificationType = 'chat';
+  static const String reportNotificationType = 'report';
+  static const String sessionNotificationType = 'session';      // ← جديد
+  static const String lectureNotificationType = 'lecture';      // ← جديد
+  static const String generalNotificationType = 'general';      // ← جديد
+
+  // Data Keys
   static const String chatIdKey = 'chat_id';
   static const String typeKey = 'type';
+  static const String sessionIdKey = 'session_id';             // ← جديد
+  static const String lectureIdKey = 'lecture_id';             // ← جديد
 }
 
 @pragma('vm:entry-point')

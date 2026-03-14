@@ -255,11 +255,11 @@ class _HomePageState extends State<HomePage> {
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 children: [
-                  16.ph,
-                  CustomTextFormField(
-                    hintText: lang.search,
-                    prefixIconWidget: const PrefixSearchFormField(),
-                  ),
+                  // 16.ph,
+                  // CustomTextFormField(
+                  //   hintText: lang.search,
+                  //   prefixIconWidget: const PrefixSearchFormField(),
+                  // ),
                   16.ph,
                   const HomeCarousel(),
                   if (!isGuest) ...{

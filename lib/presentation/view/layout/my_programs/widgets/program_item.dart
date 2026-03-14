@@ -1,7 +1,6 @@
 import 'package:eazifly_student/core/component/avatar_image.dart';
 import 'package:eazifly_student/presentation/view/layout/my_programs/widgets/divider.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
-import 'package:flutter_html/flutter_html.dart';
 
 class ProgramItem extends StatelessWidget {
   final VoidCallback onTap;
@@ -40,39 +39,73 @@ class ProgramItem extends StatelessWidget {
           borderRadius: 16.cr,
           color: MainColors.inputFill,
         ),
-        constraints: BoxConstraints(minHeight: 300.h),
+        constraints: BoxConstraints(minHeight: 200.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AvatarImage(
-              width: 343.w,
-              height: 163.h,
-              radius: 16.r,
-              imageUrl: image,
-            ),
-            8.ph,
-            Text(
-              title,
-              style: MainTextStyle.boldTextStyle(
-                fontSize: 14,
-                color: MainColors.onPrimary,
+            Padding(
+              padding: EdgeInsets.all(12.r),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // الصورة
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(12.r),
+                    child: AvatarImage(
+                      width: 80.w,
+                      height: 80.h,
+                      radius: 12.r,
+                      imageUrl: image,
+                    ),
+                  ),
+                  12.pw,
+                  // الاسم والوصف
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 15,
+                            color: MainColors.onPrimary,
+                          ),
+                        ),
+                        if (desc.isNotEmpty) ...{
+                          6.ph,
+                          Text(
+                            desc,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: MainTextStyle.mediumTextStyle(
+                              fontSize: 12,
+                              color: MainColors.onSurfaceSecondary,
+                            ),
+                          ),
+                        },
+                        if (status == "started") ...{8.ph, const WavyDivider()},
+                      ],
+                    ),
+                  ),
+                ],
               ),
             ),
-            4.ph,
-            Html(data: desc),
-            if (status == "started") ...{4.ph, const WavyDivider()},
+            Divider(height: 1, thickness: 1, color: MainColors.surfaceVariant),
             4.ph,
             SessionDatesDetails(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               margin: EdgeInsets.symmetric(horizontal: 16.w),
-              firstTitle: lang.nextLecture,
+              firstTitle: "عدد الحصص",
               firstSubTitle: nextLec,
               secondTitle: lang.sessionDuration,
               secondSubTitle: duration,
               isBtn: isRejoin,
               thirdSubTitle: timeDiff ?? "",
               onRejoinTap: onRejoinTap,
-              thirdTitle: lang.sessionState,
+              thirdTitle: "موعد التجديد",
             ),
             8.ph,
           ],

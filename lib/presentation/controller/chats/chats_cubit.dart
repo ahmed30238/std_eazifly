@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 import 'dart:io';
+
 import 'package:eazifly_student/core/enums/chat_participant_enum.dart';
 import 'package:eazifly_student/core/enums/chat_types.dart';
 import 'package:eazifly_student/data/models/chat_model/get_messages_model.dart';
@@ -488,8 +489,28 @@ class ChatsCubit extends Cubit<ChatsState> {
     log("this is instructor list filled");
   }
 
+  void fillReceiverData({
+    GetMyChatsParticipantModel? participant1,
+    GetMyChatsParticipantModel? participant2,
+  }) {
+    log("filling receiver - p1 type: ${participant1?.type}, p2 type: ${participant2?.type}");
+
+    if (participant1?.type == "Instructor") {
+      currentInstructor = participant1;
+      log("instructor from p1: ${currentInstructor?.name}");
+    } else if (participant2?.type == "Instructor") {
+      currentInstructor = participant2;
+      log("instructor from p2: ${currentInstructor?.name}");
+    } else {
+      // fallback: خد اللي مش User
+      currentInstructor = participant1?.type != "User" ? participant1 : participant2;
+      log("instructor fallback: ${currentInstructor?.name}");
+    }
+
+    log("filled receiver: ${currentInstructor?.name}");
+  }
+
   void fillCurrentInstructor(int chatId) {
-    // دور على المحادثة اللي ليها نفس الـ chatId
     final chat = getMyChatsEntity?.data?.firstWhere(
       (element) => element.id == chatId && element.type == "private",
       orElse: () => GetMyChatsDatumModel(),
@@ -505,6 +526,7 @@ class ChatsCubit extends Cubit<ChatsState> {
       log("img is ${currentInstructor?.image} name ${currentInstructor?.name}");
       log("chatId is $chatId");
       log("chat type is ${chat.type}");
+      log("chat prtic1 is ${chat.participant1}");
     } else {
       log("No private chat found with id $chatId");
     }

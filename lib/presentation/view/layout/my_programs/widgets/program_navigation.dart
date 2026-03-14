@@ -7,30 +7,24 @@ onMyProgramTap({
   required BuildContext context,
   required MyProgramsCubit cubit,
   required MyProgramEntity item,
-  // required DataModel loginData,
   required int noOfChildren,
   required int programId,
 }) {
-  String? sessionStatus = item.currentSession?.status;
+  // الداتا الجديدة مفيهاش current_session
+  // بنعتمد على subscription_status بدلها
+  final String? statusKey = item.subscriptionStatus?.key;
 
-  if (sessionStatus != null) {
-    if (sessionStatus == "started") {
-      _navigateToLectureDetails(context, item);
-    } else {
-      _handleNotStartedLecture(
-        context: context,
-        // isParent: isParent,
-        noOfChildren: noOfChildren,
-        cubit: cubit,
-        programId: programId,
-      );
-    }
-  } else {
-    _handleNoCurrentSession(
+  if (statusKey == "active") {
+    _handleNotStartedLecture(
       context: context,
       noOfChildren: noOfChildren,
       cubit: cubit,
       programId: programId,
+    );
+  } else {
+    delightfulToast(
+      message: "الاشتراك غير نشط",
+      context: context,
     );
   }
 }
@@ -52,31 +46,12 @@ void _handleNotStartedLecture({
   }
 }
 
-// دالة للتعامل مع عدم وجود جلسة حالية
-void _handleNoCurrentSession({
-  required BuildContext context,
-  required int noOfChildren,
-  required MyProgramsCubit cubit,
-  required int programId,
-}) {
-  if (noOfChildren > 0) {
-    _showChildrenBottomSheet(context, noOfChildren, programId, cubit);
-  } else {
-    delightfulToast(
-      message: "لم تقم بالاشتراك لاي من الطلاب في هذا البرنامج",
-      context: context,
-    );
-
-    // _navigateToProgramDetails(context, programId: programId);
-  }
-}
-
 void _showChildrenBottomSheet(
-  BuildContext context,
-  int noOfChildren,
-  int programId,
-  MyProgramsCubit cubit,
-) {
+    BuildContext context,
+    int noOfChildren,
+    int programId,
+    MyProgramsCubit cubit,
+    ) {
   showModalSheet(
     isFixedSize: true,
     maxHeight: 500.h,
@@ -98,11 +73,3 @@ void _showChildrenBottomSheet(
 //     arguments: {"programId": programId},
 //   );
 // }
-
-void _navigateToLectureDetails(BuildContext context, MyProgramEntity item) {
-  Navigator.pushNamed(
-    context,
-    RoutePaths.navigateToLectureView,
-    arguments: {"sessionId": item.currentSession?.id ?? -1},
-  );
-}

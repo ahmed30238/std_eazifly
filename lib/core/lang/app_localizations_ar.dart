@@ -590,4 +590,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get oneToOne => 'فردي';
+
+  @override
+  String get sessionPerWeek => 'حصة / اسبوع';
+
+  @override
+  String get expired => 'انتهت';
+
+  @override
+  String get expires => 'تنتهي';
 }

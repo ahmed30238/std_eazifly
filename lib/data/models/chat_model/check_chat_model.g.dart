@@ -26,12 +26,12 @@ CheckChatDataModel _$CheckChatDataModelFromJson(Map<String, dynamic> json) =>
       ..id = (json['id'] as num?)?.toInt()
       ..participant1 = json['participant1'] == null
           ? null
-          : CheckChatParticipantModel.fromJson(
+          : GetMyChatsParticipantModel.fromJson(
               json['participant1'] as Map<String, dynamic>,
             )
       ..participant2 = json['participant2'] == null
           ? null
-          : CheckChatParticipantModel.fromJson(
+          : GetMyChatsParticipantModel.fromJson(
               json['participant2'] as Map<String, dynamic>,
             )
       ..createdAt = json['created_at'] == null

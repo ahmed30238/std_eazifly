@@ -596,4 +596,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get oneToOne => 'One To One';
+
+  @override
+  String get sessionPerWeek => 'Session / Week';
+
+  @override
+  String get expired => 'Expired';
+
+  @override
+  String get expires => 'Expires';
 }

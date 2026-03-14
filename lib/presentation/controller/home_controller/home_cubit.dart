@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:carousel_slider/carousel_controller.dart';
 import 'package:eazifly_student/core/base_usecase/base_usecase.dart';
 import 'package:eazifly_student/data/models/chat_model/check_chat_tojson.dart';
@@ -279,6 +281,7 @@ class HomeCubit extends Cubit<HomeState> {
   bool checkChatLoader = false;
 
   Future<void> checkChat() async {
+    log("instructor id is ${getHomeCurrentSessionEntity?.data?.instructorId}");
     if (isGuest) return;
     checkChatLoader = true;
 

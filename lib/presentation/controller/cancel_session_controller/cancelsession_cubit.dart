@@ -154,7 +154,7 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
     required int duration,
     required BuildContext context,
   }) async {
-    var lectureCubit = context.read<LectureCubit>();
+    // var lectureCubit = context.read<LectureCubit>();
     int userSubscriptionId = 1; // TODO
     getInstructorAvailabilitiesLoader = true;
     emit(GetInstructorAvailabilitiesLoadingState());

@@ -1,6 +1,9 @@
 import 'package:eazifly_student/domain/entities/chat/check_chat_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../domain/entities/chat/get_my_chats_entity.dart';
+import 'get_my_chats_model.dart';
+
 part 'check_chat_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
@@ -34,7 +37,7 @@ class CheckChatLatestMessageModel extends CheckChatLatestMessage {
 }
 
 @JsonSerializable(explicitToJson: true)
-class CheckChatParticipantModel extends CheckChatParticipant {
+class CheckChatParticipantModel extends GetMyChatsParticipantEntity {
   CheckChatParticipantModel();
 
   factory CheckChatParticipantModel.fromJson(Map<String, dynamic> json) =>

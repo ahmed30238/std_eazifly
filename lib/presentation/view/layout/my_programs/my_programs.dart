@@ -24,7 +24,6 @@ class _MyProgramsViewState extends State<MyProgramsView> {
   late MyProgramsCubit cubit;
   final GetStorage storage = GetStorage();
 
-  // Key for storing tutorial completion status
   static const String _tutorialCompletedKey = 'my_programs_tutorial_completed';
 
   GlobalKey keyReviewButton = GlobalKey();
@@ -48,12 +47,10 @@ class _MyProgramsViewState extends State<MyProgramsView> {
     super.initState();
   }
 
-  // Check if tutorial has been completed before
   bool _isTutorialCompleted() {
     return storage.read(_tutorialCompletedKey) ?? false;
   }
 
-  // Mark tutorial as completed
   void _markTutorialCompleted() {
     storage.write(_tutorialCompletedKey, true);
   }
@@ -64,16 +61,15 @@ class _MyProgramsViewState extends State<MyProgramsView> {
     tutorialCoachMark = TutorialCoachMark(
       targets: targets,
       textSkip: lang.skip,
-
       paddingFocus: 10,
       colorShadow: Colors.black.withValues(alpha: 0.8),
       onFinish: () {
         log(lang.tutorialFinished);
-        _markTutorialCompleted(); // Mark as completed when finished
+        _markTutorialCompleted();
       },
       onSkip: () {
         log(lang.tutorialSkipped);
-        _markTutorialCompleted(); // Mark as completed when skipped
+        _markTutorialCompleted();
         return true;
       },
     )..show(context: context);
@@ -81,7 +77,6 @@ class _MyProgramsViewState extends State<MyProgramsView> {
 
   void initTargets() {
     var lang = context.loc!;
-
     targets.clear();
     targets.add(
       TargetFocus(
@@ -100,7 +95,6 @@ class _MyProgramsViewState extends State<MyProgramsView> {
     );
   }
 
-  // Optional: Method to reset tutorial (for testing or settings)
   void resetTutorial() {
     storage.remove(_tutorialCompletedKey);
   }
@@ -108,6 +102,7 @@ class _MyProgramsViewState extends State<MyProgramsView> {
   @override
   Widget build(BuildContext context) {
     var lang = context.loc!;
+
     return Scaffold(
       appBar: CustomAppBar(
         context,
@@ -143,171 +138,145 @@ class _MyProgramsViewState extends State<MyProgramsView> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // مراقبة القيمة المطلوبة بس - أفضل أداء
               final programsUnderReview = context
                   .select<ProgramsUnderReviewCubit, List?>(
                     (cubit) => cubit.getUserOrdersEntity?.data,
                   );
 
+              // ── Loading ──────────────────────────────────
               if (cubit.getMyProgramsLoader) {
                 return const MyProgramsLoader();
-              } else if (!cubit.getMyProgramsLoader) {
-                var myPrograms = cubit.getMyProgramsEntity?.data;
+              }
 
-                if (myPrograms == null ||
-                    myPrograms.isEmpty &&
-                        programsUnderReview?.isEmpty == true) {
-                  return Column(
+              // ── Error ────────────────────────────────────
+              if (state is GetMyProgramsErrorState) {
+                return Center(child: Text(state.errorMessage));
+              }
+
+              // ── Success ──────────────────────────────────
+              final myPrograms = cubit.getMyProgramsEntity?.data;
+              final hasUnderReview = programsUnderReview?.isNotEmpty == true;
+              final hasPrograms = myPrograms?.isNotEmpty == true;
+
+              // Empty state — nothing at all
+              if (!hasPrograms && !hasUnderReview) {
+                return Column(
+                  children: [
+                    NoDataAnimatedImageWidget(message: lang.noSubscriptions),
+                    24.ph,
+                    GestureDetector(
+                      onTap: () => context.read<LayoutCubit>().changeIndex(1),
+                      child: Text(
+                        lang.subscribeNow,
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 12,
+                          color: MainColors.primary,
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              }
+
+              // Only under-review programs, no active ones
+              if (!hasPrograms && hasUnderReview) {
+                return GestureDetector(
+                  onTap: () => Navigator.pushNamed(
+                    context,
+                    RoutePaths.programsUnderReviewView,
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      NoDataAnimatedImageWidget(message: lang.noSubscriptions),
-                      24.ph,
-                      GestureDetector(
-                        onTap: () {
-                          context.read<LayoutCubit>().changeIndex(1);
-                        },
+                      270.ph,
+                      Center(
                         child: Text(
-                          lang.subscribeNow,
+                          lang.programsUnderReview,
                           style: MainTextStyle.boldTextStyle(
-                            fontSize: 12,
+                            fontSize: 16,
+                            color: MainColors.primary,
+                          ),
+                        ),
+                      ),
+                      8.ph,
+                      Center(
+                        child: Text(
+                          lang.tapToAddSessions,
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 16,
                             color: MainColors.primary,
                           ),
                         ),
                       ),
                     ],
-                  );
-                } else if (programsUnderReview?.isNotEmpty == true &&
-                    myPrograms.isEmpty) {
-                  return GestureDetector(
-                    onTap: () {
-                      Navigator.pushNamed(
-                        context,
-                        RoutePaths.programsUnderReviewView,
-                      );
-                    },
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        270.ph,
-                        Center(
-                          child: Text(
-                            lang.programsUnderReview,
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: 16,
-                              color: MainColors.primary,
-                            ),
-                          ),
-                        ),
-                        8.ph,
-                        Center(
-                          child: Text(
-                            lang.tapToAddSessions,
-                            style: MainTextStyle.boldTextStyle(
-                              fontSize: 16,
-                              color: MainColors.primary,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-
-                return ListView.separated(
-                  physics: const NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    var item = myPrograms[index];
-                    bool started = item.currentSession?.status == "started";
-
-                    String nextLec = "";
-                    String formattedTimeDiff = "";
-
-                    if (item.currentSession?.status != null) {
-                      if (item.nextSession != null) {
-                        int hour = item.nextSession!.hour;
-                        int minute = item.nextSession!.minute;
-                        nextLec = convertTo12HourFormat(hour, minute);
-                        formattedTimeDiff = formatTimeDifference(
-                          item.nextSession,
-                        );
-                      } else {
-                        nextLec = lang.alreadyStarted;
-                        formattedTimeDiff = lang.ongoingNow;
-                      }
-                    } else {
-                      if (item.nextSession != null) {
-                        int hour = item.nextSession!.hour;
-                        int minute = item.nextSession!.minute;
-                        nextLec = convertTo12HourFormat(hour, minute);
-                        formattedTimeDiff = formatTimeDifference(
-                          item.nextSession,
-                        );
-                      } else {
-                        nextLec = lang.notSpecified;
-                        formattedTimeDiff = lang.notSpecified;
-                      }
-                    }
-
-                    return ProgramItem(
-                      desc: item.description ?? lang.noDescription,
-
-                      duration: "${item.duration} ${lang.minutes}",
-
-                      image: item.image ?? "",
-                      nextLec: nextLec,
-                      status: item.currentSession?.status ?? "",
-                      title: item.title ?? "",
-                      isRejoin: started,
-                      timeDiff: formattedTimeDiff,
-                      onRejoinTap: () async {
-                        await cubit.joinSession(
-                          sessionId: item.currentSession?.id ?? -1,
-                        );
-                        if (!context.mounted) return;
-
-                        Navigator.pushNamed(
-                          context,
-                          arguments: {
-                            "cubit": cubit,
-                            "sessionId": item.currentSession?.id ?? -1,
-                          },
-                          RoutePaths.navigateToLectureView,
-                        );
-                      },
-                      onTap: cubit.getAssignedChildrenLoader
-                          ? () {}
-                          : () async {
-                              await cubit
-                                  .getAssignedChildrenToProgram(
-                                    programId: item.id ?? -1,
-                                  )
-                                  .then((value) {
-                                    if (!context.mounted) return;
-
-                                    onMyProgramTap(
-                                      context: context,
-                                      cubit: cubit,
-                                      item: item,
-                                      programId: item.id ?? -1,
-                                      noOfChildren:
-                                          cubit
-                                              .getAssignedChildrenToProgramEntity
-                                              ?.data
-                                              ?.length ??
-                                          0,
-                                    );
-                                  });
-                            },
-                    );
-                  },
-                  separatorBuilder: (context, index) => 20.ph,
-                  itemCount: myPrograms.length,
+                  ),
                 );
-              } else if (state is GetMyProgramsErrorState) {
-                return Center(child: Text(state.errorMessage));
-              } else {
-                return const SizedBox();
               }
+
+              // ── Main list ─────────────────────────────────
+              return ListView.separated(
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                itemCount: myPrograms!.length,
+                separatorBuilder: (_, __) => 20.ph,
+                itemBuilder: (context, index) {
+                  final item = myPrograms[index];
+
+                  // حساب الـ duration من الـ plan
+                  final duration =
+                      "${item.plan?.duration ?? ""} ${lang.minutes}";
+
+                  // عدد الجلسات في الأسبوع كـ nextLec بدل الجلسة القادمة
+                  final sessionsPerWeek =
+                      "${item.plan?.numberOfSessionPerWeek ?? ""} ${lang.sessionPerWeek}";
+
+                  // حالة الاشتراك
+                  final statusKey = item.subscriptionStatus?.key ?? "";
+
+                  // أيام المتبقية
+                  final daysLeft = item.daysToExpire ?? 0;
+                  final daysLeftText = daysLeft > 0
+                      ? item.expireDate ?? ""
+                      : lang.expired;
+
+                  return ProgramItem(
+                    image: item.plan?.program != null ? "" : "",
+                    title: item.program ?? "",
+                    desc: item.plan?.subscriptionPlan ?? "",
+                    nextLec: sessionsPerWeek,
+                    duration: duration,
+                    status: statusKey,
+                    isRejoin: false,
+                    // مفيش current_session في الداتا الجديدة
+                    timeDiff: daysLeftText,
+                    onRejoinTap: () {},
+                    onTap: cubit.getAssignedChildrenLoader
+                        ? () {}
+                        : () async {
+                            await cubit
+                                .getAssignedChildrenToProgram(
+                                  programId: item.programId ?? -1,
+                                )
+                                .then((value) {
+                                  if (!context.mounted) return;
+
+                                  onMyProgramTap(
+                                    context: context,
+                                    cubit: cubit,
+                                    item: item,
+                                    programId: item.programId ?? -1,
+                                    noOfChildren:
+                                        cubit
+                                            .getAssignedChildrenToProgramEntity
+                                            ?.data
+                                            ?.length ??
+                                        0,
+                                  );
+                                });
+                          },
+                  );
+                },
+              );
             },
           ),
           20.ph,

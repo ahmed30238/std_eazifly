@@ -745,10 +745,7 @@ class AppRouter {
 
       case RoutePaths.currentSession:
         return createRoute(
-          MultiBlocProvider(
-            providers: [BlocProvider.value(value: sl<HomeCubit>())],
-            child: const CurrentSession(),
-          ),
+          BlocProvider.value(value: sl<HomeCubit>(),child: const CurrentSession()),
           settings,
         );
 

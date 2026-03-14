@@ -3,6 +3,9 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'get_my_programs_model.g.dart';
 
+// ─────────────────────────────────────────────
+// Root Response Model
+// ─────────────────────────────────────────────
 @JsonSerializable()
 class GetMyProgramsModel extends GetMyProgramsEntity {
   GetMyProgramsModel();
@@ -13,6 +16,9 @@ class GetMyProgramsModel extends GetMyProgramsEntity {
   Map<String, dynamic> toJson() => _$GetMyProgramsModelToJson(this);
 }
 
+// ─────────────────────────────────────────────
+// Main Program Model
+// ─────────────────────────────────────────────
 @JsonSerializable()
 class MyProgramModel extends MyProgramEntity {
   MyProgramModel();
@@ -23,12 +29,54 @@ class MyProgramModel extends MyProgramEntity {
   Map<String, dynamic> toJson() => _$MyProgramModelToJson(this);
 }
 
+// ─────────────────────────────────────────────
+// Plan Model
+// ─────────────────────────────────────────────
 @JsonSerializable()
-class ProgramSessionModel extends ProgramSessionEntity {
-  ProgramSessionModel();
+class ProgramPlanModel extends ProgramPlanEntity {
+  ProgramPlanModel();
 
-  factory ProgramSessionModel.fromJson(Map<String, dynamic> json) =>
-      _$ProgramSessionModelFromJson(json);
+  factory ProgramPlanModel.fromJson(Map<String, dynamic> json) =>
+      _$ProgramPlanModelFromJson(json);
 
-  Map<String, dynamic> toJson() => _$ProgramSessionModelToJson(this);
+  Map<String, dynamic> toJson() => _$ProgramPlanModelToJson(this);
+}
+
+// ─────────────────────────────────────────────
+// Subscription Status Model
+// ─────────────────────────────────────────────
+@JsonSerializable()
+class SubscriptionStatusModel extends SubscriptionStatusEntity {
+  SubscriptionStatusModel();
+
+  factory SubscriptionStatusModel.fromJson(Map<String, dynamic> json) =>
+      _$SubscriptionStatusModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$SubscriptionStatusModelToJson(this);
+}
+
+// ─────────────────────────────────────────────
+// Child User Model
+// ─────────────────────────────────────────────
+@JsonSerializable()
+class ChildUserModel extends ChildUserEntity {
+  ChildUserModel();
+
+  factory ChildUserModel.fromJson(Map<String, dynamic> json) =>
+      _$ChildUserModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$ChildUserModelToJson(this);
+}
+
+// ─────────────────────────────────────────────
+// Order Status Model
+// ─────────────────────────────────────────────
+@JsonSerializable()
+class OrderStatusModel extends OrderStatusEntity {
+  OrderStatusModel();
+
+  factory OrderStatusModel.fromJson(Map<String, dynamic> json) =>
+      _$OrderStatusModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$OrderStatusModelToJson(this);
 }

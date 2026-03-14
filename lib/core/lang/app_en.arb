@@ -191,5 +191,8 @@
   "getStarted": "Get Started",
   "noAccount": "Don't have an account..!  ",
   "oneToMany": "One To Many",
-  "oneToOne": "One To One"
+  "oneToOne": "One To One",
+  "sessionPerWeek": "Session / Week",
+  "expired": "Expired",
+  "expires": "Expires"
 }

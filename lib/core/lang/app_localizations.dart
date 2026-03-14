@@ -1249,6 +1249,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One To One'**
   String get oneToOne;
+
+  /// No description provided for @sessionPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Session / Week'**
+  String get sessionPerWeek;
+
+  /// No description provided for @expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get expired;
+
+  /// No description provided for @expires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires'**
+  String get expires;
 }
 
 class _AppLocalizationsDelegate
