@@ -150,12 +150,11 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
   GetInstructorAvailabilitiesUsecase getInstructorAvailabilitiesUsecase;
 
   Future<void> getInstructorAvailabilities({
-    required int instructorId,
-    required int duration,
-    required BuildContext context,
+    required int userSubscriptionId,
+    // required int duration,
+    // required BuildContext context,
   }) async {
     // var lectureCubit = context.read<LectureCubit>();
-    int userSubscriptionId = 1; // TODO
     getInstructorAvailabilitiesLoader = true;
     emit(GetInstructorAvailabilitiesLoadingState());
     final result = await getInstructorAvailabilitiesUsecase.call(
@@ -187,9 +186,6 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
   Future<void> postCancelSession(BuildContext context) async {
     int currentStudentIndex = context.read<LectureCubit>().currentUserIndex;
     log("$currentStudentIndex");
-    log(
-      "host is ${context.read<MyProgramsCubit>().getAssignedChildrenToProgramEntity?.data?.first.host}",
-    );
     int sessionId =
         context
             .read<MyProgramsCubit>()
@@ -373,7 +369,9 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
 
     return isComplete;
   }
+
   DateTime? selectedDate;
+
   // تحديث دالة changeSpecifiedDay لتكون أكثر شمولية
   void changeSpecifiedDay(String day, DateTime? date) {
     dayController.text = day;

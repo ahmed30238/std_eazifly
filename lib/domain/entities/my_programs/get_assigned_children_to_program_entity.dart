@@ -11,8 +11,18 @@ class GetAssignedChildrenToProgramEntity {
   @JsonKey(name: "message")
   String? message;
 
-  GetAssignedChildrenToProgramEntity({this.data, this.status, this.message});
+  @JsonKey(name: "meta")
+  GetAssignedChildrenToProgramMetaModel? meta;
+
+  GetAssignedChildrenToProgramEntity({
+    this.data,
+    this.status,
+    this.message,
+    this.meta,
+  });
 }
+
+// ─── Datum ────────────────────────────────────────────────────────────────────
 
 class GetAssignedChildrenToProgramDatumEntity {
   @JsonKey(name: "id")
@@ -49,7 +59,7 @@ class GetAssignedChildrenToProgramDatumEntity {
   String? parentName;
 
   @JsonKey(name: "user_coupon")
-  String? userCoupon;
+  dynamic userCoupon;
 
   @JsonKey(name: "bonus")
   String? bonus;
@@ -75,32 +85,36 @@ class GetAssignedChildrenToProgramDatumEntity {
   @JsonKey(name: "last_active_at")
   dynamic lastActiveAt;
 
+  /// الريسبونس الجديد بيرجعها كـ String (مثال: "2026-04-06") مش DateTime
   @JsonKey(name: "renew_data")
-  DateTime? renewData;
-
-  @JsonKey(name: "status_label")
-  GetAssignedChildrenToProgramStatusLabelModel? statusLabel;
+  String? renewData;
 
   @JsonKey(name: "instructor_assiigned_data")
   InstructorAssiignedDataModel? instructorAssiignedData;
 
+  @JsonKey(name: "status_label")
+  GetAssignedChildrenToProgramStatusLabelModel? statusLabel;
+
   @JsonKey(name: "programs")
   List<GetAssignedChildrenToProgramProgramModel>? programs;
 
+  @JsonKey(name: "programs_subscriptions")
+  List<GetAssignedChildrenToProgramProgramModel>? programsSubscriptions;
+
+  @JsonKey(name: "user_subscriptions")
+  List<GetAssignedChildrenUserSubscriptionModel>? userSubscriptions;
+
   @JsonKey(name: "chat_id")
   dynamic chatId;
+
   @JsonKey(name: "next_session")
   GetAssignedChildrenNextSessionModel? nextSession;
-  @JsonKey(name: "current_instructor_id")
-  int? currentInstructorId;
-  @JsonKey(name: "host")
-  String? host;
-  @JsonKey(name: "goals_percentage")
-  int? goalsPercentage;
-  @JsonKey(name: "content_id")
-  String? contentId;
+
   @JsonKey(name: "expire_date")
   DateTime? expireDate;
+
+  @JsonKey(name: "show")
+  dynamic show;
 
   GetAssignedChildrenToProgramDatumEntity({
     this.id,
@@ -124,28 +138,41 @@ class GetAssignedChildrenToProgramDatumEntity {
     this.createdAt,
     this.lastActiveAt,
     this.renewData,
+    this.instructorAssiignedData,
     this.statusLabel,
     this.programs,
+    this.programsSubscriptions,
+    this.userSubscriptions,
     this.chatId,
-    this.currentInstructorId,
+    this.show,
     this.nextSession,
-    this.contentId,
-    this.expireDate,
   });
 }
 
-class InstructorAssiignedDataEntity {
-  @JsonKey(name: "id")
-  int? id;
-  @JsonKey(name: "name")
-  String? name;
-  @JsonKey(name: "phone")
-  String? phone;
-  @JsonKey(name: "image")
-  String? image;
+// ─── UserSubscription ─────────────────────────────────────────────────────────
 
-  InstructorAssiignedDataEntity({this.id, this.name, this.phone, this.image});
+class GetAssignedChildrenUserSubscriptionEntity {
+  @JsonKey(name: "user_subscription_id")
+  int? userSubscriptionId;
+
+  @JsonKey(name: "user_subscription_status")
+  String? userSubscriptionStatus;
+
+  @JsonKey(name: "subscription_id")
+  int? subscriptionId;
+
+  @JsonKey(name: "subscription_status")
+  String? subscriptionStatus;
+
+  GetAssignedChildrenUserSubscriptionEntity({
+    this.userSubscriptionId,
+    this.userSubscriptionStatus,
+    this.subscriptionId,
+    this.subscriptionStatus,
+  });
 }
+
+// ─── Program ──────────────────────────────────────────────────────────────────
 
 class GetAssignedChildrenToProgramProgramEntity {
   @JsonKey(name: "title")
@@ -157,6 +184,8 @@ class GetAssignedChildrenToProgramProgramEntity {
   GetAssignedChildrenToProgramProgramEntity({this.title, this.image});
 }
 
+// ─── StatusLabel ──────────────────────────────────────────────────────────────
+
 class GetAssignedChildrenToProgramStatusLabelEntity {
   @JsonKey(name: "label")
   String? label;
@@ -164,5 +193,53 @@ class GetAssignedChildrenToProgramStatusLabelEntity {
   @JsonKey(name: "color")
   String? color;
 
-  GetAssignedChildrenToProgramStatusLabelEntity({this.label, this.color});
+  @JsonKey(name: "key")
+  String? key;
+
+  GetAssignedChildrenToProgramStatusLabelEntity({
+    this.label,
+    this.color,
+    this.key,
+  });
+}
+
+// ─── InstructorAssignedData ───────────────────────────────────────────────────
+
+class InstructorAssiignedDataEntity {
+  @JsonKey(name: "id")
+  int? id;
+
+  @JsonKey(name: "name")
+  String? name;
+
+  @JsonKey(name: "phone")
+  String? phone;
+
+  @JsonKey(name: "image")
+  String? image;
+
+  InstructorAssiignedDataEntity({this.id, this.name, this.phone, this.image});
+}
+
+// ─── Meta ─────────────────────────────────────────────────────────────────────
+
+class GetAssignedChildrenToProgramMetaEntity {
+  @JsonKey(name: "current_page")
+  int? currentPage;
+
+  @JsonKey(name: "last_page")
+  int? lastPage;
+
+  @JsonKey(name: "per_page")
+  int? perPage;
+
+  @JsonKey(name: "total")
+  int? total;
+
+  GetAssignedChildrenToProgramMetaEntity({
+    this.currentPage,
+    this.lastPage,
+    this.perPage,
+    this.total,
+  });
 }

@@ -176,7 +176,7 @@ void showDeleteConfirmationDialog(
 
                           back(context);
                           myProgramsCubit.getAssignedChildrenToProgram(
-                            programId: programId,
+                            subscriptionId: myProgramsCubit.mainSubscriptionId,
                           );
                         });
                   },

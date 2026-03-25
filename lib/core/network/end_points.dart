@@ -100,8 +100,8 @@ class EndPoints {
   static const sendMessages = "chat/send-message";
 
   // static const changeSessionStatus = "program/assignment/1?user_id=3";
-  static String getAssignedChildrenToProgram({required int programId}) =>
-      "get/assigned/children/in/program/$programId";
+  static String getAssignedChildrenToProgram({required int subscriptionId}) =>
+      "children/users/$subscriptionId";
 
   static String showProgramDetails({required int programId}) =>
       "program/details/$programId";

@@ -238,7 +238,7 @@ abstract class BaseRepository {
   });
 
   Future<Either<Failure, GetAssignedChildrenToProgramEntity>>
-  getAssignedChildrenToProgram({required int programId});
+  getAssignedChildrenToProgram({required int subscriptionId});
 
   Future<Either<Failure, ChangeSessionStatusEntity>> changeSessionStatus({
     required ChangeSessionStatusToJson data,

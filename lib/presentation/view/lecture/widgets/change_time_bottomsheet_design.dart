@@ -27,20 +27,21 @@ class _ChangeTimeBottomSheetDesignState
     extends State<ChangeTimeBottomSheetDesign> {
   late CancelSessionCubit cubit;
   late LectureCubit lectureCubit;
+  late MyProgramsCubit myProgramsCubit;
 
   @override
   void initState() {
     cubit = context.read<CancelSessionCubit>();
     lectureCubit = context.read<LectureCubit>();
-    final nextSession = context
-        .read<MyProgramsCubit>()
-        .getAssignedChildrenToProgramEntity
-        ?.data?[lectureCubit.currentUserIndex]
-        .nextSession;
+    myProgramsCubit = context.read<MyProgramsCubit>();
     cubit.getInstructorAvailabilities(
-      instructorId: (int.tryParse(nextSession?.instructorId ?? "")) ?? -1,
-      duration: (int.tryParse(nextSession?.duration ?? "")) ?? -1,
-      context: context,
+      userSubscriptionId:
+          myProgramsCubit.getAssignedChildrenToProgramEntity?.data
+              ?.firstWhere((element) => element.id == lectureCubit.userId)
+              .userSubscriptions
+              ?.firstWhere((element) => element.subscriptionStatus == "active")
+              .userSubscriptionId ??
+          -1,
     );
     super.initState();
   }

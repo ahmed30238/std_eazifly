@@ -258,7 +258,7 @@ class _SubscribedStudentsSettingsViewState
                         InkWell(
                           onTap: () {
                             myProgramsCubit.getAssignedChildrenToProgram(
-                              programId: programId,
+                              subscriptionId: myProgramsCubit.mainSubscriptionId,
                             );
                           },
                           child: Container(

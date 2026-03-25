@@ -255,7 +255,7 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                         : () async {
                             await cubit
                                 .getAssignedChildrenToProgram(
-                                  programId: item.programId ?? -1,
+                                  subscriptionId: item.mainSubscriptionId ?? -1,
                                 )
                                 .then((value) {
                                   if (!context.mounted) return;

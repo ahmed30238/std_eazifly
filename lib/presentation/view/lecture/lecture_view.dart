@@ -159,7 +159,7 @@ class _LectureViewState extends State<LectureView>
                   ElevatedButton(
                     onPressed: () {
                       myProgramsCubit.getAssignedChildrenToProgram(
-                        programId: widget.programId,
+                        subscriptionId: widget.programId, // TODO change to subscription id
                       );
                     },
                     child: const Text("إعادة المحاولة"),

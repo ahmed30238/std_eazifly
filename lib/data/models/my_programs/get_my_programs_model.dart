@@ -1,6 +1,8 @@
 import 'package:eazifly_student/domain/entities/my_programs/get_my_programs_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../../../domain/entities/get_order_details_entity.dart';
+
 part 'get_my_programs_model.g.dart';
 
 // ─────────────────────────────────────────────

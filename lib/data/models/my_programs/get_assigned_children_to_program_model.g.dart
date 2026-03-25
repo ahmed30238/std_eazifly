@@ -17,7 +17,12 @@ GetAssignedChildrenToProgramModel _$GetAssignedChildrenToProgramModelFromJson(
       )
       .toList()
   ..status = (json['status'] as num?)?.toInt()
-  ..message = json['message'] as String?;
+  ..message = json['message'] as String?
+  ..meta = json['meta'] == null
+      ? null
+      : GetAssignedChildrenToProgramMetaModel.fromJson(
+          json['meta'] as Map<String, dynamic>,
+        );
 
 Map<String, dynamic> _$GetAssignedChildrenToProgramModelToJson(
   GetAssignedChildrenToProgramModel instance,
@@ -25,6 +30,7 @@ Map<String, dynamic> _$GetAssignedChildrenToProgramModelToJson(
   'data': instance.data?.map((e) => e.toJson()).toList(),
   'status': instance.status,
   'message': instance.message,
+  'meta': instance.meta?.toJson(),
 };
 
 GetAssignedChildrenToProgramDatumModel
@@ -41,7 +47,7 @@ _$GetAssignedChildrenToProgramDatumModelFromJson(Map<String, dynamic> json) =>
       ..image = json['image'] as String?
       ..gender = json['gender'] as String?
       ..parentName = json['parent_name'] as String?
-      ..userCoupon = json['user_coupon'] as String?
+      ..userCoupon = json['user_coupon']
       ..bonus = json['bonus'] as String?
       ..childrens = json['childrens'] as List<dynamic>?
       ..age = json['age'] as String?
@@ -52,22 +58,35 @@ _$GetAssignedChildrenToProgramDatumModelFromJson(Map<String, dynamic> json) =>
           ? null
           : DateTime.parse(json['created_at'] as String)
       ..lastActiveAt = json['last_active_at']
-      ..renewData = json['renew_data'] == null
-          ? null
-          : DateTime.parse(json['renew_data'] as String)
-      ..statusLabel = json['status_label'] == null
-          ? null
-          : GetAssignedChildrenToProgramStatusLabelModel.fromJson(
-              json['status_label'] as Map<String, dynamic>,
-            )
+      ..renewData = json['renew_data'] as String?
       ..instructorAssiignedData = json['instructor_assiigned_data'] == null
           ? null
           : InstructorAssiignedDataModel.fromJson(
               json['instructor_assiigned_data'] as Map<String, dynamic>,
             )
+      ..statusLabel = json['status_label'] == null
+          ? null
+          : GetAssignedChildrenToProgramStatusLabelModel.fromJson(
+              json['status_label'] as Map<String, dynamic>,
+            )
       ..programs = (json['programs'] as List<dynamic>?)
           ?.map(
             (e) => GetAssignedChildrenToProgramProgramModel.fromJson(
+              e as Map<String, dynamic>,
+            ),
+          )
+          .toList()
+      ..programsSubscriptions =
+          (json['programs_subscriptions'] as List<dynamic>?)
+              ?.map(
+                (e) => GetAssignedChildrenToProgramProgramModel.fromJson(
+                  e as Map<String, dynamic>,
+                ),
+              )
+              .toList()
+      ..userSubscriptions = (json['user_subscriptions'] as List<dynamic>?)
+          ?.map(
+            (e) => GetAssignedChildrenUserSubscriptionModel.fromJson(
               e as Map<String, dynamic>,
             ),
           )
@@ -78,13 +97,10 @@ _$GetAssignedChildrenToProgramDatumModelFromJson(Map<String, dynamic> json) =>
           : GetAssignedChildrenNextSessionModel.fromJson(
               json['next_session'] as Map<String, dynamic>,
             )
-      ..currentInstructorId = (json['current_instructor_id'] as num?)?.toInt()
-      ..host = json['host'] as String?
-      ..goalsPercentage = (json['goals_percentage'] as num?)?.toInt()
-      ..contentId = json['content_id'] as String?
       ..expireDate = json['expire_date'] == null
           ? null
-          : DateTime.parse(json['expire_date'] as String);
+          : DateTime.parse(json['expire_date'] as String)
+      ..show = json['show'];
 
 Map<String, dynamic> _$GetAssignedChildrenToProgramDatumModelToJson(
   GetAssignedChildrenToProgramDatumModel instance,
@@ -109,17 +125,20 @@ Map<String, dynamic> _$GetAssignedChildrenToProgramDatumModelToJson(
   'fcm_token': instance.fcmToken,
   'created_at': instance.createdAt?.toIso8601String(),
   'last_active_at': instance.lastActiveAt,
-  'renew_data': instance.renewData?.toIso8601String(),
-  'status_label': instance.statusLabel?.toJson(),
+  'renew_data': instance.renewData,
   'instructor_assiigned_data': instance.instructorAssiignedData?.toJson(),
+  'status_label': instance.statusLabel?.toJson(),
   'programs': instance.programs?.map((e) => e.toJson()).toList(),
+  'programs_subscriptions': instance.programsSubscriptions
+      ?.map((e) => e.toJson())
+      .toList(),
+  'user_subscriptions': instance.userSubscriptions
+      ?.map((e) => e.toJson())
+      .toList(),
   'chat_id': instance.chatId,
   'next_session': instance.nextSession?.toJson(),
-  'current_instructor_id': instance.currentInstructorId,
-  'host': instance.host,
-  'goals_percentage': instance.goalsPercentage,
-  'content_id': instance.contentId,
   'expire_date': instance.expireDate?.toIso8601String(),
+  'show': instance.show,
 };
 
 GetAssignedChildrenToProgramProgramModel
@@ -131,6 +150,39 @@ _$GetAssignedChildrenToProgramProgramModelFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$GetAssignedChildrenToProgramProgramModelToJson(
   GetAssignedChildrenToProgramProgramModel instance,
 ) => <String, dynamic>{'title': instance.title, 'image': instance.image};
+
+GetAssignedChildrenUserSubscriptionModel
+_$GetAssignedChildrenUserSubscriptionModelFromJson(Map<String, dynamic> json) =>
+    GetAssignedChildrenUserSubscriptionModel()
+      ..userSubscriptionId = (json['user_subscription_id'] as num?)?.toInt()
+      ..userSubscriptionStatus = json['user_subscription_status'] as String?
+      ..subscriptionId = (json['subscription_id'] as num?)?.toInt()
+      ..subscriptionStatus = json['subscription_status'] as String?;
+
+Map<String, dynamic> _$GetAssignedChildrenUserSubscriptionModelToJson(
+  GetAssignedChildrenUserSubscriptionModel instance,
+) => <String, dynamic>{
+  'user_subscription_id': instance.userSubscriptionId,
+  'user_subscription_status': instance.userSubscriptionStatus,
+  'subscription_id': instance.subscriptionId,
+  'subscription_status': instance.subscriptionStatus,
+};
+
+GetAssignedChildrenToProgramStatusLabelModel
+_$GetAssignedChildrenToProgramStatusLabelModelFromJson(
+  Map<String, dynamic> json,
+) => GetAssignedChildrenToProgramStatusLabelModel()
+  ..label = json['label'] as String?
+  ..color = json['color'] as String?
+  ..key = json['key'] as String?;
+
+Map<String, dynamic> _$GetAssignedChildrenToProgramStatusLabelModelToJson(
+  GetAssignedChildrenToProgramStatusLabelModel instance,
+) => <String, dynamic>{
+  'label': instance.label,
+  'color': instance.color,
+  'key': instance.key,
+};
 
 InstructorAssiignedDataModel _$InstructorAssiignedDataModelFromJson(
   Map<String, dynamic> json,
@@ -149,16 +201,22 @@ Map<String, dynamic> _$InstructorAssiignedDataModelToJson(
   'image': instance.image,
 };
 
-GetAssignedChildrenToProgramStatusLabelModel
-_$GetAssignedChildrenToProgramStatusLabelModelFromJson(
-  Map<String, dynamic> json,
-) => GetAssignedChildrenToProgramStatusLabelModel()
-  ..label = json['label'] as String?
-  ..color = json['color'] as String?;
+GetAssignedChildrenToProgramMetaModel
+_$GetAssignedChildrenToProgramMetaModelFromJson(Map<String, dynamic> json) =>
+    GetAssignedChildrenToProgramMetaModel()
+      ..currentPage = (json['current_page'] as num?)?.toInt()
+      ..lastPage = (json['last_page'] as num?)?.toInt()
+      ..perPage = (json['per_page'] as num?)?.toInt()
+      ..total = (json['total'] as num?)?.toInt();
 
-Map<String, dynamic> _$GetAssignedChildrenToProgramStatusLabelModelToJson(
-  GetAssignedChildrenToProgramStatusLabelModel instance,
-) => <String, dynamic>{'label': instance.label, 'color': instance.color};
+Map<String, dynamic> _$GetAssignedChildrenToProgramMetaModelToJson(
+  GetAssignedChildrenToProgramMetaModel instance,
+) => <String, dynamic>{
+  'current_page': instance.currentPage,
+  'last_page': instance.lastPage,
+  'per_page': instance.perPage,
+  'total': instance.total,
+};
 
 GetAssignedChildrenNextSessionModel
 _$GetAssignedChildrenNextSessionModelFromJson(Map<String, dynamic> json) =>

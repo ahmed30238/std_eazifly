@@ -504,10 +504,10 @@ class Repository extends BaseRepository {
 
   @override
   Future<Either<Failure, GetAssignedChildrenToProgramEntity>>
-  getAssignedChildrenToProgram({required int programId}) async {
+  getAssignedChildrenToProgram({required int subscriptionId}) async {
     try {
       final result = await baseRemoteDataSource.getAssignedChildrenToProgram(
-        programId: programId,
+        subscriptionId: subscriptionId,
       );
       return Right(result);
     } on ServerException catch (e) {

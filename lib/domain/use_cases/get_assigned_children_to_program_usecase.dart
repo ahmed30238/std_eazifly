@@ -19,13 +19,13 @@ class GetAssignedChildrenToProgramUsecase
     required GetAssignedChildrenToProgramParameters parameter,
   }) async {
     return await baseRepository.getAssignedChildrenToProgram(
-      programId: parameter.programId,
+      subscriptionId: parameter.subscriptionId,
     );
   }
 }
 
 class GetAssignedChildrenToProgramParameters {
-  final int programId;
+  final int subscriptionId;
 
-  GetAssignedChildrenToProgramParameters({required this.programId});
+  GetAssignedChildrenToProgramParameters({required this.subscriptionId});
 }

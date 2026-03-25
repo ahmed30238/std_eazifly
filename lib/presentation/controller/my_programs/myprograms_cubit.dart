@@ -29,6 +29,7 @@ class MyProgramsCubit extends Cubit<MyProgramsState> {
   bool getMyProgramsLoader = false;
   GetMyProgramsEntity? getMyProgramsEntity;
   GetMyProgramsUsecase getMyProgramsUsecase;
+
   Future<void> getMyPrograms() async {
     getMyProgramsLoader = true;
     emit(GetMyProgramsLoadingState());
@@ -46,9 +47,16 @@ class MyProgramsCubit extends Cubit<MyProgramsState> {
     );
   }
 
+  int mainSubscriptionId = 0;
+
+  void saveMainSubscriptionId({required int subscriptionId}) {
+    mainSubscriptionId = subscriptionId;
+  }
+
   bool getSessionDetailsLoader = false;
   GetSessionDetailsEntity? getSessionDetailsEntity;
   GetSessionDetailsUsecase getSessionDetailsUsecase;
+
   Future<void> getSessionDetails({required int sessionId}) async {
     getSessionDetailsLoader = true;
     emit(GetMyProgramsLoadingState());
@@ -73,13 +81,17 @@ class MyProgramsCubit extends Cubit<MyProgramsState> {
   GetAssignedChildrenToProgramUsecase getAssignedChildrenToProgramUsecase;
   List<GetAssignedChildrenToProgramDatumEntity> students = [];
 
-  Future<void> getAssignedChildrenToProgram({required int programId}) async {
+  Future<void> getAssignedChildrenToProgram({
+    required int subscriptionId,
+  }) async {
     students = [];
     getAssignedChildrenLoader = true;
     emit(GetAssignedChildrenLoadingState());
 
     final result = await getAssignedChildrenToProgramUsecase.call(
-      parameter: GetAssignedChildrenToProgramParameters(programId: programId),
+      parameter: GetAssignedChildrenToProgramParameters(
+        subscriptionId: subscriptionId,
+      ),
     );
 
     result.fold(

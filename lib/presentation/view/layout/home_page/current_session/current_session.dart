@@ -38,7 +38,6 @@ class _CurrentSessionState extends State<CurrentSession> {
 
   // ─── Shimmer Helpers ───────────────────────────────────────────
 
-  /// مستطيل shimmer عام — بنستخدمه جوه كل skeleton
   Widget _shimmerBox({
     required double height,
     double? width,
@@ -54,7 +53,6 @@ class _CurrentSessionState extends State<CurrentSession> {
     );
   }
 
-  /// Wrapper واحد للـ shimmer colors عشان منكررش
   Widget _shimmer({required Widget child}) {
     return Shimmer.fromColors(
       baseColor: const Color(0xFFE0E0E0),
@@ -63,7 +61,6 @@ class _CurrentSessionState extends State<CurrentSession> {
     );
   }
 
-  // ─── AppBar Skeleton ───────────────────────────────────────────
   Widget _appBarSkeleton() {
     return _shimmer(
       child: SafeArea(
@@ -82,7 +79,6 @@ class _CurrentSessionState extends State<CurrentSession> {
     );
   }
 
-  // ─── Program Card Skeleton ─────────────────────────────────────
   Widget _programCardSkeleton() {
     return _shimmer(
       child: Container(
@@ -102,7 +98,6 @@ class _CurrentSessionState extends State<CurrentSession> {
     );
   }
 
-  // ─── LectureStats Skeleton (3 columns) ────────────────────────
   Widget _lectureStatsSkeleton() {
     return _shimmer(
       child: Row(
@@ -379,12 +374,6 @@ class _CurrentSessionState extends State<CurrentSession> {
                                 }
 
                                 final int chatId = checkChatData.id ?? 0;
-
-                                // ✅ لو getMyChats لسه شغالة نستنى — لو خلصت مش هتعمل حاجة
-                                // if (chatsCubit.getMyChatsLoader) {
-                                //   await chatsCubit.getMyChats();
-                                // }
-
                                 log(
                                   "partic1 name is ${checkChatData.participant1?.name}",
                                 );

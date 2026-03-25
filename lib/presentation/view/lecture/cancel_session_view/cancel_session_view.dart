@@ -23,8 +23,8 @@ class _CancelSessionViewState extends State<CancelSessionView> {
     cubit.getCancelReasons();
     int currentUserIndex = context.read<LectureCubit>().currentUserIndex;
     cubit.getInstructorAvailabilities(
-      context: context,
-      instructorId:
+      // context: context,
+      userSubscriptionId:
           (int.tryParse(
             context
                     .read<MyProgramsCubit>()
@@ -35,17 +35,17 @@ class _CancelSessionViewState extends State<CancelSessionView> {
                 "",
           )) ??
           -1,
-      duration:
-          (int.tryParse(
-            context
-                    .read<MyProgramsCubit>()
-                    .getAssignedChildrenToProgramEntity
-                    ?.data?[currentUserIndex]
-                    .nextSession
-                    ?.duration ??
-                "",
-          )) ??
-          -1,
+      // duration:
+      //     (int.tryParse(
+      //       context
+      //               .read<MyProgramsCubit>()
+      //               .getAssignedChildrenToProgramEntity
+      //               ?.data?[currentUserIndex]
+      //               .nextSession
+      //               ?.duration ??
+      //           "",
+      //     )) ??
+      //     -1,
     );
   }
 

@@ -16,16 +16,14 @@ onMyProgramTap({
 
   if (statusKey == "active") {
     _handleNotStartedLecture(
+      subscriptionId: item.mainSubscriptionId ?? 0,
       context: context,
       noOfChildren: noOfChildren,
       cubit: cubit,
       programId: programId,
     );
   } else {
-    delightfulToast(
-      message: "الاشتراك غير نشط",
-      context: context,
-    );
+    delightfulToast(message: "الاشتراك غير نشط", context: context);
   }
 }
 
@@ -33,9 +31,11 @@ void _handleNotStartedLecture({
   required BuildContext context,
   required int noOfChildren,
   required MyProgramsCubit cubit,
+  required int subscriptionId,
   required int programId,
 }) {
   if (noOfChildren > 0) {
+    cubit.saveMainSubscriptionId(subscriptionId: subscriptionId);
     _showChildrenBottomSheet(context, noOfChildren, programId, cubit);
   } else {
     delightfulToast(
@@ -47,11 +47,11 @@ void _handleNotStartedLecture({
 }
 
 void _showChildrenBottomSheet(
-    BuildContext context,
-    int noOfChildren,
-    int programId,
-    MyProgramsCubit cubit,
-    ) {
+  BuildContext context,
+  int noOfChildren,
+  int programId,
+  MyProgramsCubit cubit,
+) {
   showModalSheet(
     isFixedSize: true,
     maxHeight: 500.h,

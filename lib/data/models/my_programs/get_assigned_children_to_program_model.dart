@@ -1,5 +1,3 @@
-// MODEL CLASSES
-
 import 'package:eazifly_student/domain/entities/my_programs/get_assigned_children_to_program_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -13,8 +11,8 @@ class GetAssignedChildrenToProgramModel
   GetAssignedChildrenToProgramModel();
 
   factory GetAssignedChildrenToProgramModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$GetAssignedChildrenToProgramModelFromJson(json);
+      Map<String, dynamic> json,
+      ) => _$GetAssignedChildrenToProgramModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetAssignedChildrenToProgramModelToJson(this);
@@ -26,8 +24,8 @@ class GetAssignedChildrenToProgramDatumModel
   GetAssignedChildrenToProgramDatumModel();
 
   factory GetAssignedChildrenToProgramDatumModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$GetAssignedChildrenToProgramDatumModelFromJson(json);
+      Map<String, dynamic> json,
+      ) => _$GetAssignedChildrenToProgramDatumModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetAssignedChildrenToProgramDatumModelToJson(this);
@@ -39,11 +37,37 @@ class GetAssignedChildrenToProgramProgramModel
   GetAssignedChildrenToProgramProgramModel();
 
   factory GetAssignedChildrenToProgramProgramModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$GetAssignedChildrenToProgramProgramModelFromJson(json);
+      Map<String, dynamic> json,
+      ) => _$GetAssignedChildrenToProgramProgramModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetAssignedChildrenToProgramProgramModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetAssignedChildrenUserSubscriptionModel
+    extends GetAssignedChildrenUserSubscriptionEntity {
+  GetAssignedChildrenUserSubscriptionModel();
+
+  factory GetAssignedChildrenUserSubscriptionModel.fromJson(
+      Map<String, dynamic> json,
+      ) => _$GetAssignedChildrenUserSubscriptionModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$GetAssignedChildrenUserSubscriptionModelToJson(this);
+}
+
+@JsonSerializable(explicitToJson: true)
+class GetAssignedChildrenToProgramStatusLabelModel
+    extends GetAssignedChildrenToProgramStatusLabelEntity {
+  GetAssignedChildrenToProgramStatusLabelModel();
+
+  factory GetAssignedChildrenToProgramStatusLabelModel.fromJson(
+      Map<String, dynamic> json,
+      ) => _$GetAssignedChildrenToProgramStatusLabelModelFromJson(json);
+
+  Map<String, dynamic> toJson() =>
+      _$GetAssignedChildrenToProgramStatusLabelModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -57,16 +81,16 @@ class InstructorAssiignedDataModel extends InstructorAssiignedDataEntity {
 }
 
 @JsonSerializable(explicitToJson: true)
-class GetAssignedChildrenToProgramStatusLabelModel
-    extends GetAssignedChildrenToProgramStatusLabelEntity {
-  GetAssignedChildrenToProgramStatusLabelModel();
+class GetAssignedChildrenToProgramMetaModel
+    extends GetAssignedChildrenToProgramMetaEntity {
+  GetAssignedChildrenToProgramMetaModel();
 
-  factory GetAssignedChildrenToProgramStatusLabelModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$GetAssignedChildrenToProgramStatusLabelModelFromJson(json);
+  factory GetAssignedChildrenToProgramMetaModel.fromJson(
+      Map<String, dynamic> json,
+      ) => _$GetAssignedChildrenToProgramMetaModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
-      _$GetAssignedChildrenToProgramStatusLabelModelToJson(this);
+      _$GetAssignedChildrenToProgramMetaModelToJson(this);
 }
 
 @JsonSerializable(explicitToJson: true)
@@ -74,8 +98,8 @@ class GetAssignedChildrenNextSessionModel extends NextSessionEntity {
   GetAssignedChildrenNextSessionModel();
 
   factory GetAssignedChildrenNextSessionModel.fromJson(
-    Map<String, dynamic> json,
-  ) => _$GetAssignedChildrenNextSessionModelFromJson(json);
+      Map<String, dynamic> json,
+      ) => _$GetAssignedChildrenNextSessionModelFromJson(json);
 
   Map<String, dynamic> toJson() =>
       _$GetAssignedChildrenNextSessionModelToJson(this);

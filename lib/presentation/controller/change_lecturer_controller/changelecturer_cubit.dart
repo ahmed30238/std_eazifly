@@ -19,7 +19,6 @@ import 'package:eazifly_student/domain/use_cases/get_user_subscription_data_usec
 import 'package:eazifly_student/domain/use_cases/request_to_find_instructor_usecase.dart';
 import 'package:eazifly_student/presentation/controller/change_lecturer_controller/changelecturer_state.dart';
 import 'package:eazifly_student/presentation/controller/lecture/lecture_cubit.dart';
-import 'package:eazifly_student/presentation/controller/my_programs/myprograms_cubit.dart';
 import 'package:eazifly_student/presentation/view/layout/my_programs/change_lecturer_view/widgets/change_lecturer_reason_body.dart';
 import 'package:eazifly_student/presentation/view/layout/my_programs/change_lecturer_view/widgets/choose_dates_type_body.dart';
 import 'package:eazifly_student/presentation/view/layout/my_programs/change_lecturer_view/widgets/choose_proper_lecturer.dart';
@@ -1212,19 +1211,19 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
     log("sessions $sessionsToSend");
     log("user id $selectedStudentId");
     log("p id ${context.read<LectureCubit>().currentProgramId.toString()}");
-    var contentId = context
-        .read<MyProgramsCubit>()
-        .getAssignedChildrenToProgramEntity
-        ?.data
-        ?.first
-        .contentId;
+    // var contentId = context
+    //     .read<MyProgramsCubit>()
+    //     .getAssignedChildrenToProgramEntity
+    //     ?.data
+    //     ?.first
+    //     .contentId;
 
     final result = await requestToFindInstructorUsecase.call(
       parameter: RequestToFindInstructorParameters(
         data: RequestToFindInstructorTojson(
           sessions: sessionsToSend,
           userId: selectedStudentId.toString(),
-          contentId: contentId ?? "0",
+          contentId: "1", // TODO: Remove content id
           programId: context.read<LectureCubit>().currentProgramId.toString(),
         ),
       ),

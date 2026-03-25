@@ -67,6 +67,7 @@ class ChatsCubit extends Cubit<ChatsState> {
         });
   }
 
+
   late AudioRecorder audioRecord;
   late AudioPlayer audioPlayer;
   bool isRecording = false;
@@ -437,8 +438,6 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   @override
   Future<void> close() async {
-    // _messagesStreamController.close();
-    // audioRecord.dispose();
     controller?.dispose();
     messageController.dispose();
     return super.close();

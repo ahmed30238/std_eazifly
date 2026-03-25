@@ -1,6 +1,7 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../../data/models/my_programs/get_my_programs_model.dart';
+import '../get_order_details_entity.dart';
 
 class GetMyProgramsEntity {
   @JsonKey(name: "data")
@@ -34,7 +35,7 @@ class MyProgramEntity {
   @JsonKey(name: "price")
   String? price;
 
-  @JsonKey(name: "DaysToExpire")
+  @JsonKey(name: "DaysToExpire", fromJson: customInt)
   int? daysToExpire;
 
   @JsonKey(name: "subscription_date")

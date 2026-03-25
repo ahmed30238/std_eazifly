@@ -21,8 +21,6 @@ class ChildrenModalSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // var cubit = context.read<MyProgramsCubit>();
-    // Logger logger = const Logger("child modal sheet logger");
     return Container(
       decoration: BoxDecoration(
         color: MainColors.background,
@@ -33,6 +31,7 @@ class ChildrenModalSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
+          // ── عنوان عدد الطلاب ──────────────────────────────
           BlocBuilder<MyProgramsCubit, MyProgramsState>(
             builder: (context, state) => Text(
               'انت مشترك في هذا البرنامج ب${cubit.getAssignedChildrenToProgramEntity?.data?.length ?? 0} طالب',
@@ -51,84 +50,100 @@ class ChildrenModalSheet extends StatelessWidget {
             ),
           ),
           8.ph,
+
+          // ── قائمة الأطفال ─────────────────────────────────
           BlocBuilder<MyProgramsCubit, MyProgramsState>(
-            // bloc: cubit,
             builder: (context, state) {
-              // 1. حالة التحميل (Loading)
+              // 1. Loading
               if (cubit.getAssignedChildrenLoader) {
                 return const StdDataItemShimmerList();
               }
-              // 2. حالة الخطأ (Error)
-              else if (state is GetAssignedChildrenErrorState) {
+
+              // 2. Error
+              if (state is GetAssignedChildrenErrorState) {
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text("حدث خطأ: ${state.errorMessage}"),
                     if (state.errorMessage.contains("انتهت صلاحية الجلسة"))
                       const Text("Error"),
-                    // ElevatedButton(
-                    //   onPressed: () => cubit.reloadData(),
-                    //   child: const Text("إعادة المحاولة"),
-                    // ),
                   ],
                 );
               }
-              // 3. حالة القائمة الفارغة
-              var children = cubit.getAssignedChildrenToProgramEntity?.data;
+
+              // 3. Empty
+              final children = cubit.getAssignedChildrenToProgramEntity?.data;
               if (children == null || children.isEmpty) {
                 return const NoDataAnimatedImageWidget(
                   message: "لا يوجد أطفال مسجلين",
                 );
               }
-              // 4. الوضع الطبيعي (عرض القائمة)
+
+              // 4. List
               return Expanded(
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),
+                  itemCount: children.length,
+                  separatorBuilder: (_, __) => 16.ph,
                   itemBuilder: (context, index) {
-                    var child = children[index];
-                    String name =
-                        "${child.firstName ?? ""} ${child.lastName ?? ""}";
+                    final child = children[index];
+
+                    final name =
+                        "${child.firstName ?? ""} ${child.lastName ?? ""}"
+                            .trim();
+
+                    // حالة الاشتراك من status_label الجديد
+                    final statusKey = child.statusLabel?.key ?? "";
+                    final isActive = statusKey == "active";
+
                     return StudentDataItem(
-                      onChildTap: () {
-                        var read = context.read<LectureCubit>();
-                        read.fillUserId(child.id ?? -1);
-                        read.changeCurrentUserIndex(index);
-                        log("child index is $index");
-
-                        back(context);
-                        Future.delayed(const Duration(milliseconds: 100), () {
-                          if (!context.mounted) return;
-
-                          Navigator.pushNamed(
-                            context,
-                            arguments: {"programId": programId},
-                            RoutePaths.lectureView,
-                          );
-                        });
-                      },
-                      age: child.age?.toString() ?? "غير محدد",
+                      age: child.age ?? "غير محدد",
                       image: child.image ?? "",
                       hasTrailingIcon: false,
-                      name: name.trim().isEmpty ? "بدون اسم" : name,
+                      name: name.isEmpty ? "بدون اسم" : name,
                       phoneNumber: child.phone ?? "لا يوجد رقم",
+                      onChildTap: isActive
+                          ? () {
+                              final read = context.read<LectureCubit>();
+                              read.fillUserId(child.id ?? -1);
+                              read.changeCurrentUserIndex(index);
+                              log("child index is $index");
+
+                              back(context);
+                              Future.delayed(
+                                const Duration(milliseconds: 100),
+                                () {
+                                  if (!context.mounted) return;
+                                  Navigator.pushNamed(
+                                    context,
+                                    arguments: {"programId": programId},
+                                    RoutePaths.lectureView,
+                                  );
+                                },
+                              );
+                            }
+                          : () {
+                              delightfulToast(
+                                message:
+                                    "اشتراك ${name.isEmpty ? "الطالب" : name} غير نشط",
+                                context: context,
+                              );
+                              back(context);
+                            },
                     );
                   },
-                  separatorBuilder: (context, index) => 16.ph,
-                  itemCount: children.length,
                 ),
               );
             },
           ),
-          const Spacer(),
           CustomLowSizeButton(
             text: "عرض كل الطلاب",
             onTap: () {
-              var read = context.read<LectureCubit>();
-              // final cubit = context.read<MyProgramsCubit>();
-              int childId =
+              final read = context.read<LectureCubit>();
+              final firstChildId =
                   cubit.getAssignedChildrenToProgramEntity?.data?.first.id ?? 0;
-              log("firstChildId $childId");
-              read.fillUserId(childId);
+              log("firstChildId $firstChildId");
+              read.fillUserId(firstChildId);
               back(context);
               Navigator.pushNamed(
                 arguments: {"programId": programId},

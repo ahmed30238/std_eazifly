@@ -219,7 +219,7 @@ abstract class BaseRemoteDataSource {
   Future<JoinSessionModel> joinSession({required JoinSessionTojson data});
 
   Future<GetAssignedChildrenToProgramModel> getAssignedChildrenToProgram({
-    required int programId,
+    required int subscriptionId,
   });
 
   Future<ChangeSessionStatusModel> changeSessionStatus({
@@ -1044,10 +1044,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
 
   @override
   Future<GetAssignedChildrenToProgramModel> getAssignedChildrenToProgram({
-    required int programId,
+    required int subscriptionId,
   }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getAssignedChildrenToProgram(programId: programId),
+      path: EndPoints.getAssignedChildrenToProgram(subscriptionId: subscriptionId),
     );
     if (response?.statusCode == 200) {
       return GetAssignedChildrenToProgramModel.fromJson(response?.data);
