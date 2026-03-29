@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:eazifly_student/core/base_usecase/base_usecase.dart';
 import 'package:eazifly_student/data/models/my_programs/change_session_status_tojson.dart';
 import 'package:eazifly_student/data/models/my_programs/join_session_tojson.dart';
@@ -47,10 +49,33 @@ class MyProgramsCubit extends Cubit<MyProgramsState> {
     );
   }
 
-  int mainSubscriptionId = 0;
+  int userSubscriptionIdToCurrentProgram = -1;
+
+  saveUserSubscriptionIdDependingOnUserId({
+    required int userId,
+    required int programId,
+  }) {
+    userSubscriptionIdToCurrentProgram =
+        getMyProgramsEntity?.data
+            ?.firstWhere((element) => element.programId == programId)
+            .childrenUsers
+            ?.firstWhere(
+              (element) =>
+                  int.tryParse(element.userId ?? "0") == userId &&
+                  element.userSubscriptionStatus == "active",
+            )
+            .userSubscriptionId ??
+        0;
+    log(
+      "userSubscriptionIdToCurrentProgram $userSubscriptionIdToCurrentProgram",
+    );
+  }
+
+  int mainSubscriptionId = -1;
 
   void saveMainSubscriptionId({required int subscriptionId}) {
     mainSubscriptionId = subscriptionId;
+    log("mainSubscriptionId $mainSubscriptionId");
   }
 
   bool getSessionDetailsLoader = false;

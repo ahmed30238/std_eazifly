@@ -43,7 +43,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   static ChangelecturerCubit get(context) => BlocProvider.of(context);
 
   // تعديل method getInstructors لتعمل بناءً على نوع المواعيد المختارة
-  Future<void> getInstructors(BuildContext context) async {
+  Future<void> getInstructors(BuildContext context, int subscriptionId) async {
     log("started");
     getInstructorsLoader = true;
     emit(GetInstructorsLoadingState());
@@ -102,9 +102,9 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
         data: GetInstructorsTojson(
           programId: context.read<LectureCubit>().currentProgramId,
           userId: selectedStudentId,
-          subscriptionId: 3174,
+          subscriptionId: subscriptionId,
 
-          ///TODO getUserSubscriptionDataEntity?.data?.subscriptionId ?? -1,
+          // getUserSubscriptionDataEntity?.data?.subscriptionId ?? -1,
           appointments: appointments,
         ),
       ),
@@ -553,7 +553,10 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   }
 
   // تعديل method changeInstructor لتستخدم المواعيد المناسبة
-  Future<void> changeInstructor(BuildContext context) async {
+  Future<void> changeInstructor({
+    required BuildContext context,
+    required int userSubscriptionId,
+  }) async {
     changeInstructorLoader = true;
     emit(ChangeInstructorLoadingState());
 
@@ -611,8 +614,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
         data: ChangeInstructorTojson(
           reasonToChangeInstructorIds: getSelectedReasonIds(),
           instructorId: instructorId,
-          userSubscriptionId: 1,
-          // getUserSubscriptionDataEntity?.data?.subscriptionId ?? -1, TODO,
+          userSubscriptionId: userSubscriptionId,
           appointments: appointments,
         ),
       ),
@@ -652,7 +654,10 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
   }
 
   // تعديل method incrementBodyIndex
-  void incrementBodyIndex(BuildContext context) async {
+  void incrementBodyIndex({
+    required BuildContext context,
+    required int subscriptionId,
+  }) async {
     if (bodyIndex < bodies.length - 1) {
       if (sameDates) {
         try {
@@ -663,7 +668,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
           log("here");
           if (!context.mounted) return;
 
-          await getInstructors(context);
+          await getInstructors(context, subscriptionId);
           bodyIndex += 2;
           linearIndicatorPercent += .5;
         } catch (e) {
@@ -675,7 +680,7 @@ class ChangelecturerCubit extends Cubit<ChangelecturerState> {
         // إذا اختار مواعيد جديدة، احصل على المحاضرين بناءً على المواعيد المحددة
         try {
           log("getting");
-          await getInstructors(context);
+          await getInstructors(context, subscriptionId);
           log("got");
           bodyIndex++;
           linearIndicatorPercent += .25;

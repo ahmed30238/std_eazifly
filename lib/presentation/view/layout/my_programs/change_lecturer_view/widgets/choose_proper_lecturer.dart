@@ -1,5 +1,6 @@
 import 'package:eazifly_student/presentation/controller/change_lecturer_controller/changelecturer_cubit.dart';
 import 'package:eazifly_student/presentation/controller/change_lecturer_controller/changelecturer_state.dart';
+import 'package:eazifly_student/presentation/controller/my_programs/myprograms_cubit.dart';
 import 'package:eazifly_student/presentation/view/group_package_management_view/widgets/repeated_weekly_session.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/student_management_view/add_new_student_data_view/widgets/choose_teacher_body.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
@@ -187,7 +188,12 @@ class ChooseProperLecturerBody extends StatelessWidget {
             onPressed: cubit.changeInstructorLoader
                 ? () {}
                 : () async {
-                    await cubit.changeInstructor(context);
+                    await cubit.changeInstructor(
+                      context: context,
+                      userSubscriptionId: context
+                          .read<MyProgramsCubit>()
+                          .userSubscriptionIdToCurrentProgram,
+                    );
                   },
             child: cubit.changeInstructorLoader
                 ? const CircularProgressIndicator.adaptive()

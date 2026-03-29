@@ -247,7 +247,6 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                     duration: duration,
                     status: statusKey,
                     isRejoin: false,
-                    // مفيش current_session في الداتا الجديدة
                     timeDiff: daysLeftText,
                     onRejoinTap: () {},
                     onTap: cubit.getAssignedChildrenLoader

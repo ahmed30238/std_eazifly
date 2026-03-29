@@ -2,6 +2,7 @@ import 'package:eazifly_student/core/enums/week_days.dart';
 import 'package:eazifly_student/presentation/controller/change_lecturer_controller/changelecturer_cubit.dart';
 import 'package:eazifly_student/presentation/controller/change_lecturer_controller/changelecturer_state.dart';
 import 'package:eazifly_student/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly_student/presentation/controller/my_programs/myprograms_cubit.dart';
 import 'package:eazifly_student/presentation/view/layout/my_programs/change_lecturer_view/widgets/bottom_sheet_day_controller.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
@@ -155,7 +156,12 @@ class RepeatWeekSessionToChangeInstructor extends StatelessWidget {
             text: "التالي",
             onPressed: () {
               if (cubit.repeatedFormKey.currentState!.validate()) {
-                cubit.incrementBodyIndex(context);
+                cubit.incrementBodyIndex(
+                  context: context,
+                  subscriptionId: context
+                      .read<MyProgramsCubit>()
+                      .mainSubscriptionId,
+                );
               }
             },
           ),

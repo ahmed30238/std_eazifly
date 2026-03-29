@@ -1,5 +1,6 @@
 import 'package:eazifly_student/presentation/controller/change_lecturer_controller/changelecturer_cubit.dart';
 import 'package:eazifly_student/presentation/controller/lecture/lecture_cubit.dart';
+import 'package:eazifly_student/presentation/controller/my_programs/myprograms_cubit.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 handleTap({
@@ -69,7 +70,7 @@ handleTap({
         .then((value) {
           if (!context.mounted) return;
 
-          cubit.incrementBodyIndex(context);
+          cubit.incrementBodyIndex(context:context,subscriptionId: context.read<MyProgramsCubit>().mainSubscriptionId);
         });
   }
 }

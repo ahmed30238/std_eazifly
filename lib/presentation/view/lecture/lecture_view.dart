@@ -159,7 +159,7 @@ class _LectureViewState extends State<LectureView>
                   ElevatedButton(
                     onPressed: () {
                       myProgramsCubit.getAssignedChildrenToProgram(
-                        subscriptionId: widget.programId, // TODO change to subscription id
+                        subscriptionId: myProgramsCubit.mainSubscriptionId,
                       );
                     },
                     child: const Text("إعادة المحاولة"),
@@ -232,6 +232,10 @@ class _LectureViewState extends State<LectureView>
                           .id ??
                       -1;
                   cubit.fillUserId(userId);
+                  myProgramsCubit.saveUserSubscriptionIdDependingOnUserId(
+                    userId: userId,
+                    programId: widget.programId,
+                  );
                   cubit.getProgramSessions(
                     programId: widget.programId,
                     userId: userId,

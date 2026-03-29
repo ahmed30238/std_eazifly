@@ -1,4 +1,5 @@
 import 'package:eazifly_student/presentation/controller/change_lecturer_controller/changelecturer_cubit.dart';
+import 'package:eazifly_student/presentation/controller/my_programs/myprograms_cubit.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 class ChooseDatesTypeBody extends StatelessWidget {
@@ -82,7 +83,12 @@ class ChooseDatesTypeBody extends StatelessWidget {
                         ),
                       );
                     } else {
-                      cubit.incrementBodyIndex(context);
+                      cubit.incrementBodyIndex(
+                        context: context,
+                        subscriptionId: context
+                            .read<MyProgramsCubit>()
+                            .mainSubscriptionId,
+                      );
                     }
                   },
             child: cubit.getInstructorsLoader

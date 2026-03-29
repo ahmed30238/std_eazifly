@@ -104,6 +104,10 @@ class ChildrenModalSheet extends StatelessWidget {
                       phoneNumber: child.phone ?? "لا يوجد رقم",
                       onChildTap: isActive
                           ? () {
+                              cubit.saveUserSubscriptionIdDependingOnUserId(
+                                userId: child.id ?? -1,
+                                programId: programId,
+                              );
                               final read = context.read<LectureCubit>();
                               read.fillUserId(child.id ?? -1);
                               read.changeCurrentUserIndex(index);

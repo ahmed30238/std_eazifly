@@ -4,6 +4,8 @@ import 'package:eazifly_student/presentation/controller/change_lecturer_controll
 import 'package:eazifly_student/presentation/view/layout/my_programs/change_lecturer_view/widgets/bottom_sheet_day_controller.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
+import '../../../../../controller/my_programs/myprograms_cubit.dart';
+
 class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
   const SpecifyAllSessionDatesChangeInstructor({super.key});
 
@@ -130,7 +132,8 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
                                       sessionIndex <
                                           cubit.fromControllers.length
                                       ? cubit.fromControllers[sessionIndex]
-                                      : null, // ربط من controller
+                                      : null,
+                                  // ربط من controller
                                   enabled: false,
                                   validator: customValidation,
                                   keyboardType: TextInputType.datetime,
@@ -169,7 +172,8 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
                                   controller:
                                       sessionIndex < cubit.toControllers.length
                                       ? cubit.toControllers[sessionIndex]
-                                      : null, // ربط إلى controller
+                                      : null,
+                                  // ربط إلى controller
                                   enabled: false,
                                   keyboardType: TextInputType.datetime,
                                   validator: customValidation,
@@ -201,7 +205,12 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
                 text: "التالي",
                 onPressed: () {
                   if (cubit.specifiedFormKey.currentState!.validate()) {
-                    cubit.incrementBodyIndex(context);
+                    cubit.incrementBodyIndex(
+                      context: context,
+                      subscriptionId: context
+                          .read<MyProgramsCubit>()
+                          .mainSubscriptionId,
+                    );
                   }
                 },
               ),
