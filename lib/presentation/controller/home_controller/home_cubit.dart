@@ -25,6 +25,13 @@ import 'package:eazifly_student/domain/use_cases/update_fcm_token_usecase.dart';
 import 'package:eazifly_student/presentation/view/layout/home_page/home_page.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
+import '../../../data/models/my_programs/change_session_status_tojson.dart';
+import '../../../domain/entities/my_programs/change_session_status_to_started_entity.dart';
+import '../../../domain/entities/my_programs/get_meeting_url_entity.dart';
+import '../../../domain/use_cases/change_session_status_to_started.dart';
+import '../../../domain/use_cases/change_session_status_usecase.dart';
+import '../../../domain/use_cases/get_meeting_url_usecase.dart';
+
 part 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
@@ -37,8 +44,9 @@ class HomeCubit extends Cubit<HomeState> {
     required this.updateFcmTokenUsecase,
     required this.checkChatUsecase,
     required this.getGeideaDataUsecase,
-    // required this.requestToFindInstructorUsecase,
+    required this.changeSessionStatusToStartedUseCase,
     required this.joinSessionUsecase,
+    required this.getMeetingUrlUseCase,
   }) : super(HomeInitial()) {
     // _initializeUser();
   }
@@ -333,6 +341,61 @@ class HomeCubit extends Cubit<HomeState> {
         // GetStorage().write(key, value)
         getGeideaDataLoader = false;
         emit(GetGeideaDataSuccessState());
+      },
+    );
+  }
+
+  final ChangeSessionStatusToStartedUseCase changeSessionStatusToStartedUseCase;
+  bool changeSessionStatusToStartedLoader = false;
+  ChangeSessionStatusToStartedEntity? changeSessionStatusToStartedEntity;
+
+  Future<void> changeSessionStatusToStarted({required int sessionId}) async {
+    changeSessionStatusToStartedLoader = true;
+    emit(ChangeSessionStatusToStartedLoadingState());
+
+    final result = await changeSessionStatusToStartedUseCase.call(
+      parameter: ChangeSessionStatusParameters(
+        data: ChangeSessionStatusToJson(sessionId: sessionId),
+      ),
+    );
+
+    result.fold(
+          (failure) {
+        changeSessionStatusToStartedLoader = false;
+        emit(ChangeSessionStatusToStartedErrorState(failure.message));
+      },
+          (data) {
+        changeSessionStatusToStartedLoader = false;
+        changeSessionStatusToStartedEntity = data;
+        emit(ChangeSessionStatusToStartedSuccessState());
+      },
+    );
+  }
+  final GetMeetingUrlUseCase getMeetingUrlUseCase;
+  bool getMeetingUrlLoader = false;
+  GetMeetingUrlEntity? getMeetingUrlEntity;
+
+  Future<void> getMeetingUrl({
+    required int sessionId,
+    required BuildContext context,
+  }) async {
+    getMeetingUrlLoader = true;
+    emit(GetMeetingUrlLoadingState());
+
+    final result = await getMeetingUrlUseCase.call(
+      parameter: GetMeetingUrlParameters(sessionId: sessionId),
+    );
+
+    result.fold(
+          (failure) {
+        getMeetingUrlLoader = false;
+        delightfulToast(message: failure.message, context: context);
+        emit(GetMeetingUrlErrorState(failure.message));
+      },
+          (data) {
+        getMeetingUrlLoader = false;
+        getMeetingUrlEntity = data;
+        emit(GetMeetingUrlSuccessState());
       },
     );
   }

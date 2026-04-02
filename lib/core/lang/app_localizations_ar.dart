@@ -599,4 +599,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expires => 'تنتهي';
+
+  @override
+  String get pending => 'قيد الانتظار';
+
+  @override
+  String get started => 'بدأت';
+
+  @override
+  String get ended => 'انتهت';
+
+  @override
+  String get finished => 'مكتملة';
+
+  @override
+  String get missed => 'فاتت';
+
+  @override
+  String get canceled => 'أُلغيت';
 }

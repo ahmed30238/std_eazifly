@@ -28,7 +28,7 @@ Widget buildLectureStatsWithLoading(MyProgramsCubit cubit, int index) {
 
   return LectureStats(
     status: lectureState,
-    reJoin: lectureState == LectureStatesEnum.ongoing,
+    reJoin: lectureState == LectureStatesEnum.started,
     onRejoinTap: () {
       // كود إعادة الدخول
     },

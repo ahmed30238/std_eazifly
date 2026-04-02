@@ -75,10 +75,8 @@ class ChooseProperLecturerBody extends StatelessWidget {
               );
             }
 
-            // Handle success state with data
             var instructors = cubit.getInstructorsEntity?.data;
 
-            // Handle empty data
             if (instructors == null || instructors.isEmpty) {
               if (cubit.requestTofindInstructorLoader) {
                 return const CircularProgressIndicator.adaptive();

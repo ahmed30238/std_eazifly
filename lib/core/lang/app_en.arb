@@ -194,5 +194,29 @@
   "oneToOne": "One To One",
   "sessionPerWeek": "Session / Week",
   "expired": "Expired",
-  "expires": "Expires"
+  "expires": "Expires",
+  "pending": "Pending",
+  "@pending": {
+    "description": "Displayed when the lecture has not started yet."
+  },
+  "started": "Started",
+  "@started": {
+    "description": "Displayed when the lecture is currently in progress."
+  },
+  "ended": "Ended",
+  "@ended": {
+    "description": "Displayed when the lecture has ended but not yet finalized."
+  },
+  "finished": "Finished",
+  "@finished": {
+    "description": "Displayed when the lecture is completely finished."
+  },
+  "missed": "Missed",
+  "@missed": {
+    "description": "Displayed when the user missed attending the lecture."
+  },
+  "canceled": "Canceled",
+  "@canceled": {
+    "description": "Displayed when the lecture has been canceled."
+  }
 }

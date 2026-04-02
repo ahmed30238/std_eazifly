@@ -112,6 +112,7 @@ import 'package:eazifly_student/domain/entities/home/get_home_quizzes_entity.dar
 import 'package:eazifly_student/domain/entities/like_item_entity.dart';
 import 'package:eazifly_student/domain/entities/my_programs/change_session_status_entity.dart';
 import 'package:eazifly_student/domain/entities/my_programs/get_assigned_children_to_program_entity.dart';
+import 'package:eazifly_student/domain/entities/my_programs/get_meeting_url_entity.dart';
 import 'package:eazifly_student/domain/entities/my_programs/join_session_entity.dart';
 import 'package:eazifly_student/domain/entities/notification/auth/logout_entity.dart';
 import 'package:eazifly_student/domain/entities/sessions/cancel_session_entity.dart';
@@ -122,6 +123,7 @@ import 'package:eazifly_student/domain/entities/subscription_management/get_prog
 import 'package:eazifly_student/domain/entities/user/add_user_session_date_and_time_entity.dart';
 
 import '../models/auth/login_tojson.dart';
+import '../models/my_programs/change_session_status_to_started_model.dart';
 
 class Repository extends BaseRepository {
   BaseRemoteDataSource baseRemoteDataSource;
@@ -1307,6 +1309,35 @@ class Repository extends BaseRepository {
     try {
       final result = await baseRemoteDataSource.getProgramGroup(
         programPlanId: programPlanId,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ChangeSessionStatusToStartedModel>>
+  changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.changeSessionStatusToStarted(
+        data: data,
+      );
+      return Right(result);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+    }
+  }
+
+  @override
+  Future<Either<Failure, GetMeetingUrlEntity>> getMeetingUrl({
+    required int sessionId,
+  }) async {
+    try {
+      final result = await baseRemoteDataSource.getMeetingUrl(
+        sessionId: sessionId,
       );
       return Right(result);
     } on ServerException catch (e) {

@@ -166,7 +166,7 @@ Widget _buildMessageContent(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Flexible(child: _buildTextWithLinks(message)),
+            Flexible(child: _buildTextWithLinks(message, context)),
             8.pw,
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -192,7 +192,7 @@ Widget _buildMessageContent(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _buildTextWithLinks(message),
+          _buildTextWithLinks(message, context),
           8.ph,
           GestureDetector(
             onTap: () {
@@ -232,7 +232,7 @@ Widget _buildMessageContent(
   }
 }
 
-Widget _buildTextWithLinks(Message message) {
+Widget _buildTextWithLinks(Message message, BuildContext context) {
   final urlRegex = RegExp(
     r'https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)',
     caseSensitive: false,
@@ -267,7 +267,7 @@ Widget _buildTextWithLinks(Message message) {
               : Colors.blue,
           fontSize: 12,
         ).copyWith(decoration: TextDecoration.underline),
-        recognizer: TapGestureRecognizer()..onTap = () => openUrl(url),
+        recognizer: TapGestureRecognizer()..onTap = () => openUrl(url, context),
       ),
     );
 

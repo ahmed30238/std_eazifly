@@ -605,4 +605,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expires => 'Expires';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get started => 'Started';
+
+  @override
+  String get ended => 'Ended';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get missed => 'Missed';
+
+  @override
+  String get canceled => 'Canceled';
 }

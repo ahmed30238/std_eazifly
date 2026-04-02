@@ -96,7 +96,9 @@ import 'package:eazifly_student/presentation/controller/my_programs/myprograms_c
 import 'package:eazifly_student/presentation/controller/payment_controller/payment_cubit.dart';
 import 'package:eazifly_student/presentation/controller/programs_under_review/programs_under_review_cubit.dart';
 import 'package:get_it/get_it.dart';
+import '../../domain/use_cases/change_session_status_to_started.dart';
 import '../../domain/use_cases/forgot_password_usecase.dart';
+import '../../domain/use_cases/get_meeting_url_usecase.dart';
 import '../../domain/use_cases/get_program_groups_usecase.dart';
 import '../../domain/use_cases/register_usecase.dart';
 import '../../domain/use_cases/reset_password_usecase.dart';
@@ -157,6 +159,9 @@ class ServiceLocator {
     sl.registerLazySingleton(() => CreateNewChildUsecase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => ShowLibraryItemUsecase(baseRepository: sl()),
+    );
+    sl.registerLazySingleton(
+      () => ChangeSessionStatusToStartedUseCase(baseRepository: sl()),
     );
     sl.registerLazySingleton(
       () => GetPlanSubscriptionPeriodUsecase(baseRepository: sl()),
@@ -278,6 +283,7 @@ class ServiceLocator {
     sl.registerLazySingleton(
       () => GetHomeClosestSessionsUsecase(baseRepository: sl()),
     );
+    sl.registerLazySingleton(() => GetMeetingUrlUseCase(baseRepository: sl()));
     sl.registerLazySingleton(
       () => GetHomeCurrentSessionUsecase(baseRepository: sl()),
     );
@@ -309,6 +315,8 @@ class ServiceLocator {
     );
     sl.registerLazySingleton<HomeCubit>(
       () => HomeCubit(
+        getMeetingUrlUseCase: sl(),
+        changeSessionStatusToStartedUseCase: sl(),
         getGeideaDataUsecase: sl(),
         getHomeClosestSessionsUsecase: sl(),
         getHomeCurrentSessionUsecase: sl(),
@@ -366,7 +374,6 @@ class ServiceLocator {
     sl.registerLazySingleton<MyProgramsCubit>(
       () => MyProgramsCubit(
         getMyProgramsUsecase: sl(),
-        changeSessionStatusUsecase: sl(),
         getSessionDetailsUsecase: sl(),
         joinSessionUsecase: sl(),
         getAssignedChildrenToProgramUsecase: sl(),

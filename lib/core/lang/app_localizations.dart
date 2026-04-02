@@ -1267,6 +1267,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expires'**
   String get expires;
+
+  /// Displayed when the lecture has not started yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// Displayed when the lecture is currently in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get started;
+
+  /// Displayed when the lecture has ended but not yet finalized.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get ended;
+
+  /// Displayed when the lecture is completely finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finished;
+
+  /// Displayed when the user missed attending the lecture.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get missed;
+
+  /// Displayed when the lecture has been canceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Canceled'**
+  String get canceled;
 }
 
 class _AppLocalizationsDelegate

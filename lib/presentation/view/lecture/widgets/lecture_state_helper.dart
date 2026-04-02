@@ -24,11 +24,11 @@ class LectureStateHelper {
       // تحديد الحالة
       if (now.isBefore(lectureStartTime)) {
         // المحاضرة لم تبدأ بعد
-        return LectureStatesEnum.dated;
+        return LectureStatesEnum.pending;
       } else if (now.isAfter(lectureStartTime) &&
           now.isBefore(lectureEndTime)) {
         // المحاضرة جارية الآن
-        return LectureStatesEnum.ongoing;
+        return LectureStatesEnum.started;
       } else {
         // المحاضرة انتهت
         return LectureStatesEnum.finished;

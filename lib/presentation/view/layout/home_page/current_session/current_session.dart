@@ -9,7 +9,6 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../controller/chats/chats_state.dart';
-import '../../../../controller/my_programs/myprograms_cubit.dart';
 import '../../../lecture/widgets/lecture_state_helper.dart';
 
 class CurrentSession extends StatefulWidget {
@@ -328,7 +327,6 @@ class _CurrentSessionState extends State<CurrentSession> {
                         final duration =
                             int.tryParse(item?.duration ?? "0") ?? 0;
                         final sessionId = item?.id ?? 0;
-                        final meetingUrl = item?.meetingUrl;
                         final lectureState = LectureStateHelper.getLectureState(
                           nextSession: item?.sessionDatetime.toString(),
                           nextSessionDuration: int.tryParse(
@@ -337,12 +335,10 @@ class _CurrentSessionState extends State<CurrentSession> {
                         );
                         handleJoinSession(
                           context: context,
-                          cubit: context.read<MyProgramsCubit>(),
                           sessionId: sessionId,
-                          meetingUrl: meetingUrl,
                           sessionStartTime: sessionStartTime,
-                          duration: duration,
-                          lectureState: lectureState,
+                          duration: duration ,
+                          lectureState: lectureState.requestValue,
                         );
                       },
                     ),

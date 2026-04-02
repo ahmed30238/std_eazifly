@@ -21,7 +21,7 @@ class NextLectureList extends StatelessWidget {
                 // oneItem: closestSessions?.length == 1,
                 isRejoin: session?.status?.key == "started",
                 onRejoinTap: () {
-                  openUrl(session?.meetingUrl ?? "");
+                  openUrl(session?.meetingUrl ?? "", context);
                 },
                 sessionState:
                     "${session?.sessionDate.toString().substring(0, 10)}",
@@ -53,7 +53,7 @@ class NextLectureList extends StatelessWidget {
                       // oneItem: closestSessions?.length == 1,
                       isRejoin: session?.status?.key == "started",
                       onRejoinTap: () {
-                        openUrl(session?.meetingUrl ?? "");
+                        openUrl(session?.meetingUrl ?? "", context);
                       },
                       sessionState:
                           "${session?.sessionDate.toString().substring(0, 10)}",

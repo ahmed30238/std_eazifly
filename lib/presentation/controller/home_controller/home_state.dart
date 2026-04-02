@@ -11,6 +11,7 @@ class GetHomeLibrarySuccessState extends HomeState {}
 
 class GetHomeLibraryErrorState extends HomeState {
   final String errorMessage;
+
   GetHomeLibraryErrorState({required this.errorMessage});
 }
 
@@ -21,6 +22,7 @@ class GetHomeCurrentSessionSuccessState extends HomeState {}
 
 class GetHomeCurrentSessionErrorState extends HomeState {
   final String errorMessage;
+
   GetHomeCurrentSessionErrorState({required this.errorMessage});
 }
 
@@ -31,6 +33,7 @@ class GetHomeClosestSessionsSuccessState extends HomeState {}
 
 class GetHomeClosestSessionsErrorState extends HomeState {
   final String errorMessage;
+
   GetHomeClosestSessionsErrorState({required this.errorMessage});
 }
 
@@ -41,6 +44,7 @@ class HomeDataSuccessState extends HomeState {}
 
 class HomeDataErrorState extends HomeState {
   final String errorMessage;
+
   HomeDataErrorState({required this.errorMessage});
 }
 
@@ -53,6 +57,7 @@ class GetHomeAssignmentsSuccessState extends HomeState {}
 
 class GetHomeAssignmentsErrorState extends HomeState {
   final String errorMessage;
+
   GetHomeAssignmentsErrorState({required this.errorMessage});
 }
 
@@ -63,6 +68,7 @@ class GetHomeQuizzesSuccessState extends HomeState {}
 
 class GetHomeQuizzesErrorState extends HomeState {
   final String errorMessage;
+
   GetHomeQuizzesErrorState({required this.errorMessage});
 }
 
@@ -92,7 +98,28 @@ class JoinSessionLoadingState extends HomeState {}
 
 class JoinSessionErrorState extends HomeState {
   final String errorMessage;
+
   JoinSessionErrorState(this.errorMessage);
+}
+
+class ChangeSessionStatusToStartedSuccessState extends HomeState {}
+
+class ChangeSessionStatusToStartedLoadingState extends HomeState {}
+
+class ChangeSessionStatusToStartedErrorState extends HomeState {
+  final String errorMessage;
+
+  ChangeSessionStatusToStartedErrorState(this.errorMessage);
+}
+
+class GetMeetingUrlSuccessState extends HomeState {}
+
+class GetMeetingUrlLoadingState extends HomeState {}
+
+class GetMeetingUrlErrorState extends HomeState {
+  final String errorMessage;
+
+  GetMeetingUrlErrorState(this.errorMessage);
 }
 
 class GetGeideaDataSuccessState extends HomeState {}
@@ -101,5 +128,6 @@ class GetGeideaDataLoadingState extends HomeState {}
 
 class GetGeideaDataErrorState extends HomeState {
   final String errorMessage;
+
   GetGeideaDataErrorState(this.errorMessage);
 }

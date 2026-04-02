@@ -119,6 +119,8 @@ import '../../data/models/user/add_user_session_date_and_time_tojson.dart';
 import '../entities/auth/forgot_password_entity.dart';
 import '../entities/auth/reset_password_entity.dart';
 import '../entities/get_geidea_settings/get_geidea_data_entity.dart';
+import '../entities/my_programs/change_session_status_to_started_entity.dart';
+import '../entities/my_programs/get_meeting_url_entity.dart';
 
 abstract class BaseRepository {
   Future<Either<Failure, LoginEntity>> login({required LoginToJson data});
@@ -126,7 +128,9 @@ abstract class BaseRepository {
   Future<Either<Failure, RegisterEntity>> register({
     required RegisterToJson data,
   });
-
+  Future<Either<Failure, GetMeetingUrlEntity>> getMeetingUrl({
+    required int sessionId,
+  });
   Future<Either<Failure, ForgotPasswordEntity>> forgotPassword({
     required String email,
   });
@@ -134,6 +138,9 @@ abstract class BaseRepository {
   Future<Either<Failure, ResetPasswordEntity>> resetPassword({
     required ResetPasswordToJson data,
   });
+
+  Future<Either<Failure, ChangeSessionStatusToStartedEntity>>
+  changeSessionStatusToStarted({required ChangeSessionStatusToJson data});
 
   Future<Either<Failure, GetProgramsEntity>> getPrograms();
 

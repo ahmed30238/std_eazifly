@@ -29,16 +29,13 @@ Widget buildLectureLinkWithLoading(
       final sessionStartTime = nextSession?.sessionDatetime;
       final duration = int.tryParse(nextSession?.duration ?? "0") ?? 0;
       final sessionId = programData?.nextSession?.id ?? 0;
-      final meetingUrl = programData?.nextSession?.meetingUrl;
 
-      await handleJoinSession(
+      await   handleJoinSession(
         context: context,
-        cubit: cubit,
         sessionId: sessionId,
-        meetingUrl: meetingUrl,
         sessionStartTime: sessionStartTime,
-        duration: duration,
-        lectureState: lectureState,
+        duration: duration ,
+        lectureState: lectureState.requestValue,
       );
     },
   );

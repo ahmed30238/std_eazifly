@@ -1,9 +1,9 @@
 class ChangeSessionStatusToJson {
   final int sessionId;
-  final String status;
 
-  ChangeSessionStatusToJson({required this.sessionId, required this.status});
+  ChangeSessionStatusToJson({required this.sessionId});
+
   Map<String, dynamic> toJson() {
-    return {'session_id': sessionId, 'status': status};
+    return {'session_id': sessionId};
   }
 }

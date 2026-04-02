@@ -96,10 +96,10 @@ class _NavigateToLectureViewState extends State<NavigateToLectureView> {
                 return LectureStats(
                   horizontalPadding: 0,
                   status: item?.status == "started"
-                      ? LectureStatesEnum.ongoing
+                      ? LectureStatesEnum.started
                       : item?.status == "finished"
                       ? LectureStatesEnum.finished
-                      : LectureStatesEnum.dated,
+                      : LectureStatesEnum.canceled,
                   reJoin: item?.status == "started",
                   onRejoinTap: () {
                     // كود إعادة الدخول

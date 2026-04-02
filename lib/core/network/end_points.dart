@@ -206,4 +206,8 @@ class EndPoints {
 
   static String deleteAccount({required int userId}) =>
       "delete/account/$userId";
+
+  static String getMeetingUrl({required int sessionId}) =>
+      "get/meeting/url/$sessionId";
+  static const changeSessionStatusToStarted = "update/session/status/started";
 }

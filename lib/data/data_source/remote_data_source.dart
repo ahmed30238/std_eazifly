@@ -125,6 +125,8 @@ import '../models/auth/forgot_password_model.dart';
 import '../models/auth/login_tojson.dart';
 import '../models/auth/register_model.dart';
 import '../models/auth/register_tojson.dart';
+import '../models/my_programs/change_session_status_to_started_model.dart';
+import '../models/my_programs/get_meeting_url_model.dart';
 
 abstract class BaseRemoteDataSource {
   Future<LoginModel> login({required LoginToJson data});
@@ -133,12 +135,16 @@ abstract class BaseRemoteDataSource {
 
   Future<ForgotPasswordModel> forgotPassword(String email);
 
+  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  });
+
   Future<ResetPasswordModel> resetPassword({required ResetPasswordToJson data});
 
   Future<GetProgramsModel> getPrograms();
 
   Future<GetProgramDetailsModel> getProgramDetails({required int programId});
-
+  Future<GetMeetingUrlModel> getMeetingUrl({required int sessionId});
   Future<AssignProgramReviewModel> assignProgramReview({
     required AssignProgramReviewTojson data,
   });
@@ -1047,7 +1053,9 @@ class RemoteDataSource extends BaseRemoteDataSource {
     required int subscriptionId,
   }) async {
     var response = await NetworkCall().get(
-      path: EndPoints.getAssignedChildrenToProgram(subscriptionId: subscriptionId),
+      path: EndPoints.getAssignedChildrenToProgram(
+        subscriptionId: subscriptionId,
+      ),
     );
     if (response?.statusCode == 200) {
       return GetAssignedChildrenToProgramModel.fromJson(response?.data);
@@ -2322,6 +2330,56 @@ class RemoteDataSource extends BaseRemoteDataSource {
     } else {
       throw ServerException(
         errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+      );
+    }
+  }
+
+  @override
+  Future<ChangeSessionStatusToStartedModel> changeSessionStatusToStarted({
+    required ChangeSessionStatusToJson data,
+  }) async {
+    var response = await NetworkCall().post(
+      path: EndPoints.changeSessionStatusToStarted,
+      data: data.toJson(),
+    );
+
+    if (response?.statusCode == 200) {
+      return ChangeSessionStatusToStartedModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
+      );
+    }
+  }
+
+  @override
+  Future<GetMeetingUrlModel> getMeetingUrl({required int sessionId}) async {
+    var response = await NetworkCall().get(
+      path: EndPoints.getMeetingUrl(sessionId: sessionId),
+    );
+
+    if (response?.statusCode == 200) {
+      log("${response?.data}");
+      return GetMeetingUrlModel.fromJson(response?.data);
+    } else if (response?.statusCode == 422) {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: _extractErrorMessage(response?.data['message']),
+        ),
+      );
+    } else {
+      throw ServerException(
+        errorMessageModel: ErrorMessageModel(
+          statusMessage: "حدث خطأ غير متوقع",
+        ),
       );
     }
   }

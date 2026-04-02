@@ -1,6 +1,8 @@
 import 'package:eazifly_student/presentation/view/lecture/widgets/dummy_data.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
+import '../../../../core/routes/router.dart';
+
 class LectureStats extends StatelessWidget {
   final double? horizontalPadding;
   final List<String>? titleText;
@@ -158,7 +160,38 @@ class LectureStats extends StatelessWidget {
   }
 }
 
-enum LectureStatesEnum { finished, ongoing, dated, pending }
+enum LectureStatesEnum {
+  pending(requestValue: "pending"),
+  started(requestValue: "started"),
+  ended(requestValue: "ended"),
+  finished(requestValue: "finished"),
+  missed(requestValue: "missed"),
+  canceled(requestValue: "cancelled");
+
+  final String requestValue;
+
+  const LectureStatesEnum({required this.requestValue});
+
+  String localizedTitle() {
+    var lang = navKey.currentContext?.loc!;
+    if (lang == null) return requestValue;
+
+    switch (this) {
+      case LectureStatesEnum.pending:
+        return lang.pending;
+      case LectureStatesEnum.started:
+        return lang.started;
+      case LectureStatesEnum.ended:
+        return lang.ended;
+      case LectureStatesEnum.finished:
+        return lang.finished;
+      case LectureStatesEnum.missed:
+        return lang.missed;
+      case LectureStatesEnum.canceled:
+        return lang.canceled;
+    }
+  }
+}
 
 class LectureStates extends StatelessWidget {
   final LectureStatesEnum state;
@@ -182,40 +215,58 @@ class LectureStates extends StatelessWidget {
     }
 
     switch (state) {
-      case LectureStatesEnum.ongoing:
+      case LectureStatesEnum.started:
         return "جارية الآن";
-      case LectureStatesEnum.dated:
+      case LectureStatesEnum.pending:
         return "مجدولة";
+      case LectureStatesEnum.ended:
+        return "انتهت";
+      case LectureStatesEnum.missed:
+        return "فائتة";
       case LectureStatesEnum.finished:
         return "انتهت";
-      case LectureStatesEnum.pending:
-        return "قادمة";
+      case LectureStatesEnum.canceled:
+        return "ملغية";
     }
   }
 
   Color getContainerColor() {
     switch (state) {
-      case LectureStatesEnum.ongoing:
-        return MainColors.primaryLight;
-      case LectureStatesEnum.dated:
-        return MainColors.surface;
-      case LectureStatesEnum.finished:
-        return MainColors.error;
+      case LectureStatesEnum.started:
+        return MainColors.onSuccess;
+
       case LectureStatesEnum.pending:
-        return MainColors.primary;
+        return MainColors.primaryLight;
+
+      case LectureStatesEnum.finished:
+      case LectureStatesEnum.ended:
+        return MainColors.surfaceVariant;
+
+      case LectureStatesEnum.missed:
+        return MainColors.warning.withValues(alpha: .15);
+
+      case LectureStatesEnum.canceled:
+        return MainColors.onError;
     }
   }
 
   Color getTextColor() {
     switch (state) {
-      case LectureStatesEnum.ongoing:
+      case LectureStatesEnum.started:
         return MainColors.success;
-      case LectureStatesEnum.dated:
-        return MainColors.primary;
-      case LectureStatesEnum.finished:
-        return MainColors.onError;
+
       case LectureStatesEnum.pending:
         return MainColors.primary;
+
+      case LectureStatesEnum.finished:
+      case LectureStatesEnum.ended:
+        return MainColors.onSurface;
+
+      case LectureStatesEnum.missed:
+        return MainColors.warning;
+
+      case LectureStatesEnum.canceled:
+        return MainColors.error;
     }
   }
 

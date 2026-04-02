@@ -13,8 +13,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-
-import '../../presentation/controller/my_programs/myprograms_cubit.dart';
 import '../../presentation/view/lecture/widgets/lecture_stats_row.dart';
 import '../../presentation/view/subscription_details_view/widgets/imports.dart';
 
@@ -204,13 +202,27 @@ String convertTo12HourFormat(int hour, int minute) {
   return '$displayHour:$formattedMinute $period';
 }
 
-Future<void> openUrl(String url) async {
+Future<void> openUrl(String url, BuildContext context) async {
   final Uri uri = Uri.parse(url);
 
   if (await canLaunchUrl(uri)) {
-    await launchUrl(uri, mode: LaunchMode.externalApplication);
+    try {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (e) {
+      log('Failed to launch URL $url: $e');
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the link. Please try again.')),
+      );
+      throw Exception('Failed to launch URL: $e');
+    }
   } else {
-    throw 'لا يمكن فتح الرابط: $url';
+    log('Could not launch $url as no application can handle it.');
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('No application found to open this link.')),
+    );
+    throw Exception('No application found to open URL: $url');
   }
 }
 
@@ -270,20 +282,16 @@ String formatDuration(Duration duration) {
 
 Future<void> handleJoinSession({
   required BuildContext context,
-  required MyProgramsCubit cubit,
-  // required dynamic programData,
   required int sessionId,
-  required String? meetingUrl,
   required DateTime? sessionStartTime,
   required int duration,
-  required LectureStatesEnum lectureState,
+  required String lectureState,
 }) async {
+  final cubit = context.read<HomeCubit>();
   if (sessionStartTime == null) {
     delightfulToast(message: "وقت الجلسة غير متوفر", context: context);
     return;
   }
-
-  // حساب وقت انتهاء الجلسة
   final sessionEndTime = sessionStartTime.add(Duration(minutes: duration));
   final now = DateTime.now();
 
@@ -292,31 +300,30 @@ Future<void> handleJoinSession({
   log("Current time: $now");
   log("Duration: $duration minutes");
 
-  // التحقق من أن الوقت الحالي ضمن فترة الجلسة
   bool canJoinSession =
-      now.isAfter(sessionStartTime) && now.isBefore(sessionEndTime);
+      now.isAfter(sessionStartTime.subtract(const Duration(minutes: 3))) &&
+          now.isBefore(sessionEndTime);
 
   if (canJoinSession) {
-    if (meetingUrl != null && meetingUrl.isNotEmpty) {
-      if (lectureState != LectureStatesEnum.ongoing) {
-        await cubit.joinSession(sessionId: sessionId);
-        Future.delayed(const Duration(milliseconds: 150), () {
-          openUrl(meetingUrl);
-        });
-      } else {
-        openUrl(meetingUrl);
-      }
+    if (lectureState != LectureStatesEnum.started.requestValue) {
+      await cubit.changeSessionStatusToStarted(sessionId: sessionId);
+      if (!context.mounted) return;
+      await cubit.getMeetingUrl(sessionId: sessionId, context: context);
+      final String meetingUrl = cubit.getMeetingUrlEntity?.data ?? "";
+      if (!context.mounted) return;
+      openUrl(meetingUrl, context);
     } else {
-      delightfulToast(message: "رابط الاجتماع غير متوفر", context: context);
+      await cubit.getMeetingUrl(sessionId: sessionId, context: context);
+      final String meetingUrl = cubit.getMeetingUrlEntity?.data ?? "";
+      if (!context.mounted) return;
+      openUrl(meetingUrl, context);
     }
   } else if (now.isBefore(sessionStartTime)) {
-    // الجلسة لم تبدأ بعد
+    if (!context.mounted) return;
     delightfulToast(message: "الجلسة لم تبدأ بعد", context: context);
-    log("الجلسة لم تبدأ بعد");
   } else {
-    // الجلسة انتهت
+    if (!context.mounted) return;
     delightfulToast(message: "الجلسة انتهت", context: context);
-    log("الجلسة انتهت");
   }
 }
 
