@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:eazifly_student/core/component/titled_form_field.dart';
 import 'package:eazifly_student/data/models/order_and_subscribe/filter_plans_model.dart';
 import 'package:eazifly_student/data/models/order_and_subscribe/get_plan_with_details_model.dart';
 import 'package:eazifly_student/presentation/controller/program_subscription_plan/programsubscriptionplan_cubit.dart';
@@ -155,6 +156,21 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
             ),
           ),
           20.ph,
+          if (programsubscriptionplanCubit.getPlansWithDetailsEntity?.data
+                  ?.where(
+                    (element) =>
+                        element.id == programsubscriptionplanCubit.planId,
+                  )
+                  .firstOrNull
+                  ?.payAsYouCan ==
+              true)
+            TitledFormFieldItem(
+              iconWidget: 0.ph,
+              titleText: "ادفع كما تستطيع",
+              formfieldHintText: "اكتب المبلغ الذي تستطيع دفعه",
+              controller: programsubscriptionplanCubit.payAsYouCanController,
+            ),
+          8.ph,
           Text(
             "طريقة التحويل",
             style: MainTextStyle.boldTextStyle(

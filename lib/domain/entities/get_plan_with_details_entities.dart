@@ -17,11 +17,6 @@ class GetPlansWithDetailsEntity {
 class PlanDetailsEntity {
   static int? customInt(val) => int.tryParse(val?.toString() ?? "");
 
-  /*
-
-
-*/
-
   @JsonKey(name: "id")
   int? id;
 
@@ -56,6 +51,9 @@ class PlanDetailsEntity {
 
   @JsonKey(name: "is_special_plan")
   bool? isSpecialPlan;
+
+  @JsonKey(name: "pay_as_you_can")
+  bool? payAsYouCan;
 
   @JsonKey(name: "type")
   String? type;
@@ -106,5 +104,6 @@ class PlanDetailsEntity {
     this.titleEn,
     this.descriptionEn,
     this.labelEn,
+    this.payAsYouCan,
   });
 }

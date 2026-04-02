@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 class CreateOrderTojson {
   final String? code;
   final String? image; // للمسار
+  final int? payAsYouCanAmount;
   final MultipartFile? imageFile; // للـ MultipartFile المباشر
   final List<int>? planId;
   final List<int>? programId;
@@ -17,6 +18,7 @@ class CreateOrderTojson {
     this.programId,
     this.startDate,
     this.studentNumber,
+    this.payAsYouCanAmount,
   });
 
   Map<String, dynamic> toJson() {
@@ -27,6 +29,7 @@ class CreateOrderTojson {
       'program_id': programId,
       "startDate": startDate,
       'student_number': studentNumber,
+      "pay_as_you_can_amount": payAsYouCanAmount,
     };
   }
 }

@@ -144,7 +144,9 @@ abstract class BaseRemoteDataSource {
   Future<GetProgramsModel> getPrograms();
 
   Future<GetProgramDetailsModel> getProgramDetails({required int programId});
+
   Future<GetMeetingUrlModel> getMeetingUrl({required int sessionId});
+
   Future<AssignProgramReviewModel> assignProgramReview({
     required AssignProgramReviewTojson data,
   });
@@ -529,6 +531,11 @@ class RemoteDataSource extends BaseRemoteDataSource {
       FormData formData = FormData();
       if (data.code != null && data.code!.isNotEmpty) {
         formData.fields.add(MapEntry("code", data.code!));
+      }
+      if (data.payAsYouCanAmount != null) {
+        formData.fields.add(
+          MapEntry("pay_as_you_can_amount", data.payAsYouCanAmount!.toString()),
+        );
       }
 
       if (data.planId != null) {

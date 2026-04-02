@@ -37,6 +37,7 @@ PlanDetailsModel _$PlanDetailsModelFromJson(Map<String, dynamic> json) =>
       ..duration = json['duration'] as String?
       ..numberOfSessionPerWeek = json['number_of_session_per_week'] as String?
       ..isSpecialPlan = json['is_special_plan'] as bool?
+      ..payAsYouCan = json['pay_as_you_can'] as bool?
       ..type = json['type'] as String?
       ..planTitle = json['plan_title'] as String?
       ..subscriptionPlan = json['subscription_plan'] as String?
@@ -61,6 +62,7 @@ Map<String, dynamic> _$PlanDetailsModelToJson(PlanDetailsModel instance) =>
       'duration': instance.duration,
       'number_of_session_per_week': instance.numberOfSessionPerWeek,
       'is_special_plan': instance.isSpecialPlan,
+      'pay_as_you_can': instance.payAsYouCan,
       'type': instance.type,
       'plan_title': instance.planTitle,
       'subscription_plan': instance.subscriptionPlan,

@@ -91,6 +91,7 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
     return "${selectedStartDate!.year}-${selectedStartDate!.month.toString().padLeft(2, '0')}-${selectedStartDate!.day.toString().padLeft(2, '0')}";
   }
 
+  final TextEditingController payAsYouCanController = TextEditingController();
   Map<String, List<PlanDetailsModel>> staticMadeTabs = {};
 
   void fillStaticMadeTabs(List<PlanDetailsModel>? list) {
@@ -456,6 +457,7 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
       final result = await createOrderUsecase.call(
         parameter: CreateOrderParameters(
           data: CreateOrderTojson(
+            payAsYouCanAmount: int.tryParse(payAsYouCanController.text),
             code: couponController.text,
             image: imagePath!,
             startDate: [getFormattedDateForAPI()],
