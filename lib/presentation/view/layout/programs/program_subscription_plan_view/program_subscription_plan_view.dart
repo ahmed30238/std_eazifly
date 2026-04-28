@@ -313,54 +313,6 @@ class _ProgramSubscriptionPlanViewState
                     ],
                   ),
                   16.ph,
-                  // SizedBox(
-                  //   height: 21.h,
-                  //   child: Text(
-                  //     "خدمات اضافية",
-                  //     style: MainTextStyle.boldTextStyle(
-                  //       fontSize: 14,
-                  //     ),
-                  //   ),
-                  // ),
-                  // 16.ph,
-                  // ...List.generate(
-                  //   2,
-                  //   (index) => Row(
-                  //     children: [
-                  //       Checkbox.adaptive(
-                  //         activeColor: MainColors.blueTextColor,
-                  //         value: index == 0,
-                  //         onChanged: (val) {},
-                  //       ),
-                  //       Text(
-                  //         index == 0
-                  //             ? "إختيار موعد الحصص مخصص"
-                  //             : "تسجيل الحصص الخاص بك",
-                  //         style: MainTextStyle.boldTextStyle(
-                  //           fontSize: 12,
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  // 16.ph,
-                  // const CustomHorizontalDivider(),
-                  // 43.ph,
-                  // Row(
-                  //   children: [
-                  //     Checkbox.adaptive(
-                  //       activeColor: MainColors.blueTextColor,
-                  //       value: false,
-                  //       onChanged: (val) {},
-                  //     ),
-                  //     Text(
-                  //       "أوافق علي الشروط والأحكام و سياسة الخصوصية",
-                  //       style: MainTextStyle.boldTextStyle(
-                  //         fontSize: 12,
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
                 ],
               ),
             ),

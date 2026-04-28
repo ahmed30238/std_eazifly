@@ -46,20 +46,7 @@ class ProgramWithStatsContainer extends StatelessWidget {
               radius: 8.r,
               imageUrl: image,
             ),
-            // Container(
-            //   clipBehavior: Clip.antiAlias,
-            //   height: 131.h,
-            //   width: 165.w,
-            //   decoration: BoxDecoration(
-            //     borderRadius: 8.cr,
-            //     image: const DecorationImage(
-            //       fit: BoxFit.cover,
-            //       image: AssetImage(
-            //         Assets.imagesPersona,
-            //       ),
-            //     ),
-            //   ),
-            // ),
+
             8.ph,
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -127,7 +114,6 @@ class ProgramWithStatsContainer extends StatelessWidget {
                 ],
               ),
             ),
-            // 16.ph,
           ],
         ),
       ),

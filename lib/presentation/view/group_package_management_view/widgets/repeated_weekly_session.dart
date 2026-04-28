@@ -17,7 +17,7 @@ class RepeatedWeeklySession extends StatelessWidget {
         int.tryParse(
           cubit.getOrderDetailsEntity?.data?.numberOfSessionPerWeek ?? "0",
         ) ??
-            0;
+        0;
     var lang = context.loc!;
 
     return Column(
@@ -79,7 +79,7 @@ class RepeatedWeeklySession extends StatelessWidget {
                             child: CustomTextFormField(
                               absorbing: true,
                               controller:
-                              sessionIndex < cubit.dayController.length
+                                  sessionIndex < cubit.dayController.length
                                   ? cubit.dayController[sessionIndex]
                                   : null,
                               hintText: "اليوم",
@@ -91,8 +91,8 @@ class RepeatedWeeklySession extends StatelessWidget {
                     ),
                     16.ph,
                     BlocBuilder<
-                        GroupPackageManagementCubit,
-                        GroupPackageManagementState
+                      GroupPackageManagementCubit,
+                      GroupPackageManagementState
                     >(
                       builder: (context, state) {
                         final cubit = GroupPackageManagementCubit.get(context);
@@ -117,13 +117,13 @@ class RepeatedWeeklySession extends StatelessWidget {
                                   absorbing: true,
                                   onFieldSubmitted: (p0) {},
                                   hintText:
-                                  sessionIndex < cubit.selectedTimes.length
+                                      sessionIndex < cubit.selectedTimes.length
                                       ? cubit.selectedTimes[sessionIndex]
                                       : "24 ساعة",
                                   validator: customValidation,
                                   controller:
-                                  sessionIndex <
-                                      cubit.hoursControllers.length
+                                      sessionIndex <
+                                          cubit.hoursControllers.length
                                       ? cubit.hoursControllers[sessionIndex]
                                       : null,
                                   suffixIconWidget: Padding(
@@ -167,17 +167,15 @@ class RepeatedWeeklySession extends StatelessWidget {
             style: MainTextStyle.boldTextStyle(fontSize: 12),
           ),
           8.ph,
-          //! Instructors
+
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Handle loading state
               if (cubit.getInstructorsLoader ||
                   cubit.getInstructorsEntity == null) {
                 return SizedBox(height: 48.h, child: buildShimmerLoader());
               }
 
-              // Handle error state
               if (state is GetInstructorsErrorState) {
                 return SizedBox(
                   height: 48.h,
@@ -190,10 +188,8 @@ class RepeatedWeeklySession extends StatelessWidget {
                 );
               }
 
-              // Handle success state with data
               var instructors = cubit.getInstructorsEntity?.data;
 
-              // Handle empty data
               if (instructors == null || instructors.isEmpty) {
                 if (cubit.requestTofindInstructorLoader) {
                   return SizedBox(
@@ -213,7 +209,7 @@ class RepeatedWeeklySession extends StatelessWidget {
                       ),
                       spaceText: "   ",
                       text1:
-                      "لا يوجد معلمين متوفرين في هذا الوقت برجاء اختيار مواعيد اخري او ارسال طلب لتوفير معلمين في هذا الوقت",
+                          "لا يوجد معلمين متوفرين في هذا الوقت برجاء اختيار مواعيد اخري او ارسال طلب لتوفير معلمين في هذا الوقت",
                       text2: "ارسال طلب ",
                       text2Style: MainTextStyle.boldTextStyle(
                         fontSize: 14,
@@ -267,18 +263,18 @@ class RepeatedWeeklySession extends StatelessWidget {
             onPressed: cubit.createMeetingSessionsLoader
                 ? null
                 : () {
-              if (numberOfSessionPerWeek > 0 &&
-                  !cubit.repeatedFormKey.currentState!.validate()) {
-                return;
-              }
+                    if (numberOfSessionPerWeek > 0 &&
+                        !cubit.repeatedFormKey.currentState!.validate()) {
+                      return;
+                    }
 
-              if (cubit.getInstructorsEntity?.data != null &&
-                  cubit.getInstructorsEntity!.data!.isNotEmpty) {
-                cubit.createMeetingSessions(context);
-              } else {
-                delightfulToast(message: "غير متوفر", context: context);
-              }
-            },
+                    if (cubit.getInstructorsEntity?.data != null &&
+                        cubit.getInstructorsEntity!.data!.isNotEmpty) {
+                      cubit.createMeetingSessions(context);
+                    } else {
+                      delightfulToast(message: "غير متوفر", context: context);
+                    }
+                  },
             child: cubit.createMeetingSessionsLoader
                 ? const CircularProgressIndicator.adaptive()
                 : null,
@@ -307,6 +303,6 @@ Widget buildShimmerLoader() {
       );
     },
     separatorBuilder: (context, index) => 8.pw,
-    itemCount: 5, // Show 5 shimmer items
+    itemCount: 5,
   );
 }

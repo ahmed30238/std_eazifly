@@ -5,9 +5,6 @@ import '../../../domain/entities/get_order_details_entity.dart';
 
 part 'get_my_programs_model.g.dart';
 
-// ─────────────────────────────────────────────
-// Root Response Model
-// ─────────────────────────────────────────────
 @JsonSerializable()
 class GetMyProgramsModel extends GetMyProgramsEntity {
   GetMyProgramsModel();
@@ -18,9 +15,6 @@ class GetMyProgramsModel extends GetMyProgramsEntity {
   Map<String, dynamic> toJson() => _$GetMyProgramsModelToJson(this);
 }
 
-// ─────────────────────────────────────────────
-// Main Program Model
-// ─────────────────────────────────────────────
 @JsonSerializable()
 class MyProgramModel extends MyProgramEntity {
   MyProgramModel();
@@ -31,9 +25,6 @@ class MyProgramModel extends MyProgramEntity {
   Map<String, dynamic> toJson() => _$MyProgramModelToJson(this);
 }
 
-// ─────────────────────────────────────────────
-// Plan Model
-// ─────────────────────────────────────────────
 @JsonSerializable()
 class ProgramPlanModel extends ProgramPlanEntity {
   ProgramPlanModel();
@@ -44,9 +35,6 @@ class ProgramPlanModel extends ProgramPlanEntity {
   Map<String, dynamic> toJson() => _$ProgramPlanModelToJson(this);
 }
 
-// ─────────────────────────────────────────────
-// Subscription Status Model
-// ─────────────────────────────────────────────
 @JsonSerializable()
 class SubscriptionStatusModel extends SubscriptionStatusEntity {
   SubscriptionStatusModel();
@@ -57,9 +45,6 @@ class SubscriptionStatusModel extends SubscriptionStatusEntity {
   Map<String, dynamic> toJson() => _$SubscriptionStatusModelToJson(this);
 }
 
-// ─────────────────────────────────────────────
-// Child User Model
-// ─────────────────────────────────────────────
 @JsonSerializable()
 class ChildUserModel extends ChildUserEntity {
   ChildUserModel();
@@ -70,9 +55,6 @@ class ChildUserModel extends ChildUserEntity {
   Map<String, dynamic> toJson() => _$ChildUserModelToJson(this);
 }
 
-// ─────────────────────────────────────────────
-// Order Status Model
-// ─────────────────────────────────────────────
 @JsonSerializable()
 class OrderStatusModel extends OrderStatusEntity {
   OrderStatusModel();

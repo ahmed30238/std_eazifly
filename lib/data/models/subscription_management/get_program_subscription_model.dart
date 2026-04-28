@@ -1,5 +1,3 @@
-// get_program_subscription_model.dart
-
 import 'package:eazifly_student/domain/entities/subscription_management/get_program_subscription_entity.dart';
 import 'package:json_annotation/json_annotation.dart';
 

@@ -25,11 +25,9 @@ class ProgramDetailsCubit extends Cubit<ProgramdetailsState> {
   }
 
   List<Widget> screens() {
-    // التحقق من وجود البيانات قبل إنشاء الشاشات
     final programData = getProgramDetailsEntity?.data;
 
     if (programData == null) {
-      // إرجاع شاشات فارغة أو loading widgets
       return List.generate(
         tabs.length,
         (index) => const Center(child: CircularProgressIndicator()),

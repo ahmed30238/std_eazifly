@@ -20,21 +20,15 @@ class RegisterView extends StatefulWidget {
 class _RegisterViewState extends State<RegisterView> {
   late RegisterCubit cubit;
 
-  // Profile image state
   File? _selectedImage;
   final ImagePicker _imagePicker = ImagePicker();
 
-  // Password visibility state
   bool _isPasswordVisible = false;
   bool _isConfirmPasswordVisible = false;
 
-  // Country code dropdown state
   String _selectedPhoneCountryCode = '+20';
 
-  // WhatsApp phone sync state
   bool _useSameAsPhone = false;
-
-  // Full country list with flag emoji
 
   @override
   void initState() {
@@ -42,7 +36,6 @@ class _RegisterViewState extends State<RegisterView> {
     super.initState();
   }
 
-  /// Pick profile image from gallery
   Future<void> _pickProfileImage() async {
     try {
       final pickedFile = await _imagePicker.pickImage(
@@ -55,7 +48,6 @@ class _RegisterViewState extends State<RegisterView> {
       if (pickedFile != null) {
         final file = File(pickedFile.path);
 
-        // Validate file type
         final extension = pickedFile.path.toLowerCase().split('.').last;
         if (!['jpg', 'jpeg', 'png'].contains(extension)) {
           if (!mounted) return;
@@ -67,7 +59,6 @@ class _RegisterViewState extends State<RegisterView> {
           return;
         }
 
-        // Validate file size (max 2MB)
         final fileSize = await file.length();
         if (fileSize > 2 * 1024 * 1024) {
           if (!mounted) return;
@@ -99,7 +90,6 @@ class _RegisterViewState extends State<RegisterView> {
       _useSameAsPhone = value ?? false;
     });
     if (value == true) {
-      // Copy phone number including country code to WhatsApp
       cubit.whatsAppController.text =
           '${cubit.selectedCountryPhoneCode}${cubit.phoneController.text}';
       cubit.selectedCountryWhatsappCode = cubit.selectedCountryPhoneCode;
@@ -132,45 +122,8 @@ class _RegisterViewState extends State<RegisterView> {
                 children: [
                   24.ph,
 
-                  // Profile image
-                  // Center(
-                  //   child: GestureDetector(
-                  //     onTap: _pickProfileImage,
-                  //     child: CircleAvatar(
-                  //       radius: 50.r,
-                  //       backgroundColor: MainColors.primary.withValues(
-                  //         alpha: 0.1,
-                  //       ),
-                  //       backgroundImage: _selectedImage != null
-                  //           ? FileImage(_selectedImage!)
-                  //           : null,
-                  //       child: _selectedImage == null
-                  //           ? Icon(
-                  //               Icons.person_add,
-                  //               size: 40.sp,
-                  //               color: MainColors.primary,
-                  //             )
-                  //           : null,
-                  //     ),
-                  //   ),
-                  // ),
-
-                  // 12.ph,
-                  //
-                  // Center(
-                  //   child: Text(
-                  //     lang.profileImageOptional,
-                  //     style: MainTextStyle.regularTextStyle(
-                  //       fontSize: 12,
-                  //       color: MainColors.onSurfaceVariant,
-                  //     ),
-                  //   ),
-                  // ),
-                  // 32.ph,
-
                   16.ph,
 
-                  // First Name
                   TitledFormFieldItem(
                     maxLines: 1,
                     controller: cubit.firstNameController,
@@ -182,7 +135,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // Last Name
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.lastName} *",
@@ -194,7 +146,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // Email
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.email} *",
@@ -207,8 +158,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-
-                  // Phone Number
                   8.ph,
                   Row(
                     children: [
@@ -229,7 +178,7 @@ class _RegisterViewState extends State<RegisterView> {
                         ),
                         child: Center(
                           child: Text(
-                            _selectedPhoneCountryCode ,
+                            _selectedPhoneCountryCode,
                             style: MainTextStyle.boldTextStyle(
                               fontSize: 11,
                               color: MainColors.primary,
@@ -336,8 +285,7 @@ class _RegisterViewState extends State<RegisterView> {
                             }
                             return null;
                           },
-                          // labelText: _selectedPhoneCountryCode,
-                          // titleText: "${lang.phoneNumber} *",
+
                           hintText: lang.phoneHint,
                           enabled: true,
                         ),
@@ -346,7 +294,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // WhatsApp Number
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -397,110 +344,109 @@ class _RegisterViewState extends State<RegisterView> {
                             ),
                           ],
                         ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Flexible(
-                            flex: 2,
-                            child: DropdownButtonFormField<String>(
-                              initialValue: cubit.selectedCountryWhatsappCode,
-                              decoration: InputDecoration(
-                                filled: true,
-                                fillColor: MainColors.inputFill,
-                                enabledBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 1.5.w,
-                                    color: MainColors.outline,
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Flexible(
+                              flex: 2,
+                              child: DropdownButtonFormField<String>(
+                                initialValue: cubit.selectedCountryWhatsappCode,
+                                decoration: InputDecoration(
+                                  filled: true,
+                                  fillColor: MainColors.inputFill,
+                                  enabledBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      width: 1.5.w,
+                                      color: MainColors.outline,
+                                    ),
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(12.r),
+                                      bottomLeft: Radius.circular(12.r),
+                                    ),
                                   ),
-                                  borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12.r),
-                                    bottomLeft: Radius.circular(12.r),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderSide: BorderSide(
+                                      width: 1.5.w,
+                                      color: MainColors.surfaceVariant,
+                                    ),
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(12.r),
+                                      bottomLeft: Radius.circular(12.r),
+                                    ),
                                   ),
+                                  border: OutlineInputBorder(
+                                    borderSide: BorderSide(width: 1.5.w),
+                                    borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(12.r),
+                                      bottomLeft: Radius.circular(12.r),
+                                    ),
+                                  ),
+                                  contentPadding: EdgeInsets.symmetric(
+                                    vertical: 16.h,
+                                    horizontal: 8.w,
+                                  ),
+                                  isDense: true,
                                 ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderSide: BorderSide(
-                                    width: 1.5.w,
-                                    color: MainColors.surfaceVariant,
-                                  ),
-                                  borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12.r),
-                                    bottomLeft: Radius.circular(12.r),
-                                  ),
+                                style: MainTextStyle.boldTextStyle(
+                                  fontSize: 13,
+                                  color: MainColors.onPrimary,
                                 ),
-                                border: OutlineInputBorder(
-                                  borderSide: BorderSide(width: 1.5.w),
-                                  borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12.r),
-                                    bottomLeft: Radius.circular(12.r),
-                                  ),
+                                icon: Icon(
+                                  Icons.keyboard_arrow_down,
+                                  color: MainColors.onSurfaceVariant,
+                                  size: 20.sp,
                                 ),
-                                contentPadding: EdgeInsets.symmetric(
-                                  vertical: 16.h,
-                                  horizontal: 8.w,
-                                ),
-                                isDense: true,
-                              ),
-                              style: MainTextStyle.boldTextStyle(
-                                fontSize: 13,
-                                color: MainColors.onPrimary,
-                              ),
-                              icon: Icon(
-                                Icons.keyboard_arrow_down,
-                                color: MainColors.onSurfaceVariant,
-                                size: 20.sp,
-                              ),
-                              items: countryCodes.map((country) {
-                                return DropdownMenuItem<String>(
-                                  value: country['code'],
-                                  child: Row(
-                                    children: [
-                                      Text(
-                                        country['flag']!,
-                                        style: const TextStyle(fontSize: 16),
-                                      ),
-                                      SizedBox(width: 4.w),
-                                      Text(
-                                        country['code']!,
-                                        style: MainTextStyle.boldTextStyle(
-                                          fontSize: 12,
-                                          color: MainColors.onPrimary,
+                                items: countryCodes.map((country) {
+                                  return DropdownMenuItem<String>(
+                                    value: country['code'],
+                                    child: Row(
+                                      children: [
+                                        Text(
+                                          country['flag']!,
+                                          style: const TextStyle(fontSize: 16),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              }).toList(),
-                              onChanged: (value) {
-                                setState(() {
-                                  cubit.selectedCountryWhatsappCode = value!;
-                                });
-                              },
+                                        SizedBox(width: 4.w),
+                                        Text(
+                                          country['code']!,
+                                          style: MainTextStyle.boldTextStyle(
+                                            fontSize: 12,
+                                            color: MainColors.onPrimary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }).toList(),
+                                onChanged: (value) {
+                                  setState(() {
+                                    cubit.selectedCountryWhatsappCode = value!;
+                                  });
+                                },
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 8.w),
-                          Flexible(
-                            flex: 3,
-                            child: CustomTextFormField(
-                              controller: cubit.whatsAppController,
-                              validator: (value) {
-                                if (value == null || value.trim().isEmpty) {
-                                  return lang.whatsappHint;
-                                }
-                                return null;
-                              },
+                            SizedBox(width: 8.w),
+                            Flexible(
+                              flex: 3,
+                              child: CustomTextFormField(
+                                controller: cubit.whatsAppController,
+                                validator: (value) {
+                                  if (value == null || value.trim().isEmpty) {
+                                    return lang.whatsappHint;
+                                  }
+                                  return null;
+                                },
 
-                              hintText: lang.whatsappHint,
-                              enabled: !_useSameAsPhone,
+                                hintText: lang.whatsappHint,
+                                enabled: !_useSameAsPhone,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
                       ],
                     ],
                   ),
                   if (!_useSameAsPhone) 16.ph,
 
-                  // Username
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.username} *",
@@ -519,7 +465,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // Gender
                   Text(
                     "${lang.gender} *",
                     style: MainTextStyle.boldTextStyle(
@@ -561,7 +506,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // Password
                   TitledFormFieldItem(
                     titleText: "${lang.password} *",
                     formfieldHintText: lang.password,
@@ -587,7 +531,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // Confirm Password
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.confirmPassword} *",
@@ -615,7 +558,6 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // Actions
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Column(

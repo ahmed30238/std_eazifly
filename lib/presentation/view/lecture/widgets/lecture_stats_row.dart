@@ -6,13 +6,13 @@ import '../../../../core/routes/router.dart';
 class LectureStats extends StatelessWidget {
   final double? horizontalPadding;
   final List<String>? titleText;
-  final List<String>? subtitleText; // البيانات الفعلية من السيرفر
+  final List<String>? subtitleText;
   final LectureStatesEnum status;
   final bool? reJoin;
   final VoidCallback? onRejoinTap;
-  final String? timeDiff; // الوقت المتبقي أو المنقضي
-  final String? nextLecture; // موعد المحاضرة التالية
-  final String? duration; // مدة المحاضرة
+  final String? timeDiff;
+  final String? nextLecture;
+  final String? duration;
   final Color? statusContainerColor;
   final Color? statusTextColor;
   final String? statusLabel;
@@ -33,13 +33,11 @@ class LectureStats extends StatelessWidget {
     this.statusLabel,
   });
 
-  // دالة لتنسيق عرض الوقت المتبقي
   String formatTimeDifference(String? timeDiffString) {
     if (timeDiffString == null || timeDiffString.isEmpty) {
       return "غير محدد";
     }
 
-    // إذا كانت البيانات منسقة مسبقاً، أرجعها كما هي
     if (timeDiffString.contains("بعد") ||
         timeDiffString.contains("منذ") ||
         timeDiffString.contains("انتهت") ||
@@ -48,7 +46,6 @@ class LectureStats extends StatelessWidget {
     }
 
     try {
-      // محاولة تحويل Duration string إلى format مقروء
       Duration? duration = _parseDuration(timeDiffString);
       if (duration == null) return timeDiffString;
 
@@ -59,7 +56,6 @@ class LectureStats extends StatelessWidget {
   }
 
   Duration? _parseDuration(String durationString) {
-    // تحليل duration string مثل "1:30:00" أو "0:45:30"
     try {
       List<String> parts = durationString.split(':');
       if (parts.length >= 3) {
@@ -79,13 +75,10 @@ class LectureStats extends StatelessWidget {
       return subtitleText!;
     }
 
-    // إنشاء قائمة بناءً على البيانات المتاحة
     return [
       nextLecture ?? lectureStatsSubTitles[0],
       duration ?? lectureStatsSubTitles[1],
-      formatTimeDifference(
-        timeDiff,
-      ), // هذا سيتم التعامل معه بشكل خاص في index 2
+      formatTimeDifference(timeDiff),
     ];
   }
 

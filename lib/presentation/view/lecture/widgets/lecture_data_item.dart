@@ -22,7 +22,6 @@ class LectureData extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // 12.ph,
           Text(
             "بيانات المحاضرة",
             style: MainTextStyle.boldTextStyle(

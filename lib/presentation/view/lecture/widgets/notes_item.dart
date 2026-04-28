@@ -9,7 +9,7 @@ class NotesItem extends StatelessWidget {
   final String maker;
   final String feedback;
   final String date;
-  // final GetUserFeedbackEntities model;
+
   final String image;
   const NotesItem({
     super.key,
@@ -20,7 +20,6 @@ class NotesItem extends StatelessWidget {
     required this.date,
     required this.maker,
     required this.feedback,
-    // required this.model,
   });
 
   @override

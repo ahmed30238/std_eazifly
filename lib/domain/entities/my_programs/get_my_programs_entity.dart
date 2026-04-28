@@ -16,9 +16,6 @@ class GetMyProgramsEntity {
   GetMyProgramsEntity({this.data, this.status, this.message});
 }
 
-// ─────────────────────────────────────────────
-// Main Program Entity
-// ─────────────────────────────────────────────
 class MyProgramEntity {
   @JsonKey(name: "main_subscription_id")
   int? mainSubscriptionId;
@@ -72,9 +69,6 @@ class MyProgramEntity {
   });
 }
 
-// ─────────────────────────────────────────────
-// Plan Entity
-// ─────────────────────────────────────────────
 class ProgramPlanEntity {
   @JsonKey(name: "id")
   int? id;
@@ -120,9 +114,6 @@ class ProgramPlanEntity {
   });
 }
 
-// ─────────────────────────────────────────────
-// Subscription Status Entity
-// ─────────────────────────────────────────────
 class SubscriptionStatusEntity {
   @JsonKey(name: "label")
   String? label;
@@ -136,9 +127,6 @@ class SubscriptionStatusEntity {
   SubscriptionStatusEntity({this.label, this.key, this.color});
 }
 
-// ─────────────────────────────────────────────
-// Child User Entity
-// ─────────────────────────────────────────────
 class ChildUserEntity {
   @JsonKey(name: "user_subscription_id")
   int? userSubscriptionId;

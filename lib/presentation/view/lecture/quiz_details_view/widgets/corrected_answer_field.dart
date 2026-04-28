@@ -72,13 +72,11 @@ class CorrectedAnswerField extends StatelessWidget {
                   bool isCorrectOption = optionsCorrectness[index];
                   bool isUserSelected = userSelectedOptionIndex == index;
 
-                  // تحديد اللون والحالة
                   Color backgroundColor;
                   Color borderColor;
                   Color textColor;
 
                   if (isUserSelected) {
-                    // الخيار اللي اختاره المستخدم
                     backgroundColor = isCorrectOption
                         ? MainColors.onSuccess
                         : MainColors.error;
@@ -89,12 +87,10 @@ class CorrectedAnswerField extends StatelessWidget {
                         ? MainColors.success
                         : MainColors.onError;
                   } else if (isCorrectOption) {
-                    // الإجابة الصحيحة (لو المستخدم ماختارهاش)
                     backgroundColor = MainColors.onSuccess;
                     borderColor = MainColors.success;
                     textColor = MainColors.success;
                   } else {
-                    // خيار عادي مش مختار ومش صحيح
                     backgroundColor = MainColors.background;
                     borderColor = MainColors.outline;
                     textColor = MainColors.onPrimary;
@@ -136,13 +132,11 @@ class CorrectedAnswerField extends StatelessWidget {
                   bool isCorrectOption = optionsCorrectness[index];
                   bool isUserSelected = userSelectedOptionIndex == index;
 
-                  // تحديد اللون والحالة
                   Color backgroundColor;
                   Color borderColor;
                   Color textColor;
 
                   if (isUserSelected) {
-                    // الخيار اللي اختاره المستخدم
                     backgroundColor = isCorrectOption
                         ? MainColors.onSuccess
                         : MainColors.error;
@@ -153,12 +147,10 @@ class CorrectedAnswerField extends StatelessWidget {
                         ? MainColors.success
                         : MainColors.onError;
                   } else if (isCorrectOption) {
-                    // الإجابة الصحيحة (لو المستخدم ماختارهاش)
                     backgroundColor = MainColors.onSuccess;
                     borderColor = MainColors.success;
                     textColor = MainColors.success;
                   } else {
-                    // خيار عادي مش مختار ومش صحيح
                     backgroundColor = MainColors.background;
                     borderColor = MainColors.outline;
                     textColor = MainColors.onPrimary;

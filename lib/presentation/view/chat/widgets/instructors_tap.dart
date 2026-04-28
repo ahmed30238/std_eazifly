@@ -19,12 +19,10 @@ class InstructorsTapWidget extends StatelessWidget {
     var lang = context.loc!;
     return BlocBuilder(
       builder: (context, state) {
-        // Handle loading state
         if (cubit.getMyChatsLoader) {
           return const ChatItemShimmerList();
         }
 
-        // Handle error state
         if (state is GetMyChatsErrorState) {
           return Center(
             child: Column(
@@ -53,16 +51,8 @@ class InstructorsTapWidget extends StatelessWidget {
           );
         }
 
-        // final chats = cubit.getMyChatsEntity?.data ?? [];
-
-        // Filter instructor chats
         List<GetMyChatsDatumEntity> instructorList = cubit.instructorList;
 
-        // chats
-        //     .where((element) => element.type == "private")
-        //     .toList();
-
-        // Show empty state for instructors
         if (instructorList.isEmpty) {
           return Center(
             child: Column(
@@ -96,7 +86,6 @@ class InstructorsTapWidget extends StatelessWidget {
           );
         }
 
-        // Show instructor chats
         return ListView.separated(
           physics: const BouncingScrollPhysics(),
           itemCount: instructorList.length,
@@ -112,7 +101,6 @@ class InstructorsTapWidget extends StatelessWidget {
                 ? chatItem.participant2
                 : chatItem.participant1;
             return ChatItem(
-              // isFirstChat: true,
               lastMessageContent: chatItem.latestMessage?.message ?? "",
               profileAvatar: instructors?.image ?? "",
               name: "${instructors?.name}",

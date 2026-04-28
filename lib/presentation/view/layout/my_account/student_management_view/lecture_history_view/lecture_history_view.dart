@@ -26,11 +26,6 @@ class _LectureHistoryViewState extends State<LectureHistoryView> {
     programId = lectureCubit.currentProgramId;
     log("program id is $programId");
 
-    // myProgramsCubit.getAssignedChildrenToProgram(programId: programId);
-    // lectureCubit.getProgramSessions(
-    //   programId: programId,
-    //   userId: lectureCubit.userId,
-    // );
     super.initState();
   }
 
@@ -48,14 +43,14 @@ class _LectureHistoryViewState extends State<LectureHistoryView> {
         physics: const BouncingScrollPhysics(),
         children: [
           16.ph,
-          // Program Details Container with Loading State
+
           ProgramDetailsCard(
             myProgramsCubit: myProgramsCubit,
             lectureCubit: lectureCubit,
           ),
 
           16.ph,
-          // Sessions Container with Loading State
+
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             width: double.infinity,

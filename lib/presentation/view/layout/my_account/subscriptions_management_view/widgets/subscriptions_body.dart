@@ -1,4 +1,3 @@
-// subscriptions_body.dart
 import 'package:eazifly_student/presentation/controller/my_account_controllers/subscriptionmanagement_cubit.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/widgets/all_body_list_item_widget.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
@@ -6,7 +5,6 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 class SubscriptionsBody extends StatelessWidget {
   const SubscriptionsBody({super.key});
 
-  // Calculate days left from dates
   int calculateDaysLeft(String? fromDate, String? expireDate) {
     if (fromDate == null || expireDate == null) return 0;
 
@@ -20,7 +18,6 @@ class SubscriptionsBody extends StatelessWidget {
     }
   }
 
-  // Calculate progress percentage based on subscription period
   double calculateProgress(String? fromDate, String? expireDate) {
     if (fromDate == null || expireDate == null) return 0.0;
 
@@ -89,9 +86,7 @@ class SubscriptionsBody extends StatelessWidget {
               subscription.expireDate ?? DateTime.now(),
             ).substring(0, 10),
             noOfStudents: "كل",
-            onRenewTap: () {
-              // Handle renew action
-            },
+            onRenewTap: () {},
             progressPercent: calculateProgress(
               subscription.fromDate.toString(),
               subscription.expireDate.toString(),

@@ -7,8 +7,8 @@ class ChatItem extends StatelessWidget {
   final String lastMessageContent;
   final String time;
   final VoidCallback onTap;
-  // final bool isFirstChat;
-  final int? unreadCount; // إضافة عدد الرسائل غير المقروءة
+
+  final int? unreadCount;
 
   const ChatItem({
     super.key,
@@ -17,7 +17,7 @@ class ChatItem extends StatelessWidget {
     required this.name,
     required this.lastMessageContent,
     required this.time,
-    // this.isFirstChat = false,
+
     this.unreadCount,
   });
 
@@ -30,7 +30,6 @@ class ChatItem extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // الصورة الشخصية
             AvatarImage(
               height: 48.h,
               width: 48.w,
@@ -40,17 +39,14 @@ class ChatItem extends StatelessWidget {
             ),
             12.pw,
 
-            // محتوى الرسالة
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // الصف الأول: الاسم والوقت
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // الاسم
                       Expanded(
                         child: Text(
                           name,
@@ -62,13 +58,12 @@ class ChatItem extends StatelessWidget {
                         ),
                       ),
                       4.pw,
-                      // الوقت
+
                       Text(
                         time,
                         style: MainTextStyle.regularTextStyle(
                           color: unreadCount != null && unreadCount! > 0
-                              ? MainColors
-                                    .surfaceVariant // لون مختلف للرسائل غير المقروءة
+                              ? MainColors.surfaceVariant
                               : MainColors.onSurfaceSecondary,
                           fontSize: 12,
                         ),
@@ -78,30 +73,23 @@ class ChatItem extends StatelessWidget {
 
                   4.ph,
 
-                  // الصف الثاني: محتوى الرسالة وعدد الرسائل غير المقروءة
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      // محتوى الرسالة
                       Expanded(
                         child: Text(
                           lastMessageContent,
                           style: MainTextStyle.regularTextStyle(
                             color: unreadCount != null && unreadCount! > 0
-                                ? MainColors
-                                      .onSecondary // نص أغمق للرسائل غير المقروءة
+                                ? MainColors.onSecondary
                                 : MainColors.onSurfaceSecondary,
                             fontSize: 14,
-                            // fontWeight: unreadCount != null && unreadCount! > 0
-                            //     ? FontWeight.w500 // خط أثقل للرسائل غير المقروءة
-                            //     : FontWeight.normal,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
 
-                      // عدد الرسائل غير المقروءة
                       if (unreadCount != null && unreadCount! > 0) ...[
                         8.pw,
                         Container(

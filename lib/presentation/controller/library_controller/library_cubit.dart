@@ -35,7 +35,6 @@ import 'package:eazifly_student/presentation/view/layout/library/widgets/menu_li
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 import 'package:just_audio/just_audio.dart';
 
-// import 'package:just_audio/just_audio.dart';
 import 'package:open_file/open_file.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -51,7 +50,6 @@ class LibraryCubit extends Cubit<LibraryState> {
     required this.getListItemsUsingListIdUsecase,
     required this.likeItemUsecase,
     required this.getLibraryItemsUsecase,
-    // required this.getPaymentMethodDetailsUsecase,
   }) : super(LibraryInitial());
 
   static LibraryCubit get(context) => BlocProvider.of(context);
@@ -70,9 +68,7 @@ class LibraryCubit extends Cubit<LibraryState> {
                 case 0:
                   getLibraryCategories(type: "voice");
                   break;
-                // case 1:
-                //   getLibraryCategories(type: "visuals");
-                // break;
+
                 case 1:
                   getAllLibraryLists();
                 case 2:
@@ -87,20 +83,14 @@ class LibraryCubit extends Cubit<LibraryState> {
 
   late TabController tabController;
 
-  // stop visuals temporarily
   List<String> tabTexts(BuildContext context) {
     var lang = context.loc!;
-    return [
-      lang.audios,
-      // 'مرئيات',
-      lang.menus,
-      lang.favourite,
-    ];
+    return [lang.audios, lang.menus, lang.favourite];
   }
 
   List<Widget> libraryBodies = [
     const AudiosBody(),
-    // const VisualsBody(),
+
     const MenuListBody(),
     const FavouriteBody(),
   ];
@@ -443,11 +433,9 @@ class LibraryCubit extends Cubit<LibraryState> {
     log("$id");
   }
 
-  ///! files
   final Map<String, bool> _isDownloading = {};
   final Map<String, double> _downloadingProgress = {};
-  final Map<String, String> _downloadedFiles =
-      {}; // key: fileUrl, value: local path
+  final Map<String, String> _downloadedFiles = {};
 
   Map<String, bool> get isDownloading => Map.unmodifiable(_isDownloading);
 
@@ -456,15 +444,12 @@ class LibraryCubit extends Cubit<LibraryState> {
 
   Map<String, String> get downloadedFiles => Map.unmodifiable(_downloadedFiles);
 
-  // دالة لفتح الملفات حسب النوع (زي تيليجرام)
-  // إضافة AudioPlayer للتحكم في الصوت
   final AudioPlayer audioPlayer = AudioPlayer();
   bool isPlaying = false;
   Duration currentPosition = Duration.zero;
   Duration totalDuration = Duration.zero;
   String? currentPlayingUrl;
 
-  // دالة محدثة لفتح الملفات مع دعم الصوت
   Future<void> openFile({
     required String fileUrl,
     required String fileType,
@@ -505,7 +490,6 @@ class LibraryCubit extends Cubit<LibraryState> {
           );
           break;
         case "mp3":
-          // case "audio":
           await _playAudioFile(
             fileUrl: fileUrl,
             title: title,
@@ -528,17 +512,13 @@ class LibraryCubit extends Cubit<LibraryState> {
     required BuildContext context,
   }) async {
     try {
-      // إيقاف أي صوت يتم تشغيله حالياً
       if (isPlaying && currentPlayingUrl != fileUrl) {
         await audioPlayer.stop();
       }
 
       currentPlayingUrl = fileUrl;
 
-      // تشغيل الملف الصوتي من الرابط مباشرة
-      await audioPlayer.setUrl(
-        fileUrl,
-      ); // استخدام setUrl بدلاً من play(UrlSource)
+      await audioPlayer.setUrl(fileUrl);
       await audioPlayer.play();
       isPlaying = true;
       emit(AudioPlayingState());
@@ -556,15 +536,12 @@ class LibraryCubit extends Cubit<LibraryState> {
         await audioPlayer.pause();
         isPlaying = false;
       } else {
-        // التحقق من حالة الـ player
         final playerState = audioPlayer.playerState;
 
         if (playerState.processingState == ProcessingState.completed) {
-          // لو الصوت خلص، إعادة تشغيل من الأول
           await audioPlayer.seek(Duration.zero);
           await audioPlayer.play();
         } else {
-          // تكملة التشغيل العادي
           await audioPlayer.play();
         }
         isPlaying = true;
@@ -591,8 +568,6 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   }
 
-  // إيقاف الصوت عند إغلاق الـ Cubit
-
   Future<void> _openDownloadedFile({
     required String filePath,
     required BuildContext context,
@@ -611,7 +586,6 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   }
 
-  // عرض رسالة خطأ
   void showErrorSnackBar(String message, BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -664,8 +638,6 @@ class LibraryCubit extends Cubit<LibraryState> {
     }
   }
 
-  // Future<void> _downloadAndOpenTextFile() async {}
-  // الحل الثالث: استخدام callback functions (الأفضل)
   Future<void> _downloadAndOpenTextFile({
     required String fileUrl,
     required String title,
@@ -693,7 +665,6 @@ class LibraryCubit extends Cubit<LibraryState> {
         _downloadingProgress[fileUrl] = 1.0;
         emit(DownloadTextFileSuccessState());
 
-        // استدعاء callback للنجاح
         onSuccess?.call(filePath);
       }
     } catch (e) {
@@ -701,10 +672,7 @@ class LibraryCubit extends Cubit<LibraryState> {
       _downloadingProgress.remove(fileUrl);
       emit(DownLoadPdfErrorState());
 
-      // استدعاء callback للخطأ
       onError?.call('فشل في تحميل الملف النصي: $e');
     }
   }
-
-  //! end of files methods
 }

@@ -82,12 +82,10 @@ class EndPoints {
   static const cancelSession = "cancel/session";
   static const checkChat = "check/chat";
 
-  static String changeSessionDate({required int sessionId,}) =>
+  static String changeSessionDate({required int sessionId}) =>
       "change/session/date/$sessionId";
-// session_date=2026-03-31&session_time=11:30:00&day=Tuesday
-  static String getInstructorAvailablities({
-    required int userSubscriptionId,
-  }) =>
+
+  static String getInstructorAvailablities({required int userSubscriptionId}) =>
       "session/availabilities/time?user_subscription_id=$userSubscriptionId";
 
   static String cancelSubscription({required int mainId}) =>
@@ -99,7 +97,6 @@ class EndPoints {
       "chat/get-message/?offset=$offset&chat_id=$chatId&sort=desc";
   static const sendMessages = "chat/send-message";
 
-  // static const changeSessionStatus = "program/assignment/1?user_id=3";
   static String getAssignedChildrenToProgram({required int subscriptionId}) =>
       "children/users/$subscriptionId";
 

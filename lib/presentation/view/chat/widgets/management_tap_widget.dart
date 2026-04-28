@@ -17,12 +17,10 @@ class ManagementTapWidget extends StatelessWidget {
     var lang = context.loc!;
     return BlocBuilder(
       builder: (context, state) {
-        // Handle loading state
         if (cubit.getMyChatsLoader) {
           return const ChatItemShimmerList();
         }
 
-        // Handle error state
         if (state is GetMyChatsErrorState) {
           return Center(
             child: Column(
@@ -51,16 +49,8 @@ class ManagementTapWidget extends StatelessWidget {
           );
         }
 
-        // Get chats data
-        // final chats = cubit.getMyChatsEntity?.data ?? [];
-
-        // Filter client chats
         List<GetMyChatsDatumEntity> clientList = cubit.clientsList;
-        // chats
-        //     .where((element) => element.type == "group")
-        //     .toList();
 
-        // Show empty state for clients
         if (clientList.isEmpty) {
           return Center(
             child: Column(
@@ -80,11 +70,6 @@ class ManagementTapWidget extends StatelessWidget {
                   onTap: () {
                     cubit.messageController.text = "اود التواصل مع الادارة";
                     cubit.sendMessages(context: context);
-                    // Navigator.pushNamed(
-                    //   context,
-                    //   RoutePaths.dmViewPath,
-                    //   arguments: {"chatId": cubit.chatId.toString()},
-                    // );
                   },
                   child: Text(
                     lang.startConversationWithClients,
@@ -99,8 +84,6 @@ class ManagementTapWidget extends StatelessWidget {
             ),
           );
         }
-
-        // Show client chats
 
         return ListView.separated(
           physics: const BouncingScrollPhysics(),
@@ -118,7 +101,6 @@ class ManagementTapWidget extends StatelessWidget {
                 ? chatItem.participant1
                 : chatItem.participant2;
             return ChatItem(
-              // isFirstChat: true,
               lastMessageContent: chatItem.latestMessage?.message ?? "",
               profileAvatar: clients?.image ?? "",
               name: "إدارة التطبيق",
@@ -128,7 +110,7 @@ class ManagementTapWidget extends StatelessWidget {
               onTap: () {
                 final int chatId = chatItem.id ?? 0;
                 cubit.fillCurrentGroupChatId(chatId.toString());
-                // cubit.fillCurrentClient(index);
+
                 cubit.hasMore = true;
                 Navigator.pushNamed(
                   context,

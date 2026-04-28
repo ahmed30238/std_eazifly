@@ -111,17 +111,11 @@ delightfulToast({
   DelightToastBar(
     autoDismiss: true,
     position: DelightSnackbarPosition.top,
-    // snackbarDuration: Duration(microseconds: 400),
+
     builder: (context) => ToastCard(
       color: toastColor,
       leading: Image.asset(Assets.imagesAppLogo),
-      title: Text(
-        message,
-        style: MainTextStyle.boldTextStyle(
-          // fontWeight: FontWeight.w700,
-          fontSize: 14,
-        ),
-      ),
+      title: Text(message, style: MainTextStyle.boldTextStyle(fontSize: 14)),
     ),
   ).show(context);
 }
@@ -212,7 +206,9 @@ Future<void> openUrl(String url, BuildContext context) async {
       log('Failed to launch URL $url: $e');
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the link. Please try again.')),
+        const SnackBar(
+          content: Text('Could not open the link. Please try again.'),
+        ),
       );
       throw Exception('Failed to launch URL: $e');
     }
@@ -226,7 +222,6 @@ Future<void> openUrl(String url, BuildContext context) async {
   }
 }
 
-// إضافة هذه الدالة في ملف منفصل أو في نفس الملف
 String formatTimeDifference(DateTime? nextSessionDateTime) {
   if (nextSessionDateTime == null) {
     return "غير محدد";
@@ -235,7 +230,6 @@ String formatTimeDifference(DateTime? nextSessionDateTime) {
   DateTime now = DateTime.now();
   Duration difference = nextSessionDateTime.difference(now);
 
-  // إذا كان الوقت في الماضي
   if (difference.isNegative) {
     return "انتهت";
   }
@@ -244,17 +238,14 @@ String formatTimeDifference(DateTime? nextSessionDateTime) {
   int totalHours = difference.inHours;
   int totalMinutes = difference.inMinutes;
 
-  // أكثر من 3 أيام - عرض التاريخ
   if (totalDays > 3) {
     return "${nextSessionDateTime.day}/${nextSessionDateTime.month}/${nextSessionDateTime.year}";
   }
 
-  // من يوم إلى 3 أيام - عرض عدد الأيام
   if (totalDays >= 1 && totalDays <= 3) {
     return "بعد $totalDays ${totalDays == 1 ? 'يوم' : 'أيام'}";
   }
 
-  // أقل من 24 ساعة - عرض الساعات والدقائق
   if (totalHours > 0) {
     int remainingMinutes = totalMinutes % 60;
     if (remainingMinutes > 0) {
@@ -264,7 +255,6 @@ String formatTimeDifference(DateTime? nextSessionDateTime) {
     }
   }
 
-  // أقل من ساعة - عرض الدقائق فقط
   if (totalMinutes > 0) {
     return "بعد $totalMinutes ${totalMinutes == 1 ? 'دقيقة' : 'دقائق'}";
   }
@@ -272,7 +262,6 @@ String formatTimeDifference(DateTime? nextSessionDateTime) {
   return "الآن";
 }
 
-// تنسيق الوقت
 String formatDuration(Duration duration) {
   String twoDigits(int n) => n.toString().padLeft(2, "0");
   String twoDigitMinutes = twoDigits(duration.inMinutes.remainder(60));
@@ -302,7 +291,7 @@ Future<void> handleJoinSession({
 
   bool canJoinSession =
       now.isAfter(sessionStartTime.subtract(const Duration(minutes: 3))) &&
-          now.isBefore(sessionEndTime);
+      now.isBefore(sessionEndTime);
 
   if (canJoinSession) {
     if (lectureState != LectureStatesEnum.started.requestValue) {
@@ -329,42 +318,32 @@ Future<void> handleJoinSession({
 
 String formatMessageTime(BuildContext context, String createdAt) {
   try {
-    // تحويل النص إلى DateTime
     DateTime dateTime = DateTime.parse(createdAt);
 
-    // تحويل إلى التوقيت المحلي
     DateTime localDateTime = dateTime.toLocal();
 
     DateTime now = DateTime.now();
     Duration difference = now.difference(localDateTime);
 
-    // إذا كان نفس اليوم، اعرض الوقت فقط
     if (difference.inDays == 0) {
       return DateFormat(
         'hh:mm a',
         AppLanguageCubit.isArabic(context) ? "ar" : "en",
       ).format(localDateTime);
-    }
-    // إذا كان أمس
-    else if (difference.inDays == 1) {
+    } else if (difference.inDays == 1) {
       return 'أمس ${DateFormat('hh:mm a', AppLanguageCubit.isArabic(context) ? "ar" : "en").format(localDateTime)}';
-    }
-    // إذا كان خلال الأسبوع الماضي
-    else if (difference.inDays < 7) {
+    } else if (difference.inDays < 7) {
       return DateFormat(
         'EEEE hh:mm a',
         AppLanguageCubit.isArabic(context) ? "ar" : "en",
       ).format(localDateTime);
-    }
-    // إذا كان أقدم من أسبوع
-    else {
+    } else {
       return DateFormat(
         'dd/MM/yyyy hh:mm a',
         AppLanguageCubit.isArabic(context) ? "ar" : "en",
       ).format(localDateTime);
     }
   } catch (e) {
-    // في حالة حدوث خطأ، أرجع النص الأصلي
     return createdAt;
   }
 }

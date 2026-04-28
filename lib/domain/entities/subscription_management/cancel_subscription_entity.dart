@@ -1,5 +1,3 @@
-// cancel_subscription_entity.dart
-
 import 'package:json_annotation/json_annotation.dart';
 
 class CancelSubscriptionEntity {

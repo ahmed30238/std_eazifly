@@ -15,21 +15,21 @@ class FirstPlacesRow extends StatelessWidget {
           height: 75.h,
           width: 75.w,
           avatar: Assets.imagesPersona,
-          // board: Assets.iconsSilverBoard,
+
           medal: Assets.iconsSilverMedal2,
         ),
         PlacesWidget(
           height: 100.h,
           width: 100.w,
           avatar: Assets.imagesPngImage,
-          // board: Assets.iconsGoldBoard,
+
           medal: Assets.iconsGoldMedal,
         ),
         PlacesWidget(
           height: 75.h,
           width: 75.w,
           avatar: Assets.imagesEditedPersona,
-          // board: Assets.iconsBronzeBoard,
+
           medal: Assets.iconsBronzeMedal,
         ),
       ],

@@ -18,26 +18,7 @@ class LectureTabBar extends StatelessWidget {
       isScrollable: true,
       tabs: List.generate(cubit.tabs.length, (index) {
         bool isSelected = cubit.controller.index == index;
-        return
-        // index == 5
-        //     ? Badge(
-        //         showBadge: true,
-        //         position: BadgePosition.topEnd(
-        //           top: -10.h,
-        //           end: -2.w,
-        //         ),
-        //         child: Text(
-        //           cubit.tabs[index],
-        //           style: MainTextStyle.boldTextStyle(
-        //             fontSize: 12,
-        //             color: isSelected
-        //                 ? MainColors.blueTextColor
-        //                 : MainColors.grayTextColors,
-        //           ),
-        //         ),
-        //       )
-        //     :
-        Text(
+        return Text(
           cubit.tabs[index],
           style: MainTextStyle.boldTextStyle(
             fontSize: 12,

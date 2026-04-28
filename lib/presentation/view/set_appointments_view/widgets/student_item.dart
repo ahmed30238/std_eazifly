@@ -75,7 +75,6 @@ class StudentItem extends StatelessWidget {
             ),
           },
           if (isDoneAdded)
-            // علامة الصح في أعلى الشمال
             Positioned(
               top: -2.h,
               left: -2.w,

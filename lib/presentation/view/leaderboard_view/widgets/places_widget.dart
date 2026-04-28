@@ -4,7 +4,7 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 class PlacesWidget extends StatelessWidget {
   final double width;
   final double height;
-  // final String board;
+
   final String medal;
   final String avatar;
   const PlacesWidget({
@@ -13,7 +13,6 @@ class PlacesWidget extends StatelessWidget {
     required this.height,
     required this.avatar,
     required this.medal,
-    // required this.board,
   });
 
   @override
@@ -40,11 +39,7 @@ class PlacesWidget extends StatelessWidget {
               ),
             ),
           ),
-          // Image.asset(
-          //   avatar,
-          //   height: height,
-          //   width: width,
-          // ),
+
           Positioned(bottom: 0, child: SvgPicture.asset(medal)),
         ],
       ),

@@ -44,12 +44,10 @@ class SubProgramsBody extends StatelessWidget {
                     .toString() ??
                 "0";
 
-            // الحصول على إجمالي أيام الباقة
             var totalDays =
                 int.tryParse(subscription.plan?.subscripeDays ?? "0") ?? 0;
             var remainingDays = int.tryParse(daysToExpire) ?? 0;
 
-            // حساب نسبة الأيام المستهلكة (للـ progress indicator)
             double progressPercent = 0.0;
             if (totalDays > 0) {
               var consumedDays = totalDays - remainingDays;
@@ -92,7 +90,7 @@ class SubProgramsBody extends StatelessWidget {
                   },
                 );
               },
-              // استخدام نسبة الأيام المستهلكة للـ progress indicator
+
               progressPercent: progressPercent,
               subscriptionPrice: subscription.plan?.price?.toString() ?? "0",
             );

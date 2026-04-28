@@ -53,14 +53,10 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<T>(
       isDense: true,
-      // isExpanded: true,
+
       hint: Align(alignment: Alignment.center, child: Text(hintText)),
       onTap: onTap,
-      // onChanged: (_) {},
-      // isExpanded: true,
-      // isDense: true,
-      // isExpanded: false,
-      // hint: Text(hintText),
+
       elevation: 3,
       initialValue: initialValue,
       onChanged: onChanged,
@@ -92,7 +88,7 @@ class CustomizedDropdownWidget<T> extends StatelessWidget {
                 ? IconButton(icon: Icon(suffixIcon), onPressed: onSuffixPressed)
                 : null),
         contentPadding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 9.w),
-        // suffix: Icon(Icons.add),
+
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
           borderRadius: BorderRadius.circular(12.r),

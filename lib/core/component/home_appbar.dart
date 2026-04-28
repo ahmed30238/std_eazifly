@@ -60,8 +60,6 @@ class MainAppBar extends AppBar {
                                  Scaffold.of(context).openDrawer();
                                },
                            icon: const Icon(Icons.add),
-                           // todo menu icon
-                           // SvgPicture.asset(MyImages.menu),
                          );
                        },
                      ),

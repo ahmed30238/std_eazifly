@@ -25,10 +25,7 @@ class UnderReviewItem extends StatelessWidget {
       onTap: state == "success"
           ? () {
               Navigator.pushNamed(
-                arguments: {
-                  "orderId": orderId,
-                  "programId": programId,
-                }, // orderId
+                arguments: {"orderId": orderId, "programId": programId},
 
                 context,
                 RoutePaths.groupPackageManagement,
@@ -76,7 +73,7 @@ class UnderReviewItem extends StatelessWidget {
                             fontSize: 12,
                             onTap: () {
                               Navigator.pushNamed(
-                                arguments: 1, //TODO itemId,
+                                arguments: 1,
                                 context,
                                 RoutePaths.completePaymentProcessScreen,
                               );

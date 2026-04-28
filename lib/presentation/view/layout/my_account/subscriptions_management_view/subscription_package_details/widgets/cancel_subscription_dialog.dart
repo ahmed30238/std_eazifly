@@ -1,4 +1,3 @@
-// Dialog Function
 import 'package:eazifly_student/presentation/controller/my_account_controllers/subscriptionmanagement_cubit.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
@@ -48,7 +47,6 @@ void showCancelSubscriptionDialog(
             ],
           ),
           actions: [
-            // زر الإلغاء
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
@@ -64,7 +62,7 @@ void showCancelSubscriptionDialog(
             ElevatedButton(
               onPressed: () {
                 Navigator.of(context).pop();
-                cubit.cancelSubscription(mainId: mainId,);
+                cubit.cancelSubscription(mainId: mainId);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red,

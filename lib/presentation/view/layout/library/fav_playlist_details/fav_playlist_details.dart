@@ -155,7 +155,7 @@ class _FavouritePlaylistDetailsState extends State<FavouritePlaylistDetails> {
               ],
             ),
           ),
-          // 16.ph,
+
           BlocBuilder<LibraryCubit, LibraryState>(
             builder: (context, state) {
               if (cubit.getFavouriteListItemsLoader) {
@@ -185,7 +185,6 @@ class _FavouritePlaylistDetailsState extends State<FavouritePlaylistDetails> {
                 return const Center(child: Text('No items in this playlist'));
               }
 
-              // Success state with data
               return Expanded(
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),
@@ -205,7 +204,6 @@ class _FavouritePlaylistDetailsState extends State<FavouritePlaylistDetails> {
                     var isPaid = favPlayListItem.paymentType == "paid";
                     Color fileColor;
 
-                    // تحديد لون الملف حسب النوع
                     switch (fileType.toLowerCase()) {
                       case 'pdf':
                         fileColor = Colors.red;
@@ -215,7 +213,7 @@ class _FavouritePlaylistDetailsState extends State<FavouritePlaylistDetails> {
                         break;
                       case 'mp3':
                       case 'audio':
-                        fileColor = Colors.green; // لون أخضر للملفات الصوتية
+                        fileColor = Colors.green;
                         break;
                       default:
                         fileColor = Colors.grey;
@@ -233,7 +231,7 @@ class _FavouritePlaylistDetailsState extends State<FavouritePlaylistDetails> {
                       downloadProgress:
                           cubit.downloadingProgress[fileUrl] ?? 0.0,
                       isDownloaded: cubit.downloadedFiles.containsKey(fileUrl),
-                      // إضافة معلومات الملف الصوتي
+
                       isAudioFile: isAudioFile,
                       isCurrentlyPlaying:
                           cubit.currentPlayingUrl == fileUrl && cubit.isPlaying,

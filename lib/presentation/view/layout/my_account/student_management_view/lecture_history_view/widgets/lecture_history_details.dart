@@ -14,8 +14,6 @@ class LectureHistoryDetails extends StatelessWidget {
   final LectureCubit cubit;
   final int sessionId;
 
-  // final int index;
-
   const LectureHistoryDetails({
     super.key,
     required this.title,
@@ -25,7 +23,6 @@ class LectureHistoryDetails extends StatelessWidget {
     required this.sessionDuration,
     required this.cubit,
     required this.sessionId,
-    // required this.index,
   });
 
   @override
@@ -64,7 +61,7 @@ class LectureHistoryDetails extends StatelessWidget {
                   ],
                 ),
               ),
-              // 50.pw,
+
               Expanded(
                 child: Column(
                   children: [
@@ -121,28 +118,3 @@ class LectureHistoryDetails extends StatelessWidget {
     );
   }
 }
-
-// class SessionStatusArea extends StatelessWidget {
-//   final String status;
-//   const SessionStatusArea({super.key, required this.status});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     switch (status) {
-//       case "pending":
-//         return
-//       case "danger":
-//         return TextedContainer(
-//           height: 30.h,
-//           radius: 32.r,
-//           containerColor: MainColors.lightYellow,
-//           textColor: MainColors.yellow,
-//           width: 80.w,
-//           text: label,
-//         );
-
-//       default:
-//         return TextedContainer(text: "غير محدد");
-//     }
-//   }
-// }

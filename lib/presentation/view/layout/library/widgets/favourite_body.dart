@@ -22,7 +22,6 @@ class FavouriteBody extends StatelessWidget {
           return Center(child: Text('Error: ${state.errorMessage}'));
         }
 
-        // Default/loaded state
         var favouriteList = cubit.allFavourites;
         if (favouriteList.isEmpty) {
           return Column(

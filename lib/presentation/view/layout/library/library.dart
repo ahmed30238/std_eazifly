@@ -13,11 +13,6 @@ class LibraryView extends StatefulWidget {
 
 class _LibraryViewState extends State<LibraryView>
     with SingleTickerProviderStateMixin {
-  // @override
-  // void initState() {
-  //
-  //   super.initState();
-  // }
   @override
   void didChangeDependencies() {
     LibraryCubit.get(context).initTabController(this, context);
@@ -61,7 +56,6 @@ class _LibraryViewState extends State<LibraryView>
         ),
       ),
       body: Column(
-        // padding:
         children: [
           16.ph,
           Padding(

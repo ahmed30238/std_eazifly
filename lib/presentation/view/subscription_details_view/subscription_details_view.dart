@@ -19,7 +19,7 @@ class _SubscriptionDetailsViewState extends State<SubscriptionDetailsView>
   @override
   Widget build(BuildContext context) {
     var lang = context.loc!;
-    // var cubit = SubscriptiondetailsCubit.get(context);
+
     return Scaffold(
       appBar: CustomAppBar(
         context,

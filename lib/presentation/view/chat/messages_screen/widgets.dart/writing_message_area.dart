@@ -32,7 +32,6 @@ class _WritingMessageAreaState extends State<WritingMessageArea>
     super.initState();
     ChatsCubit.get(context).initMessageListener();
 
-    // Animation for recording pulse effect
     _recordingAnimationController = AnimationController(
       duration: const Duration(milliseconds: 1000),
       vsync: this,
@@ -44,7 +43,6 @@ class _WritingMessageAreaState extends State<WritingMessageArea>
       ),
     );
 
-    // Animation for slide effect when showing image preview
     _slideAnimationController = AnimationController(
       duration: const Duration(milliseconds: 300),
       vsync: this,
@@ -247,7 +245,7 @@ class _WritingMessageAreaState extends State<WritingMessageArea>
               onTap: () {
                 final cubit = ChatsCubit.get(context);
                 cubit.recordPath = "";
-                // cubit.emit(StopRecordState());
+
                 _slideAnimationController.reverse();
               },
               child: Container(
@@ -331,17 +329,14 @@ class _WritingMessageAreaState extends State<WritingMessageArea>
       listener: (context, state) {
         final cubit = ChatsCubit.get(context);
 
-        // Show image preview animation
         if (state is PickImageFromGallerySuccessState && cubit.image != null) {
           _slideAnimationController.forward();
         }
 
-        // Show recording preview animation
         if (state is StopRecordState && cubit.recordPath.isNotEmpty) {
           _slideAnimationController.forward();
         }
 
-        // Handle recording animation
         if (state is StartRecordState) {
           _recordingAnimationController.repeat(reverse: true);
         } else if (state is StopRecordState) {
@@ -349,7 +344,6 @@ class _WritingMessageAreaState extends State<WritingMessageArea>
           _recordingAnimationController.reset();
         }
 
-        // Reset animations after sending
         if (state is SendMesssagesSuccesState || state is AddNoteSuccessState) {
           _slideAnimationController.reverse();
         }
@@ -362,21 +356,18 @@ class _WritingMessageAreaState extends State<WritingMessageArea>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Image Preview
               if (cubit.image != null)
                 Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
                   child: _buildImagePreview(cubit.image!),
                 ),
 
-              // Recording Preview
               if (cubit.recordPath.isNotEmpty && !cubit.isRecording)
                 Padding(
                   padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 0),
                   child: _buildRecordingPreview(),
                 ),
 
-              // Recording Indicator
               if (cubit.isRecording)
                 Container(
                   padding: EdgeInsets.symmetric(
@@ -403,7 +394,6 @@ class _WritingMessageAreaState extends State<WritingMessageArea>
                   ),
                 ),
 
-              // Main Input Area
               Padding(
                 padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 20.h),
                 child: Row(

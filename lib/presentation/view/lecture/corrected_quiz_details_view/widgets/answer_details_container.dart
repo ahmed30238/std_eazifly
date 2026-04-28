@@ -7,7 +7,6 @@ import 'package:eazifly_student/presentation/view/lecture/corrected_quiz_details
 import 'package:eazifly_student/presentation/view/lecture/corrected_quiz_details_view/widgets/essay_student_answer.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
-// Enhanced AnswerDetailsContainer
 class AnswerDetailsContainer extends StatelessWidget {
   final String qState;
   final String question;
@@ -90,7 +89,6 @@ class AnswerDetailsContainer extends StatelessWidget {
   }
 }
 
-// Enhanced StudentAnswerWidget
 class EnhancedStudentAnswerWidget extends StatelessWidget {
   final String type;
   final List<String>? choicesText;
@@ -144,7 +142,6 @@ class EnhancedStudentAnswerWidget extends StatelessWidget {
   }
 }
 
-// Enhanced TrueFalseStudentAnswer
 class EnhancedTrueFalseStudentAnswer extends StatelessWidget {
   const EnhancedTrueFalseStudentAnswer({
     super.key,
@@ -528,7 +525,6 @@ class _CorrectedQuizDetailsViewState extends State<CorrectedQuizDetailsView> {
     return "${date.year} - ${date.month} - ${date.day}";
   }
 
-  // Updated method to calculate status based on marks
   String _getStatusText(int? totalMark, int? fullMark) {
     if (totalMark == null || fullMark == null) {
       log("message");
@@ -539,7 +535,6 @@ class _CorrectedQuizDetailsViewState extends State<CorrectedQuizDetailsView> {
     return percentage >= 50 ? "ناجح" : "راسب";
   }
 
-  // Updated method to calculate color based on marks
   Color _getStatusColor(int? totalMark, int? fullMark) {
     if (totalMark == null || fullMark == null || fullMark == 0) {
       return MainColors.borderPrimary;
@@ -549,7 +544,6 @@ class _CorrectedQuizDetailsViewState extends State<CorrectedQuizDetailsView> {
     return percentage >= 50 ? MainColors.success : MainColors.onError;
   }
 
-  // Updated method to calculate background color based on marks
   Color _getStatusBackgroundColor(int? totalMark, int? fullMark) {
     if (totalMark == null || fullMark == null || fullMark == 0) {
       return MainColors.surfaceVariant;
@@ -591,13 +585,11 @@ class _CorrectedQuizDetailsViewState extends State<CorrectedQuizDetailsView> {
     GetQuizQuestionsQuestionAnswerModel? questionAnswer,
     GetQuizQuestionsQuestionModel? question,
   ) {
-    // للأسئلة المقالية: نعتمد على المارك
     if (question?.type == 'text') {
       final mark = int.tryParse(questionAnswer?.mark ?? "");
       return mark != null && mark > 0;
     }
 
-    // لأسئلة صح/خطأ والاختيار المتعدد: نقارن IDs
     if (question?.type == 'true_false' || question?.type == 'multiple_choice') {
       final selectedOptionId = int.tryParse(
         questionAnswer?.questionOptionId ?? "",

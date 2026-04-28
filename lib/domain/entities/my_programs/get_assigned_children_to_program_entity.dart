@@ -22,8 +22,6 @@ class GetAssignedChildrenToProgramEntity {
   });
 }
 
-// ─── Datum ────────────────────────────────────────────────────────────────────
-
 class GetAssignedChildrenToProgramDatumEntity {
   @JsonKey(name: "id")
   int? id;
@@ -85,7 +83,6 @@ class GetAssignedChildrenToProgramDatumEntity {
   @JsonKey(name: "last_active_at")
   dynamic lastActiveAt;
 
-  /// الريسبونس الجديد بيرجعها كـ String (مثال: "2026-04-06") مش DateTime
   @JsonKey(name: "renew_data")
   String? renewData;
 
@@ -149,8 +146,6 @@ class GetAssignedChildrenToProgramDatumEntity {
   });
 }
 
-// ─── UserSubscription ─────────────────────────────────────────────────────────
-
 class GetAssignedChildrenUserSubscriptionEntity {
   @JsonKey(name: "user_subscription_id")
   int? userSubscriptionId;
@@ -172,8 +167,6 @@ class GetAssignedChildrenUserSubscriptionEntity {
   });
 }
 
-// ─── Program ──────────────────────────────────────────────────────────────────
-
 class GetAssignedChildrenToProgramProgramEntity {
   @JsonKey(name: "title")
   String? title;
@@ -183,8 +176,6 @@ class GetAssignedChildrenToProgramProgramEntity {
 
   GetAssignedChildrenToProgramProgramEntity({this.title, this.image});
 }
-
-// ─── StatusLabel ──────────────────────────────────────────────────────────────
 
 class GetAssignedChildrenToProgramStatusLabelEntity {
   @JsonKey(name: "label")
@@ -203,8 +194,6 @@ class GetAssignedChildrenToProgramStatusLabelEntity {
   });
 }
 
-// ─── InstructorAssignedData ───────────────────────────────────────────────────
-
 class InstructorAssiignedDataEntity {
   @JsonKey(name: "id")
   int? id;
@@ -220,8 +209,6 @@ class InstructorAssiignedDataEntity {
 
   InstructorAssiignedDataEntity({this.id, this.name, this.phone, this.image});
 }
-
-// ─── Meta ─────────────────────────────────────────────────────────────────────
 
 class GetAssignedChildrenToProgramMetaEntity {
   @JsonKey(name: "current_page")

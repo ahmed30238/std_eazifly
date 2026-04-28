@@ -22,7 +22,6 @@ class MyProgramsCubit extends Cubit<MyProgramsState> {
     required this.getSessionDetailsUsecase,
     required this.joinSessionUsecase,
     required this.getAssignedChildrenToProgramUsecase,
-    // required this.changeSessionStatusUsecase,
   }) : super(MyprogramsInitial());
   bool getMyProgramsLoader = false;
   GetMyProgramsEntity? getMyProgramsEntity;
@@ -141,10 +140,7 @@ class MyProgramsCubit extends Cubit<MyProgramsState> {
 
     final result = await joinSessionUsecase.call(
       parameter: JoinSessionParatmeters(
-        data: JoinSessionTojson(
-          meetingSessionId: sessionId,
-          status: "started", // in this case status always status started
-        ),
+        data: JoinSessionTojson(meetingSessionId: sessionId, status: "started"),
       ),
     );
 
@@ -160,35 +156,4 @@ class MyProgramsCubit extends Cubit<MyProgramsState> {
       },
     );
   }
-
-  // bool changeSessionStatusLoader = false;
-  // ChangeSessionStatusEntity? changeSessionStatusEntity;
-  // ChangeSessionStatusUsecase changeSessionStatusUsecase;
-  //
-  // Future<void> changeSessionStatus({
-  //   required int sessionId,
-  //   required String status, // "started", "ended", إلخ...
-  // }) async {
-  //   changeSessionStatusLoader = true;
-  //   emit(ChangeSessionStatusLoadingState()); // هتضيف state جديدة للـ loading
-  //
-  //   final result = await changeSessionStatusUsecase.call(
-  //     // أو usecase مخصص للتغيير لو عندك
-  //     parameter: ChangeSessionStatusParameters(
-  //       data: ChangeSessionStatusToJson(sessionId: sessionId, status: status),
-  //     ),
-  //   );
-  //
-  //   result.fold(
-  //     (failure) {
-  //       changeSessionStatusLoader = false;
-  //       emit(ChangeSessionStatusErrorState(failure.message)); // state للـ error
-  //     },
-  //     (data) {
-  //       changeSessionStatusLoader = false;
-  //       changeSessionStatusEntity = data;
-  //       emit(ChangeSessionStatusSuccessState()); // state للـ success
-  //     },
-  //   );
-  // }
 }

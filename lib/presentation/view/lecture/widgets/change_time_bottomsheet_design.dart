@@ -64,11 +64,11 @@ class _ChangeTimeBottomSheetDesignState
                 style: MainTextStyle.boldTextStyle(fontSize: 14),
               ),
               32.ph,
-              // Day Dropdown
+
               SpecifyDayWidget(cubit: cubit, lectureCubit: lectureCubit),
 
               20.ph,
-              // Time Dropdown
+
               SpecifyTimeslotWidget(
                 cubit: cubit,
                 lectureCubit: lectureCubit,

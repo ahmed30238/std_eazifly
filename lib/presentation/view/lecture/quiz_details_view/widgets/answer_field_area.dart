@@ -41,7 +41,6 @@ class _AnswerFieldAreaState extends State<AnswerFieldArea> {
   void _initializeAnswerArrays() {
     LecturequizCubit cubit = LecturequizCubit.get(context);
 
-    // تأكد من أن المصفوفات مُهيأة بالحجم الصحيح
     while (cubit.trueFalseIndex.length <= widget.qIndex) {
       cubit.trueFalseIndex.add(0);
     }

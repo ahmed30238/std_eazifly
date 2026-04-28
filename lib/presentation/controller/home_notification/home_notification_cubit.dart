@@ -42,7 +42,6 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
   bool hasMore = true;
   bool getNotificationsLoader = false;
 
-  // ✅ إضافة إشعار في الوقت الحقيقي وتحديث isRead
   void addRealTimeNotification(
     GetLatestNotificationDatumEntities notification,
   ) {
@@ -126,12 +125,11 @@ class HomeNotificationCubit extends Cubit<HomeNotificationState> {
       (r) {
         readNotificationEntities = r;
         emit(ReadNotificationSuccessState());
-        emit(NotificationSuccess()); // ✅ إعادة بناء الواجهة لتحديث Badge
+        emit(NotificationSuccess());
       },
     );
   }
 
-  // ✅ تحديث واجهة العرض بعد الرجوع من صفحة الإشعارات
   void refreshReadStatus() {
     emit(NotificationSuccess());
   }

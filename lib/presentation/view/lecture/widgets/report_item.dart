@@ -50,13 +50,6 @@ class ReportItem extends StatelessWidget {
               ),
             ),
             4.ph,
-            // Text(
-            //   "مثال : يبالايلب ايسلم بيمب  شيك لوريم لوريم لوريم",
-            //   style: MainTextStyle.mediumTextStyle(
-            //     fontSize: 11,
-            //     color: MainColors.grayTextColors,
-            //   ),
-            // ),
           ],
         ),
       ),

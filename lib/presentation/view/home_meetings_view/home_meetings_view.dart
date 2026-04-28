@@ -36,7 +36,7 @@ class _HomeMeetingsViewState extends State<HomeMeetingsView>
         context,
         mainTitle: lang.meetings,
         leadingText: lang.back,
-        // onLeadinTap: () => back(context),
+
         isCenterTitle: true,
       ),
       body: ListView(
@@ -87,9 +87,4 @@ class _HomeMeetingsViewState extends State<HomeMeetingsView>
   }
 }
 
-List<double> heights = [
-  // todo (item height * length of list) + last item padding
-  (301 * 6) + 10.h,
-  872,
-  400,
-];
+List<double> heights = [(301 * 6) + 10.h, 872, 400];

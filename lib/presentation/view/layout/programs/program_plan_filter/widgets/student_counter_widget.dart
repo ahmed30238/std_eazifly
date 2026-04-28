@@ -49,7 +49,6 @@ class StudentCounterWidget extends StatelessWidget {
             ),
           ),
 
-          // Student count display
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) => Container(
@@ -65,7 +64,6 @@ class StudentCounterWidget extends StatelessWidget {
             ),
           ),
 
-          // Increase button
           GestureDetector(
             onTap: cubit.incrementCount,
             child: Container(

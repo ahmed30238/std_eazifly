@@ -31,7 +31,6 @@ class ChildrenModalSheet extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // ── عنوان عدد الطلاب ──────────────────────────────
           BlocBuilder<MyProgramsCubit, MyProgramsState>(
             builder: (context, state) => Text(
               'انت مشترك في هذا البرنامج ب${cubit.getAssignedChildrenToProgramEntity?.data?.length ?? 0} طالب',
@@ -51,15 +50,12 @@ class ChildrenModalSheet extends StatelessWidget {
           ),
           8.ph,
 
-          // ── قائمة الأطفال ─────────────────────────────────
           BlocBuilder<MyProgramsCubit, MyProgramsState>(
             builder: (context, state) {
-              // 1. Loading
               if (cubit.getAssignedChildrenLoader) {
                 return const StdDataItemShimmerList();
               }
 
-              // 2. Error
               if (state is GetAssignedChildrenErrorState) {
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -71,7 +67,6 @@ class ChildrenModalSheet extends StatelessWidget {
                 );
               }
 
-              // 3. Empty
               final children = cubit.getAssignedChildrenToProgramEntity?.data;
               if (children == null || children.isEmpty) {
                 return const NoDataAnimatedImageWidget(
@@ -79,7 +74,6 @@ class ChildrenModalSheet extends StatelessWidget {
                 );
               }
 
-              // 4. List
               return Expanded(
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),
@@ -92,7 +86,6 @@ class ChildrenModalSheet extends StatelessWidget {
                         "${child.firstName ?? ""} ${child.lastName ?? ""}"
                             .trim();
 
-                    // حالة الاشتراك من status_label الجديد
                     final statusKey = child.statusLabel?.key ?? "";
                     final isActive = statusKey == "active";
 

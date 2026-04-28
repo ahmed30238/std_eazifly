@@ -1,5 +1,3 @@
-// get_quiz_questions_entity.dart
-
 import 'package:eazifly_student/data/models/my_programs/quizzes/get_quiz_questions_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 

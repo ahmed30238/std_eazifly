@@ -83,30 +83,22 @@ class LectureCubit extends Cubit<LectureState> {
 
   int currentProgramId = -1;
 
-  // الترتيب الجديد للـ tabs:
-  // 0: المواعيد القادمة
-  // 1: التقارير
-  // 2: المواعيد المنتهية
-  // 3: الإمتحانات
-  // 4: التسليمات
-  // 5: الملاحظات
-
   Map<int, bool> tabLoadingStates = {
-    0: false, // المواعيد القادمة
-    1: false, // التقارير
-    2: false, // المواعيد المنتهية
-    3: false, // الإمتحانات
-    4: false, // التسليمات
-    5: false, // الملاحظات
+    0: false,
+    1: false,
+    2: false,
+    3: false,
+    4: false,
+    5: false,
   };
 
   Map<int, dynamic> tabData = {
-    0: null, // المواعيد القادمة
-    1: null, // التقارير
-    2: null, // المواعيد المنتهية
-    3: null, // الإمتحانات
-    4: null, // التسليمات
-    5: null, // الملاحظات
+    0: null,
+    1: null,
+    2: null,
+    3: null,
+    4: null,
+    5: null,
   };
 
   Map<int, String?> tabErrorStates = {
@@ -135,22 +127,22 @@ class LectureCubit extends Cubit<LectureState> {
     tabErrorStates[tabIndex] = null;
 
     switch (tabIndex) {
-      case 0: // المواعيد القادمة
+      case 0:
         getProgramSessions(programId: currentProgramId, userId: userId);
         break;
-      case 1: // التقارير
+      case 1:
         getUserReports(userId: userId);
         break;
-      case 2: // المواعيد المنتهية
+      case 2:
         getProgramSessions(programId: currentProgramId, userId: userId);
         break;
-      case 3: // الإمتحانات
+      case 3:
         getUserQuizzes(programId: currentProgramId);
         break;
-      case 4: // التسليمات
+      case 4:
         getProgramAssignments(programId: currentProgramId, userId: userId);
         break;
-      case 5: // الملاحظات
+      case 5:
         getUserFeedbacks(userId: userId);
         break;
     }
@@ -162,12 +154,12 @@ class LectureCubit extends Cubit<LectureState> {
   String? get currentTabError => tabErrorStates[controller.index];
 
   List<Widget> get screens => [
-    _buildSchedulesBody(),         // 0: المواعيد القادمة
-    _buildReportBody(),            // 1: التقارير
-    _buildFinishedSchedulesBody(), // 2: المواعيد المنتهية
-    _buildExamBody(),              // 3: الإمتحانات
-    _buildDeliveriesBody(),        // 4: التسليمات
-    _buildNotesBody(),             // 5: الملاحظات
+    _buildSchedulesBody(),
+    _buildReportBody(),
+    _buildFinishedSchedulesBody(),
+    _buildExamBody(),
+    _buildDeliveriesBody(),
+    _buildNotesBody(),
   ];
 
   Widget _buildSchedulesBody() {
@@ -178,7 +170,7 @@ class LectureCubit extends Cubit<LectureState> {
     if (tabErrorStates[0] != null) {
       return _buildErrorWidget(
         0,
-            () => getProgramSessions(programId: currentProgramId, userId: userId),
+        () => getProgramSessions(programId: currentProgramId, userId: userId),
       );
     }
 
@@ -197,7 +189,7 @@ class LectureCubit extends Cubit<LectureState> {
     if (tabErrorStates[0] != null) {
       return _buildErrorWidget(
         0,
-            () => getProgramSessions(programId: currentProgramId, userId: userId),
+        () => getProgramSessions(programId: currentProgramId, userId: userId),
       );
     }
 
@@ -223,7 +215,7 @@ class LectureCubit extends Cubit<LectureState> {
     if (tabErrorStates[3] != null) {
       return _buildErrorWidget(
         3,
-            () => getUserQuizzes(programId: currentProgramId),
+        () => getUserQuizzes(programId: currentProgramId),
       );
     }
 
@@ -242,7 +234,7 @@ class LectureCubit extends Cubit<LectureState> {
     if (tabErrorStates[4] != null) {
       return _buildErrorWidget(
         4,
-            () =>
+        () =>
             getProgramAssignments(programId: currentProgramId, userId: userId),
       );
     }
@@ -351,11 +343,11 @@ class LectureCubit extends Cubit<LectureState> {
         parameter: ShowProgramDetailsParameters(programId: programId),
       );
       result.fold(
-            (failure) {
+        (failure) {
           showProgramDetailsLoader = false;
           emit(ShowProgramDetailsErrorState(errorMessage: failure.message));
         },
-            (success) {
+        (success) {
           showProgramDetailsLoader = false;
           showProgramDetailsEntity = success;
           emit(ShowProgramDetailsSuccessState());
@@ -393,13 +385,13 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         tabLoadingStates[0] = false;
         tabErrorStates[0] = failure.message;
         getProgramSessionsLoader = false;
         emit(GetProgramSessionsErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         tabLoadingStates[0] = false;
         tabErrorStates[0] = null;
         getProgramSessionsLoader = false;
@@ -407,13 +399,13 @@ class LectureCubit extends Cubit<LectureState> {
         tabData[0] = data;
         nextSessions.addAll(
           (data.data?.where((element) => element.status?.key == "pending") ??
-              [])
+                  [])
               .toList(),
         );
         log("next ${nextSessions.length}");
         finishedSession.addAll(
           (data.data?.where((element) => element.status?.key != "pending") ??
-              [])
+                  [])
               .toList(),
         );
         emit(GetProgramSessionsSuccessState());
@@ -442,13 +434,13 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         tabLoadingStates[4] = false;
         tabErrorStates[4] = failure.message;
         getProgramAssignmentsLoader = false;
         emit(GetProgramAssignmentsErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         tabLoadingStates[4] = false;
         tabErrorStates[4] = null;
         getProgramAssignmentsLoader = false;
@@ -474,13 +466,13 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         tabLoadingStates[1] = false;
         tabErrorStates[1] = failure.message;
         getUserReportsLoader = false;
         emit(GetUserReportsErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         tabLoadingStates[1] = false;
         tabErrorStates[1] = null;
         getUserReportsLoader = false;
@@ -506,13 +498,13 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         tabLoadingStates[5] = false;
         tabErrorStates[5] = failure.message;
         getUserFeedbacksLoader = false;
         emit(GetUserFeedbacksErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         tabLoadingStates[5] = false;
         tabErrorStates[5] = null;
         getUserFeedbacksLoader = false;
@@ -536,11 +528,11 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getChapterLessonsLoader = false;
         emit(GetChapterLessonsErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         getChapterLessonsLoader = false;
         chapterLessonsEntity = data;
         fillSelected(data.data?.length ?? 0);
@@ -562,11 +554,11 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getContentChaptersLoader = false;
         emit(GetContentChaptersErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         getContentChaptersLoader = false;
         getContentChapterEntity = data;
         emit(GetContentChaptersSuccessState());
@@ -591,11 +583,11 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getAssignmentDetailsLoader = false;
         emit(GetAssignmentDetailsErrorState(failure.message));
       },
-          (data) {
+      (data) {
         getAssignmentDetailsLoader = false;
         getAssignmentDetailsEntity = data;
         emit(GetAssignmentDetailsSuccessState());
@@ -619,17 +611,17 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         completeChapterLessonLoader = false;
         emit(CompleteChapterLessonErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         completeChapterLessonLoader = false;
         completeChapterLessonEntity = data;
 
         if (chapterLessonsEntity?.data != null) {
           final lessonIndex = chapterLessonsEntity!.data!.indexWhere(
-                (lesson) => lesson.id == lessonId,
+            (lesson) => lesson.id == lessonId,
           );
 
           if (lessonIndex != -1) {
@@ -658,13 +650,13 @@ class LectureCubit extends Cubit<LectureState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getUserQuizzesLoader = false;
         tabLoadingStates[3] = false;
         tabErrorStates[3] = failure.message;
         emit(GetUserQuizzesErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         tabLoadingStates[3] = false;
         tabErrorStates[3] = null;
         tabData[3] = data;
@@ -820,11 +812,11 @@ class LectureCubit extends Cubit<LectureState> {
       log("data sent");
 
       result.fold(
-            (failure) {
+        (failure) {
           postAssignmentLoader = false;
           emit(PostAssignmentErrorState(failure.message));
         },
-            (success) {
+        (success) {
           postAssignmentLoader = false;
           postAssignmentEntity = success;
           emit(PostAssignmentSuccessState());
@@ -1083,7 +1075,7 @@ class LectureCubit extends Cubit<LectureState> {
         int.tryParse(
           getUserReportsEntity?.data?[index].meetingSessionId ?? "0",
         ) ??
-            0;
+        0;
     if (meetingSessionId == 0 || meetingSessionId == -1) {
       delightfulToast(message: "المحاضرة لم تعد متوفرة", context: context);
       getReportQuestionsLoader = false;
@@ -1097,28 +1089,28 @@ class LectureCubit extends Cubit<LectureState> {
       parameter: GetQuizQuestionsParameters(
         meetingSessionId: meetingSessionId,
         reportForId:
-        int.tryParse(
-          getUserReportsEntity?.data?[index].reportForId ?? "0",
-        ) ??
+            int.tryParse(
+              getUserReportsEntity?.data?[index].reportForId ?? "0",
+            ) ??
             0,
         reportForType: getUserReportsEntity?.data?[index].reportForType ?? "",
         reportMakerId:
-        int.tryParse(
-          getUserReportsEntity?.data?[index].reportMakerId ?? "",
-        ) ??
+            int.tryParse(
+              getUserReportsEntity?.data?[index].reportMakerId ?? "",
+            ) ??
             -1,
         reportMakerType:
-        getUserReportsEntity?.data?[index].reportMakerType ?? "",
+            getUserReportsEntity?.data?[index].reportMakerType ?? "",
       ),
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getReportQuestionsLoader = false;
         delightfulToast(message: failure.message, context: context);
         emit(GetReportQuestionsErrorState(errorMessage: failure.message));
       },
-          (data) {
+      (data) {
         getReportQuestionsLoader = false;
         reportQuestionsEntity = data;
         log("${data.data?.first.program}");

@@ -18,15 +18,12 @@ class _ProgramDetailsTapState extends State<ProgramDetailsTap> {
   void initState() {
     super.initState();
 
-    // إنشاء controller للـ WebView
     controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(const Color(0x00000000))
       ..setNavigationDelegate(
         NavigationDelegate(
-          onProgress: (int progress) {
-            // يمكنك إضافة loading indicator هنا
-          },
+          onProgress: (int progress) {},
           onPageStarted: (String url) {},
           onPageFinished: (String url) {},
           onWebResourceError: (WebResourceError error) {},
@@ -35,7 +32,6 @@ class _ProgramDetailsTapState extends State<ProgramDetailsTap> {
       ..loadHtmlString(_buildHtmlContent());
   }
 
-  // دالة لإنشاء HTML كامل مع CSS
   String _buildHtmlContent() {
     final content = widget.programEntity.content ?? "no content";
 
@@ -68,7 +64,7 @@ class _ProgramDetailsTapState extends State<ProgramDetailsTap> {
                 box-sizing: border-box;
             }
             /* إضافة دعم للخطوط العربية من Google Fonts */
-            @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+            @import url('https:
         </style>
     </head>
     <body>

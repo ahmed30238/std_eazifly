@@ -11,8 +11,8 @@ class TelegramStyleFileItem extends StatelessWidget {
   final bool isDownloading;
   final double downloadProgress;
   final bool isDownloaded;
-  final bool isAudioFile; // جديد
-  final bool isCurrentlyPlaying; // جديد
+  final bool isAudioFile;
+  final bool isCurrentlyPlaying;
   final VoidCallback onTap;
 
   const TelegramStyleFileItem({
@@ -25,8 +25,8 @@ class TelegramStyleFileItem extends StatelessWidget {
     required this.isDownloading,
     required this.downloadProgress,
     required this.isDownloaded,
-    this.isAudioFile = false, // افتراضي false
-    this.isCurrentlyPlaying = false, // افتراضي false
+    this.isAudioFile = false,
+    this.isCurrentlyPlaying = false,
     required this.onTap,
   });
 
@@ -46,14 +46,13 @@ class TelegramStyleFileItem extends StatelessWidget {
               offset: const Offset(0, 2),
             ),
           ],
-          // إضافة border للملف الصوتي الذي يتم تشغيله
+
           border: isCurrentlyPlaying
               ? Border.all(color: Colors.green, width: 2)
               : null,
         ),
         child: Row(
           children: [
-            // أيقونة الملف
             Container(
               width: 50.w,
               height: 50.h,
@@ -66,7 +65,6 @@ class TelegramStyleFileItem extends StatelessWidget {
 
             12.pw,
 
-            // معلومات الملف
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -93,7 +91,7 @@ class TelegramStyleFileItem extends StatelessWidget {
                         ),
                       ),
                       8.pw,
-                      // إضافة مؤشر للملف الصوتي
+
                       if (isAudioFile) ...[
                         Icon(
                           Icons.volume_up,
@@ -109,14 +107,14 @@ class TelegramStyleFileItem extends StatelessWidget {
                           ),
                         ),
                       ],
-                      // مؤشر الملف المدفوع
+
                       if (isPaid) ...[
                         8.pw,
                         Icon(Icons.lock, size: 12.w, color: Colors.orange),
                       ],
                     ],
                   ),
-                  // شريط التحميل
+
                   if (isDownloading) ...[
                     4.ph,
                     LinearProgressIndicator(
@@ -131,7 +129,6 @@ class TelegramStyleFileItem extends StatelessWidget {
 
             8.pw,
 
-            // أيقونة الحالة
             _buildStatusIcon(),
           ],
         ),

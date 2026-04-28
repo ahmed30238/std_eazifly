@@ -23,7 +23,7 @@ class ChosenStudentLoader extends StatelessWidget {
           );
         },
         separatorBuilder: (context, index) => 8.pw,
-        itemCount: 3, // Show 3 loading placeholders
+        itemCount: 3,
       ),
     );
   }

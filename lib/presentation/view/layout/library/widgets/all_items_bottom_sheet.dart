@@ -50,24 +50,20 @@ class _AllItemsBottomSheetState extends State<AllItemsBottomSheet> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Handle loading state
               if (cubit.getAllItemsLoader || cubit.getAllItemsEntity == null) {
                 return const Center(
                   child: CircularProgressIndicator.adaptive(),
                 );
               }
 
-              // Handle error state
               if (state is GetAllItemsErrorState) {
                 return Center(child: Text('Error: ${state.errorMessage}'));
               }
 
-              // Handle empty state
               if (cubit.getAllItemsEntity?.data?.isEmpty ?? true) {
                 return const Center(child: Text('No items found'));
               }
 
-              // Success state - show list
               return Expanded(
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),

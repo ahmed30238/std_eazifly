@@ -120,13 +120,12 @@ Widget buildAttachments(
                       ],
                     ),
                   ),
-                  // أيقونة الحذف المعدلة
+
                   Positioned(
                     top: 4.h,
                     right: 4.w,
                     child: GestureDetector(
                       onTap: () {
-                        // كود حذف المرفق هنا
                         cubit.removeAttachedFile(index);
                       },
                       child: Container(

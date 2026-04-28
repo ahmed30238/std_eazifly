@@ -29,7 +29,6 @@ class StudentDataItem extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              //! image
               AvatarImage(
                 shape: BoxShape.circle,
                 imageUrl: student.image,
@@ -37,7 +36,7 @@ class StudentDataItem extends StatelessWidget {
                 width: 45.w,
               ),
               8.pw,
-              //! name and age
+
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -59,7 +58,6 @@ class StudentDataItem extends StatelessWidget {
               const Spacer(),
               InkWell(
                 onTap: () {
-                  // الحصول على الـ cubit من الـ context الحالي وتمريره للـ bottom sheet
                   final updateChildProfileCubit = context
                       .read<UpdatechildprofileCubit>();
                   final myProgramsCubit = context.read<MyProgramsCubit>();

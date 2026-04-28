@@ -81,12 +81,11 @@ class SelectionOfEducationalCoursesView extends StatelessWidget {
                                                   lastDate: DateTime(3060),
                                                   context: context,
                                                 ),
-                                                child: const CustomTextFormField(
-                                                  // filledColor:
-                                                  //     MainColors.lightGray,
-                                                  enabled: false,
-                                                  hintText: "السبت",
-                                                ),
+                                                child:
+                                                    const CustomTextFormField(
+                                                      enabled: false,
+                                                      hintText: "السبت",
+                                                    ),
                                               ),
                                             ),
                                           ],
@@ -123,11 +122,7 @@ class SelectionOfEducationalCoursesView extends StatelessWidget {
                               }
                             : () {
                                 back(context);
-                                Navigator.pushNamed(
-                                  // arguments: index == 2 ?widget. programId : null,
-                                  context,
-                                  paths[index],
-                                );
+                                Navigator.pushNamed(context, paths[index]);
                               },
                         child: Container(
                           padding: EdgeInsets.symmetric(vertical: 12.h),
@@ -156,7 +151,7 @@ class SelectionOfEducationalCoursesView extends StatelessWidget {
           StudentStats(
             horizontalPadding: 0,
             titleText: const ["نوع الإشتراك", "عدد الطلاب", "الطلاب"],
-            // descText: [ "4 طلاب", "يبسي"],
+
             downSideWidgets: [
               Text(
                 "عائلي",

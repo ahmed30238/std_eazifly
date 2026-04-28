@@ -1,5 +1,3 @@
-// ignore_for_file: unrelated_type_equality_checks
-
 import 'dart:developer';
 
 import 'package:eazifly_student/presentation/controller/chats/chats_cubit.dart';
@@ -34,8 +32,6 @@ class _CurrentSessionState extends State<CurrentSession> {
     await cubit.getHomeCurrentSession();
     await cubit.checkChat();
   }
-
-  // ─── Shimmer Helpers ───────────────────────────────────────────
 
   Widget _shimmerBox({
     required double height,
@@ -112,13 +108,12 @@ class _CurrentSessionState extends State<CurrentSession> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // العنوان الصغير
                   _shimmerBox(height: 10.h, width: 50.w, radius: 4),
                   8.ph,
-                  // القيمة
+
                   _shimmerBox(height: 14.h, radius: 4),
                   6.ph,
-                  // تفصيلة اضافية (حالة الجلسة فيها chip)
+
                   if (i == 2)
                     _shimmerBox(height: 24.h, width: 60.w, radius: 12),
                 ],
@@ -130,7 +125,6 @@ class _CurrentSessionState extends State<CurrentSession> {
     );
   }
 
-  // ─── Buttons Skeleton ──────────────────────────────────────────
   Widget _buttonsSkeleton() {
     return _shimmer(
       child: Row(
@@ -157,8 +151,6 @@ class _CurrentSessionState extends State<CurrentSession> {
     );
   }
 
-  // ──────────────────────────────────────────────────────────────
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -168,7 +160,7 @@ class _CurrentSessionState extends State<CurrentSession> {
           bloc: cubit,
           builder: (context, state) {
             if (cubit.getHomeCurrentSessionEntity == null) {
-              return _appBarSkeleton(); // ✅ skeleton
+              return _appBarSkeleton();
             }
             return CustomAppBar(
               context,
@@ -186,13 +178,12 @@ class _CurrentSessionState extends State<CurrentSession> {
           children: [
             16.ph,
 
-            // ── Program Card ──────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
                 if (cubit.getHomeCurrentSessionLoader ||
                     cubit.getHomeCurrentSessionEntity == null) {
-                  return _programCardSkeleton(); // ✅ skeleton
+                  return _programCardSkeleton();
                 }
                 final title =
                     cubit.getHomeCurrentSessionEntity?.data?.programTitle ?? "";
@@ -235,13 +226,12 @@ class _CurrentSessionState extends State<CurrentSession> {
             ),
             8.ph,
 
-            // ── LectureStats ──────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
                 if (cubit.getHomeCurrentSessionLoader ||
                     cubit.getHomeCurrentSessionEntity == null) {
-                  return _lectureStatsSkeleton(); // ✅ skeleton
+                  return _lectureStatsSkeleton();
                 }
                 final item = cubit.getHomeCurrentSessionEntity?.data;
                 log("key: ${item?.status?.key}");
@@ -268,7 +258,6 @@ class _CurrentSessionState extends State<CurrentSession> {
             SessionCardsWidget(cubit: cubit, stdTitleList: stdTitleList),
             24.ph,
 
-            // ── Late Warning ──────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
@@ -301,21 +290,18 @@ class _CurrentSessionState extends State<CurrentSession> {
 
             const Spacer(),
 
-            // ── Action Buttons ────────────────────────────────────
             BlocBuilder(
               bloc: cubit,
               builder: (context, state) {
                 final item = cubit.getHomeCurrentSessionEntity?.data;
 
-                // لو البيانات لسه بتتحمل نشيل skeleton للأزرار
                 if (cubit.getHomeCurrentSessionLoader ||
                     cubit.getHomeCurrentSessionEntity == null) {
-                  return _buttonsSkeleton(); // ✅ skeleton
+                  return _buttonsSkeleton();
                 }
 
                 return Row(
                   children: [
-                    // ── زرار المحاضرة ───────────────────────────
                     CustomElevatedButton(
                       height: 48.h,
                       width: 196.w,
@@ -337,7 +323,7 @@ class _CurrentSessionState extends State<CurrentSession> {
                           context: context,
                           sessionId: sessionId,
                           sessionStartTime: sessionStartTime,
-                          duration: duration ,
+                          duration: duration,
                           lectureState: lectureState.requestValue,
                         );
                       },

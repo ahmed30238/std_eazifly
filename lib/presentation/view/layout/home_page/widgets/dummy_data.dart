@@ -17,12 +17,7 @@ List<String> paths = [
   RoutePaths.quizzes,
   RoutePaths.meetings,
 ];
-List<String> images = [
-  // MyImages.imagesEditedPersona,
-  Assets.imagesPersona,
-  // MyImages.imagesPngImage,
-  // MyImages.imagesPngPersona,
-];
+List<String> images = [Assets.imagesPersona];
 
 List<String> iconsList = [
   Assets.iconsLiveBroadcasting,

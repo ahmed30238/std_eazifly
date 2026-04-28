@@ -1,5 +1,3 @@
-// إضافة هذه الـ States للـ ProgramsUnderReviewState
-
 abstract class ProgramsUnderReviewState {}
 
 class ProgramsUnderReviewInitial extends ProgramsUnderReviewState {}
@@ -15,7 +13,6 @@ class GetUserOrdersErrorState extends ProgramsUnderReviewState {
 
 class OrderSelectedState extends ProgramsUnderReviewState {}
 
-// الـ States الجديدة للرسائل المحلية
 class MessageAddedLocallyState extends ProgramsUnderReviewState {}
 
 class MessageUpdatedFromServerState extends ProgramsUnderReviewState {}

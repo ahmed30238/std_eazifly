@@ -23,7 +23,6 @@ class ChildrenNavigator extends StatelessWidget {
     int targetIndex,
     String direction,
   ) {
-    // التحقق من صحة الـ target index
     if (targetIndex < 0 || targetIndex >= children.length) {
       log(
         "Cannot navigate $direction: target index $targetIndex is out of bounds (0-${children.length - 1})",
@@ -33,7 +32,6 @@ class ChildrenNavigator extends StatelessWidget {
 
     int userId = children[targetIndex].id ?? -1;
 
-    // التحقق من صحة الـ userId
     if (userId == -1) {
       log("Invalid userId for child at index $targetIndex");
       return;
@@ -43,11 +41,9 @@ class ChildrenNavigator extends StatelessWidget {
       "$direction child tapped - moving from index $childIndex to $targetIndex",
     );
 
-    // تحديث الحالة
     cubit.changeCurrentUserIndex(targetIndex);
     cubit.fillUserId(userId);
 
-    // تحريك الـ controller
     cubit.controller.animateTo(0);
     cubit.studentPageViewController.animateToPage(
       targetIndex,
@@ -55,7 +51,6 @@ class ChildrenNavigator extends StatelessWidget {
       curve: Curves.easeInOut,
     );
 
-    // استدعاء الـ API للطفل الجديد
     cubit.getProgramSessions(programId: programId, userId: userId);
   }
 
@@ -68,7 +63,6 @@ class ChildrenNavigator extends StatelessWidget {
         var children =
             programCubit.getAssignedChildrenToProgramEntity?.data ?? [];
 
-        // التحقق من صحة الـ index
         if (children.isEmpty ||
             childIndex < 0 ||
             childIndex >= children.length) {
@@ -77,7 +71,6 @@ class ChildrenNavigator extends StatelessWidget {
 
         var currentChild = children[childIndex];
 
-        // تحديد إمكانية الانتقال للسابق والتالي
         bool canGoBack = childIndex > 0;
         bool canGoNext = childIndex < children.length - 1;
 

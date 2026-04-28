@@ -1,5 +1,3 @@
-// ignore_for_file: overridden_fields
-
 import 'package:eazifly_student/data/models/order_and_subscribe/create_order_model.dart';
 import 'package:eazifly_student/domain/entities/create_order_entities.dart';
 import 'package:eazifly_student/domain/entities/get_user_orders_entities.dart';
@@ -9,17 +7,14 @@ part 'get_user_orders_model.g.dart';
 
 @JsonSerializable(explicitToJson: true)
 class GetUserOrdersModel extends GetUserOrdersEntity {
-  // @override
   @override
   @JsonKey(name: "data")
   final List<CreateOrderDataModel>? data;
 
-  // @override
   @override
   @JsonKey(name: "status")
   final int? status;
 
-  // @override
   @override
   @JsonKey(name: "message")
   final String? message;

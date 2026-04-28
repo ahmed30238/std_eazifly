@@ -104,7 +104,7 @@ class AllSubBody extends StatelessWidget {
                 );
               },
               currency: "ج.م",
-              // TODO:
+
               courseTitle: librarySubscription.plan?.title ?? "اشتراك المكتبة",
               inProgress: false,
               daysLeft: librarySubscription.expireDate != null

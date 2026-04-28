@@ -22,7 +22,6 @@ class StudentDataItemShimmer extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Shimmer for image
             Container(
               height: 45.h,
               width: 45.w,
@@ -32,7 +31,7 @@ class StudentDataItemShimmer extends StatelessWidget {
               ),
             ),
             8.pw,
-            // Shimmer for name and age
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -43,7 +42,7 @@ class StudentDataItemShimmer extends StatelessWidget {
               ],
             ),
             20.pw,
-            // Shimmer for phone
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -54,7 +53,7 @@ class StudentDataItemShimmer extends StatelessWidget {
               ],
             ),
             const Spacer(),
-            // Shimmer for trailing icon
+
             Container(width: 24.w, height: 24.h, color: Colors.white),
           ],
         ),
@@ -74,7 +73,7 @@ class StdDataItemShimmerList extends StatelessWidget {
         itemBuilder: (context, index) {
           return const StudentDataItemShimmer();
         },
-        itemCount: 5, // Show 5 shimmer items
+        itemCount: 5,
         separatorBuilder: (context, index) => 16.ph,
       ),
     );

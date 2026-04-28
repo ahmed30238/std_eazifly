@@ -42,7 +42,6 @@ class _StudentManagementViewState extends State<StudentManagementView> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Handle different states
               if (cubit.getMyChildrenLoader) {
                 return const StdDataItemShimmerList();
               }
@@ -51,7 +50,6 @@ class _StudentManagementViewState extends State<StudentManagementView> {
                 return Center(child: Text(state.errorMessage));
               }
 
-              // Success state - show the list
               var children = cubit.getMyChildrenEntity?.data;
 
               if (children == null || children.isEmpty) {
@@ -84,7 +82,7 @@ class _StudentManagementViewState extends State<StudentManagementView> {
                         image: child.image ?? "",
                         name: "${child.firstName} ${child.lastName}",
                         phoneNumber: child.phone ?? "",
-                        // index: index,
+
                         onTrailingIconTap: () {
                           childrenModalSheet(context);
                         },
@@ -97,9 +95,7 @@ class _StudentManagementViewState extends State<StudentManagementView> {
               );
             },
           ),
-          // if (cubit.getMyChildrenEntity?.data == null ||
-          //     (cubit.getMyChildrenEntity?.data?.isEmpty ?? true))
-          // const Spacer(),
+
           8.ph,
           CustomElevatedButton(
             text: "إضافة طالب جديد",
@@ -108,11 +104,7 @@ class _StudentManagementViewState extends State<StudentManagementView> {
             width: 181.w,
             height: 40.h,
             onPressed: () {
-              Navigator.pushNamed(
-                // arguments: true,
-                context,
-                RoutePaths.addNewStudentData,
-              );
+              Navigator.pushNamed(context, RoutePaths.addNewStudentData);
             },
           ),
           32.ph,

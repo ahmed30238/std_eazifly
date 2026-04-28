@@ -13,13 +13,13 @@ class TextedCheckboxLoader extends StatelessWidget {
         width: 343.w,
         height: 45.h,
         decoration: BoxDecoration(
-          color: MainColors.background, // Use a solid color for shimmer
+          color: MainColors.background,
           borderRadius: BorderRadius.circular(8.r),
         ),
         child: Row(
           children: [
             Container(
-              width: 20.w, // Adjust to match your checkbox size
+              width: 20.w,
               height: 20.h,
               decoration: BoxDecoration(
                 color: MainColors.background,
@@ -28,7 +28,7 @@ class TextedCheckboxLoader extends StatelessWidget {
             ),
             12.pw,
             Container(
-              width: 150.w, // Adjust width as needed for your text
+              width: 150.w,
               height: 16.h,
               decoration: BoxDecoration(
                 color: MainColors.background,
@@ -51,10 +51,9 @@ class TextedCheckboxLoaderList extends StatelessWidget {
       height: 250.h,
       child: ListView.separated(
         separatorBuilder: (context, index) => 16.ph,
-        physics:
-            const NeverScrollableScrollPhysics(), // Disable scrolling during loading
+        physics: const NeverScrollableScrollPhysics(),
         shrinkWrap: true,
-        itemCount: 5, // Number of shimmer items to show
+        itemCount: 5,
         itemBuilder: (context, index) => const TextedCheckboxLoader(),
       ),
     );

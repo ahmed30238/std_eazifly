@@ -30,9 +30,7 @@ class MeetingDataView extends StatelessWidget {
       body: Column(
         children: [
           45.ph,
-          SvgPicture.asset(
-            Assets.iconsAboutAppIcon, // todo replace with its icon
-          ),
+          SvgPicture.asset(Assets.iconsAboutAppIcon),
           45.ph,
           const StudentStats(),
           8.ph,
@@ -51,7 +49,6 @@ class MeetingDataView extends StatelessWidget {
                         backgroundColor: MainColors.background,
                         shape: RoundedRectangleBorder(borderRadius: 8.cr),
                         child: Container(
-                          // margin: EdgeInsets.symmetric(horizontal: 16.w),
                           padding: EdgeInsets.symmetric(horizontal: 8.w),
                           height: 168.h,
                           child: Column(
@@ -104,9 +101,7 @@ class MeetingDataView extends StatelessWidget {
                                 text: lang.renewNow,
                                 onPressed: () {
                                   Navigator.pushNamed(
-                                    arguments: {
-                                      "programId": 1, // TODO
-                                    },
+                                    arguments: {"programId": 1},
                                     context,
                                     RoutePaths.lectureView,
                                   );
@@ -121,7 +116,7 @@ class MeetingDataView extends StatelessWidget {
                         ),
                       ),
                     );
-                  }, // todo show dialog
+                  },
                   child: Container(
                     height: 72.h,
                     width: 109.w,

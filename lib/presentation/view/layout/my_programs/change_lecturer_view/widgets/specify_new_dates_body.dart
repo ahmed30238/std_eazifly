@@ -53,12 +53,10 @@ class SpecifyNewDatesBody extends StatelessWidget {
         BlocBuilder(
           bloc: cubit,
           builder: (context, state) => Expanded(
-            // height: 500.h,
             child: TabBarView(
               physics: const NeverScrollableScrollPhysics(),
               controller: cubit.controller,
               children: [
-                //! مواعيد ثابتة
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -77,7 +75,6 @@ class SpecifyNewDatesBody extends StatelessWidget {
                       controller: cubit.fixedDateController!,
                     ),
                     Expanded(
-                      // height: 270.h,
                       child: TabBarView(
                         physics: const NeverScrollableScrollPhysics(),
                         controller: cubit.fixedDateController,
@@ -86,7 +83,7 @@ class SpecifyNewDatesBody extends StatelessWidget {
                     ),
                   ],
                 ),
-                //! مواعيد مرنة
+
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -215,39 +212,6 @@ class SpecifyNewDatesBody extends StatelessWidget {
           ),
         ),
 
-        // 44.ph,
-        // Row(
-        //   mainAxisAlignment: MainAxisAlignment.center,
-        //   children: [
-        //     Text(
-        //       "اليوم",
-        //       style: MainTextStyle.boldTextStyle(
-        //         fontSize: 12,
-        //       ),
-        //     ),
-        //     16.pw,
-        //     SizedBox(
-        //       width: 299.w,
-        //       child: InkWell(
-        //         onTap: () => weekDaysModalSheet(context, cubit),
-        //         child: BlocBuilder(
-        //           bloc: cubit,
-        //           builder: (context, state) => CustomTextFormField(
-        //             controller: cubit.dayController,
-        //             enabled: false,
-        //             hintText: "اختر",
-        //           ),
-        //         ),
-        //       ),
-        //     ),
-        //   ],
-        // ),
-        // 20.ph,
-        // Padding(
-        //   padding: EdgeInsets.symmetric(horizontal: 16.w),
-        //   child: const BoundedTimeSlotFormFields(),
-        // ),
-        // const Spacer(),
         32.ph,
       ],
     );

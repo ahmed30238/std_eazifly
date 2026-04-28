@@ -54,24 +54,13 @@ class _NotificationViewState extends State<NotificationView> {
                       onChanged: (p0) {
                         cubit.changeSwitchState();
                       },
-                      // widget: cubit.turnedOn
-                      //     ? SizedBox(
-                      //         child: Row(
-                      //           children: List.generate(
-                      //             3,
-                      //             (index) => const Expanded(
-                      //               child: WhatsAppContainer(),
-                      //             ),
-                      //           ),
-                      //         ),
-                      //       )
-                      //     : 0.ph,
+
                       controller: ValueNotifier(false),
                       isTurned: cubit.turnedOn,
                       iconWidget: index != 0
                           ? Icon(Icons.arrow_forward_ios, size: 15.r)
                           : null,
-                      icon: Assets.iconsProfile, // todo
+                      icon: Assets.iconsProfile,
                       title: index == 2 ? "إختيار نوع المراسلة" : "الاشعارات",
                       isWhats: index == 2,
                       subTitle: "بيانات",

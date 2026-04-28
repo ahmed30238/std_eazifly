@@ -4,7 +4,6 @@ abstract class HomeState {}
 
 class HomeInitial extends HomeState {}
 
-// Home Library States
 class GetHomeLibraryLoadingState extends HomeState {}
 
 class GetHomeLibrarySuccessState extends HomeState {}
@@ -15,7 +14,6 @@ class GetHomeLibraryErrorState extends HomeState {
   GetHomeLibraryErrorState({required this.errorMessage});
 }
 
-// Home Current Session States
 class GetHomeCurrentSessionLoadingState extends HomeState {}
 
 class GetHomeCurrentSessionSuccessState extends HomeState {}
@@ -26,7 +24,6 @@ class GetHomeCurrentSessionErrorState extends HomeState {
   GetHomeCurrentSessionErrorState({required this.errorMessage});
 }
 
-// Home Closest Sessions States
 class GetHomeClosestSessionsLoadingState extends HomeState {}
 
 class GetHomeClosestSessionsSuccessState extends HomeState {}
@@ -37,7 +34,6 @@ class GetHomeClosestSessionsErrorState extends HomeState {
   GetHomeClosestSessionsErrorState({required this.errorMessage});
 }
 
-// Combined States for multiple operations
 class HomeDataLoadingState extends HomeState {}
 
 class HomeDataSuccessState extends HomeState {}
@@ -48,7 +44,6 @@ class HomeDataErrorState extends HomeState {
   HomeDataErrorState({required this.errorMessage});
 }
 
-// Refresh State
 class HomeRefreshingState extends HomeState {}
 
 class GetHomeAssignmentsLoadingState extends HomeState {}
@@ -61,7 +56,6 @@ class GetHomeAssignmentsErrorState extends HomeState {
   GetHomeAssignmentsErrorState({required this.errorMessage});
 }
 
-// For quizzes
 class GetHomeQuizzesLoadingState extends HomeState {}
 
 class GetHomeQuizzesSuccessState extends HomeState {}

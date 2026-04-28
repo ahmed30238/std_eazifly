@@ -106,13 +106,6 @@ class SessionDatesDetails extends StatelessWidget {
                     btnColor: MainColors.onError,
                     textColor: MainColors.error,
                   ).center(),
-                  // Text(
-                  //   thirdSubTitle,
-                  //   style: MainTextStyle.boldTextStyle(
-                  //     fontSize: fixedFontSize ?? 14,
-                  //     color: MainColors.black,
-                  //   ),
-                  // ),
                 },
               ],
             ),

@@ -30,7 +30,6 @@ class _AssignmentDetailsViewState extends State<AssignmentDetailsView> {
 
   @override
   Widget build(BuildContext context) {
-    // var lang = context.loc!;
     return Scaffold(
       appBar: CustomAppBar(
         context,
@@ -89,7 +88,7 @@ class _AssignmentDetailsViewState extends State<AssignmentDetailsView> {
               );
             },
           ),
-          // const Spacer(),
+
           48.ph,
           BlocBuilder(
             bloc: cubit,

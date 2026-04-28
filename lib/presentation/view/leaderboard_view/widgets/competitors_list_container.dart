@@ -26,7 +26,7 @@ class CompetitorListContainer extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         children: [
           12.ph,
-          //! text + icon
+
           SizedBox(
             height: 36.h,
             child: Row(

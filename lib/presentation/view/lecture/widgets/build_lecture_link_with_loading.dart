@@ -30,11 +30,11 @@ Widget buildLectureLinkWithLoading(
       final duration = int.tryParse(nextSession?.duration ?? "0") ?? 0;
       final sessionId = programData?.nextSession?.id ?? 0;
 
-      await   handleJoinSession(
+      await handleJoinSession(
         context: context,
         sessionId: sessionId,
         sessionStartTime: sessionStartTime,
-        duration: duration ,
+        duration: duration,
         lectureState: lectureState.requestValue,
       );
     },

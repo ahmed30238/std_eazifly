@@ -22,7 +22,7 @@ class ProgramItemShimmer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: double.infinity, // تأخذ العرض المتاح
+              width: double.infinity,
               height: 163.h,
               color: Colors.grey[300],
             ),
@@ -108,10 +108,10 @@ class MyProgramsLoader extends StatelessWidget {
     return ListView.separated(
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: 4, // عدد العناصر
-      separatorBuilder: (context, index) => 16.ph, // المسافة بين العناصر
+      itemCount: 4,
+      separatorBuilder: (context, index) => 16.ph,
       itemBuilder: (context, index) {
-        return const ProgramItemShimmer(); // عنصر الشيمر
+        return const ProgramItemShimmer();
       },
     );
   }

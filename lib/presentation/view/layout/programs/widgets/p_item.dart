@@ -41,30 +41,8 @@ class ProgramItem extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Html(data: programEntity.description ?? ""),
-              // Text(
-              //   stripHtmlTags(programEntity.description ?? ""),
-              //   style: MainTextStyle.mediumTextStyle(
-              //     fontSize: 12,
-              //     color: MainColors.grayTextColors,
-              //   ),
-              // ),
             ),
             12.ph,
-            // const CustomHorizontalDivider(),
-            // SizedBox(
-            //   height: 60.h,
-            //   child: Row(
-            //     children: List.generate(
-            //       3,
-            //       (index) => TeacherProgramDetailsItem(
-            //         model: teacherProgramDetailsList[index],
-            //         listIndex: index,
-            //         index: index,
-            //       ),
-            //     ),
-            //   ),
-            // ),
-            // 16.ph,
           ],
         ),
       ),

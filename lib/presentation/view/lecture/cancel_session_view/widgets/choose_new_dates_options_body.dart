@@ -94,8 +94,7 @@ class ChooseNewDatesOptionsBody extends StatelessWidget {
                                 minHeight: 312.h,
                                 widget: ChangeTimeBottomSheetDesign(
                                   mainContext: context,
-                                  // daysList: daysList,
-                                  // cubit: cubit,
+
                                   sessionId: sessionId,
                                 ),
                               );

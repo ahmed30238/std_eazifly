@@ -21,7 +21,7 @@ class _AddToLibraryPackageDetailsViewState
   void initState() {
     cubit = context.read<AddtolibrarypackagedetailsCubit>();
     cubit.initTabBarControllers(this);
-    cubit.getPlanSubsriptionPeriod(); // This will also load library plans
+    cubit.getPlanSubsriptionPeriod();
     super.initState();
   }
 
@@ -62,9 +62,7 @@ class _AddToLibraryPackageDetailsViewState
                             innerRadius: 12.r,
                             outerRadius: 12.cr,
                             controller: cubit.controller!,
-                            onTap: (v) {
-                              // Tab change is handled in controller listener
-                            },
+                            onTap: (v) {},
                             tabs: List.generate(
                               cubit.subscriptionTypeTabs.length,
                               (index) {
@@ -203,7 +201,6 @@ class _AddToLibraryPackageDetailsViewState
               color: MainColors.primary,
               radius: 16.r,
               onPressed: () {
-                // TODO add programId as arguments
                 Navigator.pushNamed(
                   arguments: {"itemId": 1, "cubit": cubit},
                   context,

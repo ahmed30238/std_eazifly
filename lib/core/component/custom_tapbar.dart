@@ -36,12 +36,12 @@ class CustomTabBar extends StatelessWidget {
           controller: controller,
           indicatorWeight: 1,
           dividerColor: MainColors.transparent,
-          // tabAlignment: TabAlignment.start,
+
           tabAlignment: tabAlignment ?? TabAlignment.center,
-          // labelColor: Colors.red,
+
           isScrollable: isScrollable ?? false,
           labelPadding: EdgeInsets.only(left: 24.w, top: 16.h, bottom: 16.h),
-          // unselectedLabelColor: Colors.red,
+
           indicatorColor: MainColors.primary,
           tabs: tabs,
         ),

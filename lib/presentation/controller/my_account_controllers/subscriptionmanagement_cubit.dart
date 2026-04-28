@@ -123,13 +123,11 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
       emit(InitTabBarControllerState());
     });
 
-    // Load initial data for "الكل" tab
     loadAllSubscriptions();
   }
 
   int tapbarIndex = 0;
 
-  //! ################# API ####################
   bool getProgramSubscriptionLoader = false;
   GetProgramSubscriptionEntity? getProgramSubscriptionEntity;
   GetProgramSubscriptionsUsecase getProgramSubscriptionUsecase;
@@ -158,28 +156,6 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
   bool getLibrarySubscriptionLoader = false;
   GetLibrarySubscriptionEntity? getLibrarySubscriptionEntity;
   GetLibrarySubscriptionUsecase getLibrarySubscriptionUsecase;
-
-  // Future<void> getLibrarySubscription({
-  //   required int userId,
-  // }) async {
-  //   getLibrarySubscriptionLoader = true;
-  //   emit(GetLibrarySubscriptionLoadingState());
-
-  //   final result =
-  //       await getLibrarySubscriptionUsecase.call(parameter: NoParameter());
-
-  //   result.fold(
-  //     (failure) {
-  //       getLibrarySubscriptionLoader = false;
-  //       emit(GetLibrarySubscriptionErrorState(errorMessage: failure.message));
-  //     },
-  //     (data) {
-  //       getLibrarySubscriptionLoader = false;
-  //       getLibrarySubscriptionEntity = data;
-  //       emit(GetLibrarySubscriptionSuccessState());
-  //     },
-  //   );
-  // }
 
   bool cancelSubscriptionLoader = false;
   CancelSubscriptionEntity? cancelSubscriptionEntity;
@@ -271,8 +247,7 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
         code: codeController.text,
         image: imagePath,
         planId: [planDetailsEntity!.data!.id!],
-        // استخدام القيمة الصحيحة
-        // startDate: [DateTime.now().toString()],
+
         programId: [programId],
         studentNumber: [studentNumber],
       );
@@ -369,7 +344,7 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
           data: RenewSubscriptionTojson(
             code: codeController.text,
             image: imagePath,
-            // startDate: [getFormattedDateForAPI()],
+
             planId: [planDetailsEntity!.data!.id!],
             programId: [programId],
             studentNumber: [studentNum],
@@ -385,7 +360,7 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
         (data) {
           upgradeOrderLoader = false;
           upgradeOrderEntity = data;
-          upgradeOrderImage = null; // Reset image after successful upgrade,
+          upgradeOrderImage = null;
           emit(UpgradeOrderSuccessState());
 
           showAdaptiveDialog(
@@ -443,7 +418,6 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
     );
   }
 
-  // 4. تحسين loadAllSubscriptions
   void loadAllSubscriptions() {
     final userId = loginData?.id;
     if (userId == null || userId <= 0) {
@@ -459,18 +433,17 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
     getLibrarySubscription(userId: userId);
   }
 
-  // 5. تحسين changeTapbarIndex
   void changeTapbarIndex(int index) {
     tapbarIndex = index;
 
     switch (index) {
-      case 0: // الكل
+      case 0:
         loadAllSubscriptions();
         break;
-      case 1: // البرامج
+      case 1:
         getProgramSubscription();
         break;
-      case 2: // الاشتراكات
+      case 2:
         final userId = loginData?.id;
         if (userId == null || userId <= 0) {
           emit(
@@ -495,7 +468,6 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
     return true;
   }
 
-  // 7. إضافة دالة للتحقق من صحة خطة الاشتراك
   bool validatePlanData() {
     if (planDetailsEntity?.data?.id == null ||
         planDetailsEntity!.data!.id! <= 0) {
@@ -599,7 +571,6 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
   @override
   final TextEditingController startDate = TextEditingController();
 
-  // Properties
   @override
   int planSubscribeDaysIndex = 0;
 
@@ -612,7 +583,6 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
   @override
   GetPlansEntity? getPlansEntity;
 
-  // Methods
   @override
   void changePlanIndex(int index) {
     planSubscribeDaysIndex = index;
@@ -633,11 +603,6 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
   }
 
   DateTime? selectedStartDate;
-
-  // String getFormattedDateForAPI() {
-  //   if (selectedStartDate == null) return "";
-  //   return "${selectedStartDate!.year}-${selectedStartDate!.month.toString().padLeft(2, '0')}-${selectedStartDate!.day.toString().padLeft(2, '0')}";
-  // }
 
   @override
   void updateStartDate(DateTime date) {
@@ -679,14 +644,13 @@ class SubscriptionManagementCubit extends SubscriptionPlanCubit {
 
   CreateOrderUsecase createOrderUsecase;
 
-  // GetPaymentMethodDetailsUsecase getPaymentMethodDetailsUsecase;
-  bool getPlanSubscriptionLoader = false; // لتحميل فترات الاشتراك
-  // bool getPlansLoader = false; // لتحميل الخطط
-  bool getPlansWithDetailsLoader = false; // لتحميل الخطط مع التفاصيل
-  bool filterPlansLoader = false; // لتحميل الخطط المفلترة
-  bool checkCopounLoader = false; // لتحميل التحقق من الكوبون
-  bool createOrderLoader = false; // لتحميل إنشاء الطلب
-  // bool getPaymentMethodDetailsLoader = false; // لتحميل تفاصيل طريقة الدفع
+  bool getPlanSubscriptionLoader = false;
+
+  bool getPlansWithDetailsLoader = false;
+  bool filterPlansLoader = false;
+  bool checkCopounLoader = false;
+  bool createOrderLoader = false;
+
   CheckCopounEntity? checkCopounEntity;
   FilterPlansEntity? filterPlansEntity;
 

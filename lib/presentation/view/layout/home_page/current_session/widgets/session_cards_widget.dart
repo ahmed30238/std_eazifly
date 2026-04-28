@@ -1,4 +1,3 @@
-// session_cards_widget.dart
 import 'package:eazifly_student/presentation/controller/home_controller/home_cubit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,7 +18,6 @@ class SessionCardsWidget extends StatelessWidget {
     return BlocBuilder(
       bloc: cubit,
       builder: (context, state) {
-        // Loading state check
         if (cubit.getHomeCurrentSessionLoader ||
             cubit.getHomeCurrentSessionEntity == null) {
           return const Center(child: CircularProgressIndicator());

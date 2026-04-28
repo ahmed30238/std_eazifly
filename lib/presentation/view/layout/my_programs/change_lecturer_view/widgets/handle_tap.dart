@@ -70,7 +70,10 @@ handleTap({
         .then((value) {
           if (!context.mounted) return;
 
-          cubit.incrementBodyIndex(context:context,subscriptionId: context.read<MyProgramsCubit>().mainSubscriptionId);
+          cubit.incrementBodyIndex(
+            context: context,
+            subscriptionId: context.read<MyProgramsCubit>().mainSubscriptionId,
+          );
         });
   }
 }

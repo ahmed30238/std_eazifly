@@ -22,11 +22,7 @@ class SplineAreaChart extends StatelessWidget {
               children: [
                 Expanded(
                   child: SfCartesianChart(
-                    // isTransposed: true,
-                    primaryYAxis: const CategoryAxis(
-                      isVisible: false,
-                      // interval: 0,
-                    ),
+                    primaryYAxis: const CategoryAxis(isVisible: false),
                     primaryXAxis: CategoryAxis(
                       isInversed: true,
                       labelStyle: MainTextStyle.mediumTextStyle(fontSize: 12),
@@ -58,7 +54,7 @@ class SplineAreaChart extends StatelessWidget {
 
 LinearGradient gradientColors = LinearGradient(
   colors: [MainColors.gradient, MainColors.background],
-  // stops: stops,
+
   begin: Alignment.topCenter,
   end: Alignment.bottomCenter,
 );

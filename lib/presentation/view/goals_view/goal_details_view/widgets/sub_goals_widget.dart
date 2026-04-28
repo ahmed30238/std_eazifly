@@ -11,16 +11,16 @@ class SubGoalsWidget extends StatelessWidget {
   final int index;
   final String title;
   final String description;
-  final bool isDone; // إضافة المتغير الجديد
-  final int lessonId; // إضافة معرف الدرس للـ API call
+  final bool isDone;
+  final int lessonId;
 
   const SubGoalsWidget({
     super.key,
     required this.index,
     required this.title,
     required this.description,
-    required this.isDone, // مطلوب الآن
-    required this.lessonId, // مطلوب للـ API call
+    required this.isDone,
+    required this.lessonId,
   });
 
   @override
@@ -89,19 +89,16 @@ class SubGoalsWidget extends StatelessWidget {
               children: [
                 Checkbox(
                   shape: RoundedRectangleBorder(borderRadius: 5.cr),
-                  // استخدام isDone بدلاً من cubit.isSelected[index]
+
                   value: isDone,
                   activeColor: MainColors.primary,
                   onChanged: (value) {
-                    // إذا كان الدرس مكتمل، لا تسمح بإلغاء الاختيار
                     if (!isDone && value == true) {
-                      // استدعاء API لإكمال الدرس
                       cubit.completeChapterLesson(
                         lessonId: lessonId,
                         userId: cubit.userId,
                       );
                     }
-                    // يمكنك إضافة منطق إضافي هنا حسب احتياجاتك
                   },
                 ),
                 Expanded(
@@ -109,7 +106,7 @@ class SubGoalsWidget extends StatelessWidget {
                     title,
                     style: MainTextStyle.boldTextStyle(
                       fontSize: 14,
-                      // تغيير لون النص حسب حالة الإكمال
+
                       color: isDone
                           ? MainColors.onSurfaceSecondary
                           : MainColors.onPrimary,

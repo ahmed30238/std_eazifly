@@ -4,7 +4,6 @@ import 'package:eazifly_student/presentation/controller/my_programs/myprograms_c
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 class CancelSessionView extends StatefulWidget {
-  // final int programId;
   const CancelSessionView({super.key});
 
   @override
@@ -17,13 +16,11 @@ class _CancelSessionViewState extends State<CancelSessionView> {
   @override
   void initState() {
     cubit = context.read<CancelSessionCubit>();
-    // context.read<MyProgramsCubit>().getAssignedChildrenToProgram(
-    //     programId: context.read<LectureCubit>().currentProgramId);
+
     super.initState();
     cubit.getCancelReasons();
     int currentUserIndex = context.read<LectureCubit>().currentUserIndex;
     cubit.getInstructorAvailabilities(
-      // context: context,
       userSubscriptionId:
           (int.tryParse(
             context
@@ -35,17 +32,6 @@ class _CancelSessionViewState extends State<CancelSessionView> {
                 "",
           )) ??
           -1,
-      // duration:
-      //     (int.tryParse(
-      //       context
-      //               .read<MyProgramsCubit>()
-      //               .getAssignedChildrenToProgramEntity
-      //               ?.data?[currentUserIndex]
-      //               .nextSession
-      //               ?.duration ??
-      //           "",
-      //     )) ??
-      //     -1,
     );
   }
 

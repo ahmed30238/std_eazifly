@@ -8,8 +8,7 @@ class UpdateProfileTojson {
   final String firstName;
   final String lastName;
   final String parentId;
-  final String? image; // للمسار
-  // final MultipartFile? imageFile; // للـ MultipartFile المباشر
+  final String? image;
 
   UpdateProfileTojson({
     required this.age,
@@ -22,7 +21,6 @@ class UpdateProfileTojson {
     required this.firstName,
     required this.lastName,
     this.image,
-    // this.imageFile,
   });
   Map<String, dynamic> toJson() {
     return {
@@ -39,16 +37,3 @@ class UpdateProfileTojson {
     };
   }
 }
-
-/*
-age,
-whats_app,
-address,
-email,
-phone,
-reason,
-image,
-image,
-name_en,
-name_ar
- */

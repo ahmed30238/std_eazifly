@@ -483,12 +483,11 @@ class AppRouter {
                 create: (context) => GroupPackageManagementCubit(
                   requestToFindInstructorUsecase: sl(),
                   getChildrenUsecase: sl(),
-                  // addWeeklyAppointmentsUsecase: sl(),
+
                   createMeetingSessionsUsecase: sl(),
                   getOrderDetailsUsecase: sl(),
                   getInstructorsUsecase: sl(),
-                  // getProgramContentUsecase: sl(),
-                  // addUserSessionDateAndTimeUseCase: sl(),
+
                   getProgramGroupsUseCase: sl(),
                 ),
               ),
@@ -745,7 +744,10 @@ class AppRouter {
 
       case RoutePaths.currentSession:
         return createRoute(
-          BlocProvider.value(value: sl<HomeCubit>(),child: const CurrentSession()),
+          BlocProvider.value(
+            value: sl<HomeCubit>(),
+            child: const CurrentSession(),
+          ),
           settings,
         );
 

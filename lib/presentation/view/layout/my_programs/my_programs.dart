@@ -143,22 +143,18 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                     (cubit) => cubit.getUserOrdersEntity?.data,
                   );
 
-              // ── Loading ──────────────────────────────────
               if (cubit.getMyProgramsLoader) {
                 return const MyProgramsLoader();
               }
 
-              // ── Error ────────────────────────────────────
               if (state is GetMyProgramsErrorState) {
                 return Center(child: Text(state.errorMessage));
               }
 
-              // ── Success ──────────────────────────────────
               final myPrograms = cubit.getMyProgramsEntity?.data;
               final hasUnderReview = programsUnderReview?.isNotEmpty == true;
               final hasPrograms = myPrograms?.isNotEmpty == true;
 
-              // Empty state — nothing at all
               if (!hasPrograms && !hasUnderReview) {
                 return Column(
                   children: [
@@ -178,7 +174,6 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                 );
               }
 
-              // Only under-review programs, no active ones
               if (!hasPrograms && hasUnderReview) {
                 return GestureDetector(
                   onTap: () => Navigator.pushNamed(
@@ -213,7 +208,6 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                 );
               }
 
-              // ── Main list ─────────────────────────────────
               return ListView.separated(
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
@@ -222,18 +216,14 @@ class _MyProgramsViewState extends State<MyProgramsView> {
                 itemBuilder: (context, index) {
                   final item = myPrograms[index];
 
-                  // حساب الـ duration من الـ plan
                   final duration =
                       "${item.plan?.duration ?? ""} ${lang.minutes}";
 
-                  // عدد الجلسات في الأسبوع كـ nextLec بدل الجلسة القادمة
                   final sessionsPerWeek =
                       "${item.plan?.numberOfSessionPerWeek ?? ""} ${lang.sessionPerWeek}";
 
-                  // حالة الاشتراك
                   final statusKey = item.subscriptionStatus?.key ?? "";
 
-                  // أيام المتبقية
                   final daysLeft = item.daysToExpire ?? 0;
                   final daysLeftText = daysLeft > 0
                       ? item.expireDate ?? ""

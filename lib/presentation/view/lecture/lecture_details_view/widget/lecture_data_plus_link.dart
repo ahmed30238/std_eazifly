@@ -47,7 +47,7 @@ class LectureDataPlusLinkRow extends StatelessWidget {
         ),
         16.pw,
         LectureLink(
-          programId: 1, // TODO
+          programId: 1,
           linkAlignment: MainAxisAlignment.start,
           onLinkTap: () {},
           width: 227.w,

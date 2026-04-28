@@ -6,7 +6,6 @@ class ChangeTapBarIndexState extends SubscriptionmanagementState {}
 
 class InitTabBarControllerState extends SubscriptionmanagementState {}
 
-// Library Subscription States
 class GetLibrarySubscriptionLoadingState extends SubscriptionmanagementState {}
 
 class GetLibrarySubscriptionSuccessState extends SubscriptionmanagementState {}
@@ -16,7 +15,6 @@ class GetLibrarySubscriptionErrorState extends SubscriptionmanagementState {
   GetLibrarySubscriptionErrorState({required this.errorMessage});
 }
 
-// Program Subscription States
 class GetProgramSubscriptionLoadingState extends SubscriptionmanagementState {}
 
 class GetProgramSubscriptionSuccessState extends SubscriptionmanagementState {}

@@ -47,9 +47,7 @@ class HomeCubit extends Cubit<HomeState> {
     required this.changeSessionStatusToStartedUseCase,
     required this.joinSessionUsecase,
     required this.getMeetingUrlUseCase,
-  }) : super(HomeInitial()) {
-    // _initializeUser();
-  }
+  }) : super(HomeInitial()) {}
 
   static HomeCubit get(context) => BlocProvider.of(context);
   CarouselSliderController carouselSliderController =
@@ -64,10 +62,7 @@ class HomeCubit extends Cubit<HomeState> {
 
     final result = await joinSessionUsecase.call(
       parameter: JoinSessionParatmeters(
-        data: JoinSessionTojson(
-          meetingSessionId: sessionId,
-          status: "started", // in this case status always status started
-        ),
+        data: JoinSessionTojson(meetingSessionId: sessionId, status: "started"),
       ),
     );
 
@@ -97,22 +92,16 @@ class HomeCubit extends Cubit<HomeState> {
     }
   }
 
-  // Initialize all data
   Future<void> initializeHomeData() async {
     _initializeUser();
-    // Always load library
+
     await getHomeLibrary();
 
-    // Only load user-specific data if not guest
     if (!isGuest && userId > 0) {
-      await Future.wait([
-        // getHomeCurrentSession(),
-        getHomeClosestSessions(),
-      ]);
+      await Future.wait([getHomeClosestSessions()]);
     }
   }
 
-  // Current Session
   bool getHomeCurrentSessionLoader = false;
   GetHomeCurrentSessionEntity? getHomeCurrentSessionEntity;
   GetHomeCurrentSessionUsecase getHomeCurrentSessionUsecase;
@@ -140,7 +129,6 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  // Home Library
   bool getHomeLibraryLoader = false;
   GetHomeLibraryEntity? getHomeLibraryEntity;
   GetHomeLibraryUsecase getHomeLibraryUsecase;
@@ -164,7 +152,6 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  // Closest Sessions
   bool getHomeClosestSessionsLoader = false;
   GetHomeClosestSessionsEntity? getHomeClosestSessionsEntity;
   GetHomeClosestSessionsUsecase getHomeClosestSessionsUsecase;
@@ -246,12 +233,10 @@ class HomeCubit extends Cubit<HomeState> {
     );
   }
 
-  // Refresh all data
   Future<void> refreshAllData() async {
     await initializeHomeData();
   }
 
-  // Reset cubit state
   void resetState() {
     getHomeCurrentSessionLoader = false;
     getHomeCurrentSessionEntity = null;
@@ -338,7 +323,7 @@ class HomeCubit extends Cubit<HomeState> {
       },
       (r) {
         getGeideaDataEntity = r;
-        // GetStorage().write(key, value)
+
         getGeideaDataLoader = false;
         emit(GetGeideaDataSuccessState());
       },
@@ -360,17 +345,18 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         changeSessionStatusToStartedLoader = false;
         emit(ChangeSessionStatusToStartedErrorState(failure.message));
       },
-          (data) {
+      (data) {
         changeSessionStatusToStartedLoader = false;
         changeSessionStatusToStartedEntity = data;
         emit(ChangeSessionStatusToStartedSuccessState());
       },
     );
   }
+
   final GetMeetingUrlUseCase getMeetingUrlUseCase;
   bool getMeetingUrlLoader = false;
   GetMeetingUrlEntity? getMeetingUrlEntity;
@@ -387,12 +373,12 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     result.fold(
-          (failure) {
+      (failure) {
         getMeetingUrlLoader = false;
         delightfulToast(message: failure.message, context: context);
         emit(GetMeetingUrlErrorState(failure.message));
       },
-          (data) {
+      (data) {
         getMeetingUrlLoader = false;
         getMeetingUrlEntity = data;
         emit(GetMeetingUrlSuccessState());

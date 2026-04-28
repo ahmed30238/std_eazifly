@@ -31,7 +31,6 @@ class LectureLink extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          // زرار دخول المحاضرة
           CustomElevatedButton(
             text: "دخول",
             onPressed: isFinished ? null : onLinkTap,
@@ -46,7 +45,6 @@ class LectureLink extends StatelessWidget {
 
           8.pw,
 
-          // زرار إلغاء المحاضرة
           CustomMaterialButton(
             text: "الغاء المحاضرة",
             onPressed: () {

@@ -27,7 +27,6 @@ class FixedDatesBody extends StatelessWidget {
           controller: cubit.fixedDateController!,
         ),
         Expanded(
-          // height: 270.h,
           child: TabBarView(
             physics: const NeverScrollableScrollPhysics(),
             controller: cubit.fixedDateController,

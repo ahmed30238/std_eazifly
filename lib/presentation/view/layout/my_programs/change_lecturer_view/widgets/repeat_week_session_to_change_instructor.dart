@@ -94,12 +94,10 @@ class RepeatWeekSessionToChangeInstructor extends StatelessWidget {
                           Expanded(
                             child: GestureDetector(
                               onTap: () {
-                                // إرسال الـ sessionIndex للدالة
                                 cubit.showTimePickerDialog(
                                   context,
                                   sessionIndex,
                                 );
-                                // الدالة ستتنادى تلقائياً من الـ Cubit
                               },
                               child: AbsorbPointer(
                                 child: CustomTextFormField(
@@ -115,7 +113,7 @@ class RepeatWeekSessionToChangeInstructor extends StatelessWidget {
                                       );
                                     }
                                   },
-                                  // عرض الوقت المحدد لهذا الـ session
+
                                   hintText:
                                       sessionIndex < cubit.selectedTimes.length
                                       ? cubit.selectedTimes[sessionIndex]
@@ -147,7 +145,7 @@ class RepeatWeekSessionToChangeInstructor extends StatelessWidget {
             ),
           ),
           16.ph,
-          // 32.ph,
+
           CustomElevatedButton(
             radius: 16.r,
             width: 343.w,

@@ -8,14 +8,13 @@ class TimlineItem extends StatelessWidget {
   final double? lineXY;
   final double? indicatorXY;
   final EdgeInsets? padding;
-  // final int index;
 
   const TimlineItem({
     super.key,
     this.isFirst = false,
     this.indicator,
     this.isLast = false,
-    // required this.index,
+
     required this.child,
     this.lineXY,
     this.indicatorXY,

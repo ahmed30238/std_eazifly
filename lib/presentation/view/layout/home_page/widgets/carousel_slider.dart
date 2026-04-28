@@ -10,13 +10,7 @@ class HomeCarousel extends StatelessWidget {
     var cubit = HomeCubit.get(context);
     return CarouselSlider(
       carouselController: cubit.carouselSliderController,
-      items: List.generate(
-        4,
-        (index) => AvatarImage(
-          radius: 16.r,
-          // image: Assets.imagesPersona,
-        ),
-      ),
+      items: List.generate(4, (index) => AvatarImage(radius: 16.r)),
       options: CarouselOptions(
         aspectRatio: 1,
         enlargeFactor: .8,
@@ -30,8 +24,6 @@ class HomeCarousel extends StatelessWidget {
         onPageChanged: (index, reason) {},
         onScrolled: (value) {},
         viewportFraction: .95,
-        // autoPlay: true,
-        // padEnds: true,
       ),
     );
   }

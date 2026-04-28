@@ -21,11 +21,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-  // after update google play json key
-  // delete released version +3
-  // update ci/cd + google play json key..
-  // app id correction
-  // give permission
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +29,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => AppLanguageCubit()..getAppLang()),
         BlocProvider(create: (context) => LayoutCubit()),
         BlocProvider.value(value: sl<ProgramsUnderReviewCubit>()),
-        // BlocProvider.value(value: sl<SimpleAudioCubit>()),
+
         BlocProvider.value(value: sl<MyProgramsCubit>()),
         BlocProvider.value(value: sl<HomeCubit>()),
         BlocProvider.value(value: sl<ChatsCubit>()),

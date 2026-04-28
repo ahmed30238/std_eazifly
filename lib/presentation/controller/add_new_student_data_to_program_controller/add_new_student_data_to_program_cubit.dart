@@ -14,7 +14,6 @@ class AddNewStudentDataToProgramCubit
   static AddNewStudentDataToProgramCubit get(context) =>
       BlocProvider.of(context);
 
-  // double linearIndicatorPercent = .2; // between 0 and 1
   int screenIndex = 0;
   int selectedLecturerIndex = 0;
 
@@ -63,8 +62,6 @@ class AddNewStudentDataToProgramCubit
 
   decrementScreenIndex(BuildContext context) {
     if (screenIndex > 0) {
-      // linearIndicatorPercent -= .2;
-
       screenIndex--;
     } else {
       back(context);
@@ -73,20 +70,10 @@ class AddNewStudentDataToProgramCubit
   }
 
   incrementScreenIndex() {
-    // linearIndicatorPercent += .2;
-
     screenIndex++;
     emit(IncrementScreenIndexState());
   }
 
-  // List<Widget> bodies = [
-  // const RegistrationTypeBody(
-  //   isRegisteringMySelf: false,
-  // ),
-  // const StudentDataBody(),
-  // const ProperScheduleBody(),
-  // const ChooseTeacherBody(),
-  // ]; //! NOT used anymore
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
   TextEditingController ageController = TextEditingController();
@@ -129,7 +116,6 @@ class AddNewStudentDataToProgramCubit
     firstNameController.dispose();
   }
 
-  // TextEditingController ageController = TextEditingController();
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   File? profileImage;
   bool isPicking = false;
@@ -160,7 +146,6 @@ class AddNewStudentDataToProgramCubit
       return;
     }
 
-    // التحقق من وجود orderId عندما يكون isAssignToProgram = true
     if (isAssignToProgram == true && orderId == null) {
       delightfulToast(message: "يجب توفير معرف الطلب", context: context);
       return;
@@ -171,7 +156,7 @@ class AddNewStudentDataToProgramCubit
 
     try {
       String? imagePath;
-      // إذا كان في صورة جديدة
+
       if (profileImage != null) {
         final File file = profileImage!;
 
@@ -190,7 +175,7 @@ class AddNewStudentDataToProgramCubit
             email: emailController.text,
             phone: phoneController.text,
             image: imagePath,
-            // أرسل المسار كـ String
+
             firstName: firstNameController.text,
             gender: genderIndex == 0 ? "male" : "female",
             lastName: lastNameController.text,
@@ -240,7 +225,6 @@ class AddNewStudentDataToProgramCubit
   reset() {
     screenIndex = 0;
     controller?.dispose();
-    // linearIndicatorPercent = .2;
   }
 
   @override

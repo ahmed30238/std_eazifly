@@ -23,7 +23,6 @@ class LoginCubit extends Cubit<LoginState> {
 
   final LoginUseCase loginUsecase;
 
-  // Controllers
   final TextEditingController loginController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
@@ -72,8 +71,6 @@ class LoginCubit extends Cubit<LoginState> {
         return "رقم الهاتف / الإيميل / اسم المستخدم";
     }
   }
-
-  //! ##################### Login ##########################
 
   Future<void> tryToLogin(BuildContext context) async {
     if (loginLoader) return;

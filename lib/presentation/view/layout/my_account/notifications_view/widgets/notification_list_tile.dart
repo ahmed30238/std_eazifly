@@ -62,16 +62,6 @@ class CustomNotificationListTile extends StatelessWidget {
               ),
 
               isTurned ? widget ?? 0.ph : 0.ph,
-              //     ? SizedBox(
-              //       // width: 400.w,
-              //       child: Row(
-              //           children: List.generate(
-              //             3,
-              //             (index) => const Expanded(child: WhatsAppContainer()),
-              //           ),
-              //         ),
-              //     )
-              //     : 0.ph,
             ],
           ),
           const Spacer(),
@@ -81,25 +71,6 @@ class CustomNotificationListTile extends StatelessWidget {
               8.pw,
               iconWidget ??
                   CupertinoSwitch(value: isTurned, onChanged: onChanged),
-              // AdvancedSwitch(
-              //   key: const Key("ar"),
-              //   activeColor: MainColors.greenTeal,
-              //   inactiveColor: MainColors.formFieldGrayBorderColor,
-              //   width: 40.w,
-              //   height: 22.w,
-              //   controller: NotificationCubit.get(context).controller00,
-              //   thumb: ValueListenableBuilder<bool>(
-              //     valueListenable:
-              //         NotificationCubit.get(context).controller00,
-              //     builder: (_, value, __) {
-              //       return Icon(
-              //         value ? Icons.circle : Icons.circle,
-              //         size: 20.r,
-              //         color: MainColors.white,
-              //       );
-              //     },
-              //   ),
-              // ),
             ],
           ),
         ],

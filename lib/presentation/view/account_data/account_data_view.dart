@@ -34,7 +34,7 @@ class _AccountDataState extends State<AccountData> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         context,
-        // onLeadinTap: () => Navigator.pop(context),
+
         mainTitle: lang.accountData,
         leadingText: lang.settings,
         isCenterTitle: true,
@@ -96,7 +96,6 @@ class _AccountDataState extends State<AccountData> {
                   controller: TextEditingController(
                     text: loginData?.phone ?? "No Address",
                   ),
-                  // formfieldEnText: "loginData?.address",
                 ),
                 16.ph,
                 TitledFormFieldItem(

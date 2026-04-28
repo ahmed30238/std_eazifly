@@ -1,7 +1,6 @@
 import 'package:eazifly_student/data/models/order_and_subscribe/add_note_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-// ENTITY: AddNoteEntity
 class AddNoteEntity {
   @JsonKey(name: "data")
   AddNoteDataModel? data;
@@ -15,7 +14,6 @@ class AddNoteEntity {
   AddNoteEntity({this.data, this.status, this.message});
 }
 
-// ENTITY: DataEntity
 class AddNoteDataEntity {
   @JsonKey(name: "id")
   int? id;
@@ -64,7 +62,6 @@ class AddNoteDataEntity {
   });
 }
 
-// ENTITY: OrderDetailEntity
 class AddNoteOrderDetailEntity {
   @JsonKey(name: "id")
   int? id;
@@ -113,7 +110,6 @@ class AddNoteOrderDetailEntity {
   });
 }
 
-// ENTITY: OrderNoteEntity
 class AddNoteOrderNoteEntity {
   @JsonKey(name: "id")
   int? id;
@@ -141,7 +137,6 @@ class AddNoteOrderNoteEntity {
   });
 }
 
-// ENTITY: MakerEntity
 class AddNoteMakerEntity {
   @JsonKey(name: "name")
   String? name;
@@ -151,7 +146,6 @@ class AddNoteMakerEntity {
   AddNoteMakerEntity({this.name, this.image});
 }
 
-// ENTITY: StatusEntity
 class AddNoteStatusEntity {
   @JsonKey(name: "label")
   String? label;
@@ -161,7 +155,6 @@ class AddNoteStatusEntity {
   AddNoteStatusEntity({this.label, this.color});
 }
 
-// ENTITY: UserEntity
 class AddNoteUserEntity {
   @JsonKey(name: "id")
   String? id;

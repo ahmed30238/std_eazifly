@@ -20,21 +20,20 @@ class GeideaService {
   CheckoutOptions checkoutOptions = CheckoutOptions(
     123.45,
     "EGP",
-    callbackUrl: "https://website.hook/", //Optional
+    callbackUrl: "https://website.hook/",
     returnUrl: "https://returnurl.com",
-    lang: "AR", //Optional
-    // billingAddress: billingAddress, //Optional
-    // shippingAddress: shippingAddress, //Optional
-    customerEmail: "email@noreply.test", //Optional
-    merchantReferenceID: "1234", //Optional
-    paymentIntentId: null, //Optional
-    paymentOperation: "Pay", //Optional
-    showAddress: true, //Optional
-    showEmail: true, //Optional
-    textColor: const Color(0xFFffffff), //Optional
-    cardColor: const Color(0xFFff4d00), //Optional
-    payButtonColor: const Color(0xFFff4d00), //Optional
-    cancelButtonColor: const Color(0xFF878787), //Optional
-    backgroundColor: const Color(0xFF2c2222), //Optional
+    lang: "AR",
+
+    customerEmail: "email@noreply.test",
+    merchantReferenceID: "1234",
+    paymentIntentId: null,
+    paymentOperation: "Pay",
+    showAddress: true,
+    showEmail: true,
+    textColor: const Color(0xFFffffff),
+    cardColor: const Color(0xFFff4d00),
+    payButtonColor: const Color(0xFFff4d00),
+    cancelButtonColor: const Color(0xFF878787),
+    backgroundColor: const Color(0xFF2c2222),
   );
 }

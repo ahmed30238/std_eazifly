@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PersonaListTile extends StatelessWidget {
-  // final dynamic model;
   final TextStyle? subTitleTextStyle;
   final double? subTitleFontSize;
   final double? titleFontSize;
@@ -25,7 +24,7 @@ class PersonaListTile extends StatelessWidget {
     required this.title,
     this.image,
     this.subTitleText,
-    // required this.model,
+
     this.imageContainerHeight,
     this.trailingWidget,
     this.imageContainerWidth,
@@ -48,21 +47,7 @@ class PersonaListTile extends StatelessWidget {
         height: imageContainerHeight ?? 40.h,
         imageUrl: image,
       ),
-      // Container(
-      //   width: i
-      //   height: imageContainerHeight ?? 40.h,
-      //   decoration: BoxDecoration(
-      //     borderRadius: BorderRadius.circular(radius ?? 15.r),
-      //     image: DecorationImage(
-      //       fit: BoxFit.cover,
-      //       image: image == null
-      //           ? const AssetImage(
-      //               Assets.iconsSearchNormal,
-      //             )
-      //           : NetworkImage(image ?? ""),
-      //     ),
-      //   ),
-      // ),
+
       title: Padding(
         padding: EdgeInsets.only(bottom: 4.h),
         child: Text(

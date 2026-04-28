@@ -14,7 +14,6 @@ class UpdateProfileErrorState extends UpdatechildprofileState {
   UpdateProfileErrorState({required this.errorMessage});
 }
 
-// RemoveAssignedStudent States
 class RemoveAssignedStudentLoadingState extends UpdatechildprofileState {}
 
 class RemoveAssignedStudentSuccessState extends UpdatechildprofileState {

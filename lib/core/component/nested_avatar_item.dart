@@ -20,7 +20,6 @@ class PositionedItem extends StatelessWidget {
     return Positioned(
       right: padding,
       child: AvatarImage(
-        // padding: EdgeInsets.zero,
         width: width ?? 24.w,
         height: height ?? 24.h,
         imageUrl: image,

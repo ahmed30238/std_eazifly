@@ -26,7 +26,6 @@ class LecturequizCubit extends Cubit<LecturequizState> {
     emit(ChangeMulipleChoiceIndexState());
   }
 
-  // متغيرات getQuizQuestions
   bool getQuizQuestionsLoader = false;
   GetQuizQuestionsEntity? getQuizQuestionsEntity;
   final GetQuizQuestionsUsecase getQuizQuestionsUsecase;
@@ -61,7 +60,6 @@ class LecturequizCubit extends Cubit<LecturequizState> {
     );
   }
 
-  // متغيرات submitQuiz
   bool submitQuizLoader = false;
   SubmitQuizEntity? submitQuizEntity;
 
@@ -93,8 +91,8 @@ class LecturequizCubit extends Cubit<LecturequizState> {
 
         return QuizAnswer(
           questionId: question?.id ?? -1,
-          answer: answer, // فقط للأسئلة المقالية
-          questionOptionId: questionOptionId, // فقط للأسئلة الاختيارية
+          answer: answer,
+          questionOptionId: questionOptionId,
         );
       },
     );

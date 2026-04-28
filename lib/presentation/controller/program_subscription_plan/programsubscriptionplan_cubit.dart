@@ -32,9 +32,8 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
     required this.createOrderUsecase,
     required this.checkCopounUsecase,
     required this.getPlansWithDetailsUsecase,
-    // required this.getProgramPaymentMethodsUsecase,
+
     required this.getPaymentMethodDetailsUsecase,
-    // required this.getPlanSubscriptionUsecase,
   }) : super(ProgramsubscriptionplanInitial());
 
   static ProgramSubscriptionPlanCubit get(context) => BlocProvider.of(context);
@@ -48,31 +47,6 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
   TabController? controller;
 
   TickerProvider? _vsync;
-
-  // final List<String> subscriptionTypeTabs = [];
-
-  // void initTabBarControllers(TickerProvider vsync) {
-  //   controller = TabController(length: staticMadeTabs.keys.length, vsync: vsync)
-  //     ..addListener(() {
-  //       if (controller!.indexIsChanging) {
-  //         controller!.animateTo(
-  //           controller!.index,
-  //           duration: const Duration(milliseconds: 300),
-  //           curve: Curves.easeIn,
-  //         );
-  //         packageIndex = 0;
-  //         final selectedPeriod = staticMadeTabs.keys
-  //             .toList()[controller!.index];
-  //         int days = int.tryParse(selectedPeriod) ?? -1;
-  //         if (days > 0) {
-  //           getPlansWithDetails(programId: programId, days: days);
-  //         }
-  //
-  //         emit(TypeControllerIndexState());
-  //       }
-  //     });
-  //   // emit(InitTabBarControllerState());
-  // }
 
   @override
   final TextEditingController startDate = TextEditingController();
@@ -153,7 +127,6 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
           }
         });
 
-      // إرسال state للتحديث
       emit(InitTabBarControllerState());
     }
   }
@@ -191,48 +164,6 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
     emit(ChangePlanIdState());
   }
 
-  //! ################### APIS #################
-  // bool getPlanSubscriptionLoader = false;
-  // GetPlanSubscriptionPeriodEntity? getPlanSubscriptionPeriodEntity;
-  // GetPlanSubscriptionPeriodUsecase getPlanSubscriptionUsecase;
-  //
-  // Future<void> getPlanSubscriptionPeriod() async {
-  //   getPlanSubscriptionLoader = true;
-  //   emit(GetPlanSubscriptionLoadingState());
-  //
-  //   final result = await getPlanSubscriptionUsecase.call(
-  //     parameter: NoParameter(),
-  //   );
-  //
-  //   result.fold(
-  //     (failure) {
-  //       getPlanSubscriptionLoader = false;
-  //       log("ERROR: Getting plan subscription failed: ${failure.message}");
-  //       emit(GetPlanSubscriptionErrorState(errorMessage: failure.message));
-  //     },
-  //     (success) {
-  //       getPlanSubscriptionPeriodEntity = success;
-  //       getPlanSubscriptionLoader = false;
-  //
-  //       subscriptionTypeTabs.clear();
-  //       final titles = success.data?.map((e) => e.title ?? "").toList() ?? [];
-  //       subscriptionTypeTabs.addAll(titles);
-  //       log("DEBUG: Subscription tabs: $subscriptionTypeTabs");
-  //       _createTabController();
-  //       if (success.data?.isNotEmpty == true) {
-  //         int days = int.tryParse(success.data?.first.days ?? "0") ?? -1;
-  //         if (days > 0) {
-  //           getplansWithDetails(days: days, programId: programId);
-  //         } else {
-  //           log("ERROR: Invalid days value: ${success.data?.first.days}");
-  //         }
-  //       }
-  //
-  //       emit(GetPlanSubscriptionSuccessState());
-  //     },
-  //   );
-  // }
-
   @override
   int planSubscribeDaysIndex = 0;
 
@@ -257,7 +188,6 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
     programId = value;
   }
 
-  //! #################### API ####################
   @override
   bool getPlansLoader = false;
   @override
@@ -319,14 +249,13 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
         if (controller != null) {
           controller!.dispose();
         }
-        // إعادة إنشاء TabController مع العدد الصحيح
+
         _createTabController();
         fillViewList(staticMadeTabs.keys.first);
 
         getPlansWithDetailsEntity = success;
         getPlansWithDetailsLoader = false;
 
-        // Debug API response
         log(
           "DEBUG: API Response - Number of plans: ${success.data?.length ?? 0}",
         );
@@ -338,7 +267,6 @@ class ProgramSubscriptionPlanCubit extends SubscriptionPlanCubit {
             );
           }
 
-          // Auto-select first plan if planId is still -1 and we have valid data
           if (planId == -1) {
             final firstPlan = success.data!.first;
             if (firstPlan.id != null && firstPlan.id! > 0) {

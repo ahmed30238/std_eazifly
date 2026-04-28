@@ -58,7 +58,6 @@ class _GeneralCompletePaymentProcessViewState
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Handle different states
               if (cubit.getProgramPaymentMethodLoader) {
                 return const PaymentMethodsLoader();
               }
@@ -67,7 +66,6 @@ class _GeneralCompletePaymentProcessViewState
                 return Center(child: Text('Error: ${state.errorMessage}'));
               }
 
-              // Success state
               var paymentMethodsList =
                   cubit.getProgramPaymentMethodsEntity?.data;
 

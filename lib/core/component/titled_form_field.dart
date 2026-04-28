@@ -85,7 +85,6 @@ class TitledFormFieldItem extends StatelessWidget {
         ),
         verticalSpace ?? 8.ph,
         SizedBox(
-          // height: formFieldheight ?? 44.h,
           child: CustomTextFormField(
             absorbing: absorbing,
             isSecured: isPassword,

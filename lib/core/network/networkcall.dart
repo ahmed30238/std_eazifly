@@ -26,8 +26,6 @@ class NetworkCall {
 
   factory NetworkCall() => _instance;
 
-  // log const logDio log
-
   Future<Response?> get({
     required String path,
     Map<String, dynamic>? headers,
@@ -50,7 +48,6 @@ class NetworkCall {
                   HttpHeaders.authorizationHeader: 'Bearer $tokenFromMemory',
                 },
 
-                // HttpHeaders.authorizationHeader: tokenFromMemory,
                 HttpHeaders.acceptHeader: 'application/json',
                 HttpHeaders.contentTypeHeader: 'application/json',
                 HttpHeaders.acceptLanguageHeader:
@@ -210,14 +207,11 @@ class NetworkCall {
   Future<Response?> handleResponse({required Response response}) async {
     log("${response.data}");
 
-    // التحقق من الـ HTTP status code الأساسي
     if (response.statusCode == 200) {
-      // التحقق من الـ status اللي جوا الـ response body
       if (response.data is Map<String, dynamic>) {
         final responseData = response.data as Map<String, dynamic>;
         final innerStatus = responseData['status'];
 
-        // لو الـ status جوا الـ response هو 401، يبقى المستخدم مش مصرح له
         if (innerStatus == 401) {
           log('Unauthenticated user detected from response body');
           await TokenUtil.clearToken();
@@ -225,13 +219,12 @@ class NetworkCall {
             RoutePaths.loginPath,
             (route) => false,
           );
-          return response; // أو ممكن ترجع null حسب احتياجك
+          return response;
         }
       }
 
       return response;
     } else if (response.statusCode == 401) {
-      // التعامل مع الـ HTTP 401 العادي
       await TokenUtil.clearToken();
       navKey.currentState?.pushNamedAndRemoveUntil(
         RoutePaths.loginPath,

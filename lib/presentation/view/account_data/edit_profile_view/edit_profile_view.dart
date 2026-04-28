@@ -102,7 +102,7 @@ class _EditProfileState extends State<EditProfile> {
                     validator: customValidation,
                     formfieldHintText: "",
                     controller: cubit.lastNameController,
-                    // formfieldEnText: loginData.nameEn,
+
                     iconWidget: 12.ph,
                   ),
                   16.ph,
@@ -111,7 +111,7 @@ class _EditProfileState extends State<EditProfile> {
                     controller: cubit.phoneController,
                     validator: customValidation,
                     formfieldHintText: "",
-                    // formfieldEnText: "${loginData.phone}",
+
                     iconWidget: 0.ph,
                   ),
                   16.ph,
@@ -120,7 +120,7 @@ class _EditProfileState extends State<EditProfile> {
                     controller: cubit.whatsAppController,
                     validator: customValidation,
                     formfieldHintText: "",
-                    // formfieldEnText: "${loginData.phone}",
+
                     iconWidget: 0.ph,
                   ),
                   16.ph,
@@ -129,7 +129,7 @@ class _EditProfileState extends State<EditProfile> {
                     formfieldHintText: "",
                     controller: cubit.ageController,
                     validator: customValidation,
-                    // formfieldEnText: "${loginData.phone}",
+
                     iconWidget: 0.ph,
                   ),
                   16.ph,
@@ -149,9 +149,7 @@ class _EditProfileState extends State<EditProfile> {
                     iconWidget: 0.ph,
                   ),
                   16.ph,
-                  // في EditProfile Widget - تعديل جزء الـ Gender Dropdown
 
-                  // استبدل هذا الجزء في build method:
                   Text(
                     "النوع",
                     style: MainTextStyle.boldTextStyle(

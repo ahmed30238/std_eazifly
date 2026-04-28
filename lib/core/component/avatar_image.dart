@@ -29,7 +29,7 @@ class AvatarImage extends StatelessWidget {
     this.borderWidth = 0,
     this.borderColor = Colors.transparent,
     this.child,
-    this.fallbackAssetPath = Assets.imagesPngPersona, // تأكد من وجودها
+    this.fallbackAssetPath = Assets.imagesPngPersona,
   });
 
   bool _isSvgImage(String path) {
@@ -44,7 +44,6 @@ class AvatarImage extends StatelessWidget {
   }
 
   Widget _buildImage() {
-    // إعطاء الأولوية للملف المحلي إذا كان متاحاً
     if (imageFile != null) {
       if (_isSvgImage(imageFile!.path)) {
         return SvgPicture.file(imageFile!, fit: BoxFit.cover);
@@ -61,7 +60,6 @@ class AvatarImage extends StatelessWidget {
         imageUrl ??
         "https://hossam.mallahsoft.com/storage/client/instructor/1742280038.png";
 
-    // Check if it's an asset path
     if (url.startsWith('assets/') || url.startsWith('asset/')) {
       if (_isSvgImage(url)) {
         return SvgPicture.asset(url, fit: BoxFit.cover);
@@ -70,7 +68,6 @@ class AvatarImage extends StatelessWidget {
       }
     }
 
-    // Check if it's a local file path
     if (_isFilePath(url)) {
       final file = File(url);
       if (_isSvgImage(url)) {
@@ -84,7 +81,6 @@ class AvatarImage extends StatelessWidget {
       }
     }
 
-    // Handle network images
     if (_isSvgImage(url)) {
       return SvgPicture.network(
         url,

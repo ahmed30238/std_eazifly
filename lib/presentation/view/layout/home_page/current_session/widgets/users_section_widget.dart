@@ -1,4 +1,3 @@
-// users_section_widget.dart
 import 'package:eazifly_student/core/component/nested_avatar_container.dart';
 import 'package:eazifly_student/core/extensions/widgets_extensions.dart';
 import 'package:eazifly_student/core/theme/colors/main_colors.dart';
@@ -45,10 +44,7 @@ class UsersSectionWidget extends StatelessWidget {
         users?.first.userName ?? "",
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
-        style: MainTextStyle.boldTextStyle(
-          fontSize: 10,
-          // plusJakartaSans: true,
-        ),
+        style: MainTextStyle.boldTextStyle(fontSize: 10),
       ).center(),
     );
   }

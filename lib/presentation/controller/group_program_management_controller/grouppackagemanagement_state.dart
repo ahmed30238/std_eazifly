@@ -20,7 +20,6 @@ class GetMyChildrenErrorState extends GroupPackageManagementState {
 
 class GetMyChildrenSuccessState extends GroupPackageManagementState {}
 
-// GetMyOrders States
 class GetMyOrdersLoadingState extends GroupPackageManagementState {}
 
 class GetMyOrdersSuccessState extends GroupPackageManagementState {
@@ -33,7 +32,6 @@ class GetMyOrdersErrorState extends GroupPackageManagementState {
   GetMyOrdersErrorState(this.message);
 }
 
-// AddWeeklyAppointments States
 class AddWeeklyAppointmentsLoadingState extends GroupPackageManagementState {}
 
 class AddWeeklyAppointmentsSuccessState extends GroupPackageManagementState {}
@@ -44,7 +42,6 @@ class AddWeeklyAppointmentsErrorState extends GroupPackageManagementState {
   AddWeeklyAppointmentsErrorState(this.message);
 }
 
-// CreateMeetingSessions States
 class CreateMeetingSessionsLoadingState extends GroupPackageManagementState {}
 
 class CreateMeetingSessionsSuccessState extends GroupPackageManagementState {}
@@ -57,7 +54,6 @@ class CreateMeetingSessionsErrorState extends GroupPackageManagementState {
   CreateMeetingSessionsErrorState(this.message);
 }
 
-// GetInstructors States
 class GetInstructorsLoadingState extends GroupPackageManagementState {}
 
 class GetInstructorsSuccessState extends GroupPackageManagementState {}
@@ -115,6 +111,7 @@ class ChangeIsDoneAddedState extends GroupPackageManagementState {}
 class GetProgramGroupsLoaderState extends GroupPackageManagementState {}
 
 class FilterProgramGroupsState extends GroupPackageManagementState {}
+
 class ChangeSelectedGroupIndexState extends GroupPackageManagementState {}
 
 class ChangeFilteringProgramGroupsDayState

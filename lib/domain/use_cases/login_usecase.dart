@@ -25,7 +25,7 @@ class LoginUseCase extends BaseUsecase<LoginEntity, LoginParameter> {
     if (credential == null) {
       return const Left(
         Failure(message: 'يجب إدخال رقم الهاتف أو الإيميل أو اسم المستخدم'),
-      ); //
+      );
     }
 
     final requestModel = LoginToJson(

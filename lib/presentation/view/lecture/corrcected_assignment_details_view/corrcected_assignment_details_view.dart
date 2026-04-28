@@ -45,12 +45,10 @@ class _CorrcectedAssignmentDetailsViewState
               final cubit = LectureCubit.get(context);
               final assignment = cubit.getAssignmentDetailsEntity?.data;
 
-              // حالة التحميل
               if (cubit.getAssignmentDetailsLoader) {
                 return const Center(child: CircularProgressIndicator());
               }
 
-              // حالة الخطأ
               if (state is GetAssignmentDetailsErrorState) {
                 return Center(
                   child: Text(
@@ -63,7 +61,6 @@ class _CorrcectedAssignmentDetailsViewState
                 );
               }
 
-              // حالة عدم وجود بيانات
               if (assignment == null) {
                 return Center(
                   child: Text(
@@ -73,7 +70,6 @@ class _CorrcectedAssignmentDetailsViewState
                 );
               }
 
-              // حساب النتيجة
               final mark = int.tryParse(assignment.mark ?? "0") ?? 0;
               final isCorrected = assignment.status == "corrected";
               final isPassed = isCorrected && mark >= 5;
@@ -95,7 +91,6 @@ class _CorrcectedAssignmentDetailsViewState
                   "حالة الإمتحان",
                 ],
                 downSideWidgets: [
-                  // تاريخ التسليم
                   Text(
                     assignment.createdAt?.toString().substring(0, 10) ?? "-",
                     style: MainTextStyle.boldTextStyle(
@@ -104,7 +99,6 @@ class _CorrcectedAssignmentDetailsViewState
                     ),
                   ),
 
-                  // درجة الاختبار
                   Text(
                     '${assignment.mark ?? "0"} / 10',
                     style: MainTextStyle.boldTextStyle(
@@ -113,7 +107,6 @@ class _CorrcectedAssignmentDetailsViewState
                     ),
                   ),
 
-                  // حالة الاختبار
                   Container(
                     width: 120.w,
                     height: 26.h,
@@ -141,19 +134,12 @@ class _CorrcectedAssignmentDetailsViewState
               var assignment = cubit.getAssignmentDetailsEntity?.data;
 
               return QuestionAndSolutionContainer(
-                isCorrected:
-                    assignment?.status ==
-                    "corrected", // أو false إذا لم يتم التصحيح
+                isCorrected: assignment?.status == "corrected",
                 title: assignment?.title ?? "",
                 answerText: assignment?.text ?? "",
                 teacherFeedback: "إجابة صحيحة، جيد جداً",
-                studentAttachments: [
-                  // assignment?.userVoiceNote ?? "",
-                  assignment?.file ?? "",
-                ],
-                // teacherAttachments: [
-                //   "https://example.com/teacher_feedback.pdf"
-                // ],
+                studentAttachments: [assignment?.file ?? ""],
+
                 studentVoiceNote: assignment?.userVoiceNote,
                 teacherVoiceNote: assignment?.instructorVoiceNote,
                 studentVoiceDuration: 30.0,

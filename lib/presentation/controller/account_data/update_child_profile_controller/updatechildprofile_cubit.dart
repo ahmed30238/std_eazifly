@@ -65,7 +65,6 @@ class UpdatechildprofileCubit extends Cubit<UpdatechildprofileState> {
     try {
       String? imagePath;
 
-      // إذا كان في صورة جديدة
       if (profileImage != null) {
         final File file = profileImage!;
 
@@ -124,26 +123,20 @@ class UpdatechildprofileCubit extends Cubit<UpdatechildprofileState> {
     }
   }
 
-  // دالة لتحديث بيانات الطالب في الكاش
   void _updateChildInCache(int userId, UpdateProfileEntity updatedData) {
     try {
-      // جلب البيانات الحالية من الكاش
       final storage = GetStorage();
       final cachedLoginData = storage.read(StorageEnum.loginModel.name);
 
       if (cachedLoginData != null) {
-        // تحويل البيانات من String لـ Map
         Map<String, dynamic> loginDataMap = jsonDecode(cachedLoginData);
 
-        // التأكد من وجود childrens array
         if (loginDataMap['childrens'] != null &&
             loginDataMap['childrens'] is List) {
           List<dynamic> children = loginDataMap['childrens'];
 
-          // البحث عن الطالب المطلوب تحديثه
           for (int i = 0; i < children.length; i++) {
             if (children[i]['id'] == userId) {
-              // تحديث بيانات الطالب
               children[i]['first_name'] = firstNameController.text;
               children[i]['last_name'] = lastNameController.text;
               children[i]['user_name'] = userNameController.text;
@@ -171,12 +164,10 @@ class UpdatechildprofileCubit extends Cubit<UpdatechildprofileState> {
     }
   }
 
-  // Variables
   bool removeAssignedStudentLoader = false;
   RemoveAssignedStudentEntity? removeAssignedStudentEntity;
   RemoveAssignedStudentUsecase removeAssignedStudentUsecase;
 
-  // Method
   Future<void> removeAssignedStudent({
     required int programId,
     required int userId,

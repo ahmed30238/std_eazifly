@@ -7,24 +7,12 @@ class StoreFavouriteListBottomSheet extends StatelessWidget {
 
   const StoreFavouriteListBottomSheet({super.key, required this.cubit});
 
-  // StreamSubscription? cubitSubscription;
   void onTapInsideBottomSheet(context) {
     if (cubit.formKey.currentState?.validate() == false) {
       return;
     }
-    // 1. إغلاق البوتوم شيت الحالية
+
     Navigator.pop(context);
-
-    // // 2. إظهار شيت اللودينغ
-    // showModalSheet(
-    //   context,
-    //   maxHeight: 120.h,
-    //   minHeight: 110.h,
-    //   widget: const Center(child: CircularProgressIndicator.adaptive()),
-    //   isDismissed: false,
-    // );
-
-    // 3. طلب الداتا
 
     showModalSheet(
       context,
@@ -34,10 +22,8 @@ class StoreFavouriteListBottomSheet extends StatelessWidget {
       widget: BlocProvider.value(
         value: cubit,
         child: const AllItemsBottomSheet(),
-      ), // عرض البيانات
+      ),
     );
-
-    // 4. الاستماع للتغيرات
   }
 
   @override

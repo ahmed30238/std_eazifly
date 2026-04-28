@@ -61,12 +61,10 @@ class SplashScreenState extends State<SplashScreen>
   @override
   void didChangeDependencies() {
     if (init) {
-      // Future.delayed(const Duration(milliseconds: 200), () {
       var notificationCubit = context.read<HomeNotificationCubit>();
       var chatCubit = context.read<ChatsCubit>();
       NotificationService.instance.setCubit(notificationCubit);
       NotificationService.instance.setChatsCubit(chatCubit);
-      // });
     }
     init = false;
     super.didChangeDependencies();
@@ -86,10 +84,7 @@ class SplashScreenState extends State<SplashScreen>
               SizedBox(height: 20.h),
               Text(
                 'هدى للناس',
-                style: MainTextStyle.boldTextStyle(
-                  fontSize: 24,
-                  // plusJakartaSans: true,
-                ),
+                style: MainTextStyle.boldTextStyle(fontSize: 24),
               ),
             ],
           ),

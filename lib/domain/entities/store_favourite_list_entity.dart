@@ -13,24 +13,3 @@ class StoreFavouriteListEntity {
 
   StoreFavouriteListEntity({this.data, this.status, this.message});
 }
-
-// class StoreFavouriteDataEntity {
-//   @JsonKey(name: "id")
-//   int? id;
-
-//   @JsonKey(name: "title")
-//   String? title;
-
-//   @JsonKey(name: "image")
-//   dynamic image;
-
-//   @JsonKey(name: "number_of_items")
-//   int? numberOfItems;
-
-//   StoreFavouriteDataEntity({
-//     this.id,
-//     this.title,
-//     this.image,
-//     this.numberOfItems,
-//   });
-// }

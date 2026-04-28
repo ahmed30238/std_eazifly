@@ -27,36 +27,26 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
   @override
   Widget build(BuildContext context) {
     var cubit = HomeNotificationCubit.get(context);
-    var lang = context.loc!; // إضافة متغير الترجمة
+    var lang = context.loc!;
 
     return Scaffold(
       appBar: CustomAppBar(
         context,
         isCenterTitle: true,
-        mainTitle: lang.notifications, // استخدام النص من الترجمة
-        leadingText: lang.back, // استخدام النص من الترجمة
-        // onLeadinTap: () => back(context),
+        mainTitle: lang.notifications,
+        leadingText: lang.back,
       ),
       body: BlocBuilder(
         bloc: cubit,
         builder: (context, state) {
           if (cubit.getNotificationsLoader) {
-            // Show full screen loader for initial load
             return const NotificationShimmerList();
           }
 
           if (state is NotificationError && cubit.notifications.isEmpty) {
-            // Show error UI when there's an error and no notifications
-            return ErrorWidget(
-              // ignore: unnecessary_type_check
-              'Unknown error',
-              // onRetry: () => cubit.fetchNotifications(
-              //   isInitial: true,
-              // ),
-            );
+            return ErrorWidget('Unknown error');
           }
 
-          // Handle empty state
           if (cubit.notifications.isEmpty) {
             return _buildEmptyState(lang);
           }
@@ -67,14 +57,13 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
             physics: const BouncingScrollPhysics(),
             itemBuilder: (context, index) {
               if (index >= cubit.notifications.length) {
-                // Show loader at the bottom when loading more
                 if (state is NotificationLoadingMore) {
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 16.h),
                     child: const Center(child: CircularProgressIndicator()),
                   );
                 } else {
-                  return const SizedBox.shrink(); // Hide when not loading
+                  return const SizedBox.shrink();
                 }
               }
 
@@ -109,7 +98,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
           ),
           SizedBox(height: 20.h),
           Text(
-            lang.noNotifications, // استخدام النص من الترجمة
+            lang.noNotifications,
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.bold,
@@ -118,7 +107,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
           ),
           SizedBox(height: 8.h),
           Text(
-            lang.noNotificationsFound, // استخدام النص من الترجمة
+            lang.noNotificationsFound,
             style: TextStyle(fontSize: 14.sp, color: Colors.grey[500]),
             textAlign: TextAlign.center,
           ),
@@ -135,10 +124,7 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
                 borderRadius: BorderRadius.circular(8.r),
               ),
             ),
-            child: Text(
-              lang.refresh, // استخدام النص من الترجمة
-              style: TextStyle(fontSize: 16.sp),
-            ),
+            child: Text(lang.refresh, style: TextStyle(fontSize: 16.sp)),
           ),
         ],
       ),
@@ -147,8 +133,6 @@ class _HomeNotificationViewState extends State<HomeNotificationView> {
 }
 
 String formatDateTime(DateTime dateTime) {
-  final dateFormat = DateFormat(
-    'yyyy/MM/dd hh:mm a',
-  ); // مثال: 2025/05/25 03:45 PM
+  final dateFormat = DateFormat('yyyy/MM/dd hh:mm a');
   return dateFormat.format(dateTime);
 }

@@ -20,7 +20,6 @@ class PrivacyPolicyAndUsageView extends StatelessWidget {
         mainTitle: lang.aboutApp,
         leadingText: lang.myAccount,
         isCenterTitle: true,
-        // onLeadinTap: () => back(context),
       ),
       body: Column(
         children: [

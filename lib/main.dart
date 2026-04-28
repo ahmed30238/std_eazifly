@@ -10,11 +10,11 @@ import 'package:flutter/services.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:quick_log/quick_log.dart';
 import 'package:requests_inspector/requests_inspector.dart';
-// everything related to subscripe with group program are deleted in the previous commit, so there is no need to import it here
+
 void main() async {
   Logger logger = const Logger("Main Logger");
   WidgetsFlutterBinding.ensureInitialized();
-  // Logger logger = const Logger("Main Logger");
+
   await ServiceLocator().init();
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   logger.debug(
@@ -23,9 +23,7 @@ void main() async {
   await GetStorage.init();
   await TokenUtil.loadTokenToMemory();
   await NotificationService.instance.initialize();
-  // logger.debug(
-  //   "this is FCMToken ${await NotificationService.instance.getFcmToken()}",
-  // );
+
   logger.debug(
     "this is storaged FCMToken ${await GetStorage().read(StorageEnum.fcmToken.name)}",
   );
@@ -33,7 +31,7 @@ void main() async {
     "this is storaged token ${await GetStorage().read(TokenEnum.token.name)}",
   );
   NotificationService.instance.setupFlutterNotifications();
-  // Global crash reporting
+
   FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
   PlatformDispatcher.instance.onError = (error, stack) {
     FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);

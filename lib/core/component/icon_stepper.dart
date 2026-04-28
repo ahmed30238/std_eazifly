@@ -29,7 +29,6 @@ class StepProgressView extends StatelessWidget {
     List<Widget> iconViews() {
       List<Widget> list = <Widget>[];
       _icons.asMap().forEach((i, icon) {
-        //colors according to state
         var circleColor = (i == 0 || curStep > i + 1)
             ? _activeColor
             : _inactiveColor;
@@ -61,7 +60,6 @@ class StepProgressView extends StatelessWidget {
           );
         }
         list.add(
-          //dot with icon view
           Container(
             width: 32.0.w,
             height: 32.0.h,
@@ -69,11 +67,6 @@ class StepProgressView extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: circleColor,
-              // borderRadius: 25.cr,
-              // border: Border.all(
-              //   color: _activeColor,
-              //   width: 2.0.w,
-              // ),
             ),
             child: SvgPicture.asset(
               fit: BoxFit.scaleDown,
@@ -84,7 +77,7 @@ class StepProgressView extends StatelessWidget {
             ),
           ),
         );
-        //  if (i != _icons.length - 1) {
+
         list.add(
           Expanded(
             child: Container(
@@ -101,9 +94,6 @@ class StepProgressView extends StatelessWidget {
             ),
           ),
         );
-        // }
-
-        //line between icons
       });
 
       return list;
@@ -129,11 +119,6 @@ class StepProgressView extends StatelessWidget {
     }
 
     return SizedBox(
-      // padding: EdgeInsets.only(
-      //   top: 32.0.h,
-      //   left: 24.0.w,
-      //   right: 24.0.w,
-      // ),
       width: _width,
       child: Column(
         children: [

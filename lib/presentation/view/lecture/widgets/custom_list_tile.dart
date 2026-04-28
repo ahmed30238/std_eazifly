@@ -104,7 +104,7 @@ class CustomListTile extends StatelessWidget {
                 ],
               ),
             ),
-            // const Spacer(),
+
             trailing ??
                 Text(
                   trailingText ?? "",

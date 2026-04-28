@@ -117,7 +117,6 @@ class SpecifyAllSessionsDates extends StatelessWidget {
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                // التأكد من وجود controller قبل استدعاء الدالة
                                 if (sessionIndex <
                                     cubit.fromControllers.length) {
                                   cubit.showFromTimePickerDialog(
@@ -131,7 +130,7 @@ class SpecifyAllSessionsDates extends StatelessWidget {
                                 controller:
                                     sessionIndex < cubit.fromControllers.length
                                     ? cubit.fromControllers[sessionIndex]
-                                    : null, // ربط من controller
+                                    : null,
                                 enabled: false,
                                 keyboardType: TextInputType.datetime,
                                 hintText: "اختر وقت البداية",
@@ -156,7 +155,6 @@ class SpecifyAllSessionsDates extends StatelessWidget {
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                // التأكد من وجود controller قبل استدعاء الدالة
                                 if (sessionIndex < cubit.toControllers.length) {
                                   cubit.showToTimePickerDialog(
                                     context,
@@ -169,7 +167,7 @@ class SpecifyAllSessionsDates extends StatelessWidget {
                                 controller:
                                     sessionIndex < cubit.toControllers.length
                                     ? cubit.toControllers[sessionIndex]
-                                    : null, // ربط إلى controller
+                                    : null,
                                 enabled: false,
                                 keyboardType: TextInputType.datetime,
                                 hintText: "اختر وقت النهاية",
@@ -198,17 +196,15 @@ class SpecifyAllSessionsDates extends StatelessWidget {
                 style: MainTextStyle.boldTextStyle(fontSize: 12),
               ),
               8.ph,
-              //! Instrcutors
+
               BlocBuilder(
                 bloc: cubit,
                 builder: (context, state) {
-                  // Handle loading state
                   if (cubit.getInstructorsLoader ||
                       cubit.getInstructorsEntity == null) {
                     return SizedBox(height: 48.h, child: buildShimmerLoader());
                   }
 
-                  // Handle error state (optional)
                   if (state is GetInstructorsErrorState) {
                     return SizedBox(
                       height: 48.h,
@@ -221,10 +217,8 @@ class SpecifyAllSessionsDates extends StatelessWidget {
                     );
                   }
 
-                  // Handle success state with data
                   var instructors = cubit.getInstructorsEntity?.data;
 
-                  // Handle empty data
                   if (instructors == null || instructors.isEmpty) {
                     return SizedBox(
                       height: 48.h,
@@ -258,24 +252,6 @@ class SpecifyAllSessionsDates extends StatelessWidget {
                   );
                 },
               ),
-              // BlocBuilder(
-              //   bloc: cubit,
-              //   builder: (context, state) => CustomElevatedButton(
-              //     text: cubit.stepperIndex == 1 ? lang.next : "بدء البرامج",
-              //     color: MainColors.blueTextColor,
-              //     height: 48.h,
-              //     width: 343.w,
-              //     radius: 16.r,
-              //     onPressed: cubit.stepperIndex == 1
-              //         ? () {
-              //             cubit.incrementStepperIndex(context);
-              //             cubit.fillAddedChildrenData();
-              //           }
-              //         : () {
-              //             cubit.createMeetingSessions();
-              //           },
-              //   ),
-              // ),
             ],
           ],
         );

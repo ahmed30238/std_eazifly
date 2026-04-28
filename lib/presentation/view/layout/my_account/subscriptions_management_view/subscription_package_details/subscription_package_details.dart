@@ -176,7 +176,6 @@ class _SubscriptionPackageDetailsState
               context: context,
             );
           }
-
         },
       ),
     );

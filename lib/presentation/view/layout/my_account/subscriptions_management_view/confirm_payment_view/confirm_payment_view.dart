@@ -53,11 +53,11 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
-        // crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
           Container(
             padding: EdgeInsets.all(12.r),
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
+
             width: double.infinity,
             height: 402.h,
             decoration: BoxDecoration(
@@ -348,7 +348,7 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
           16.ph,
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
+
             height: 166.63.h,
             width: double.infinity,
             decoration: BoxDecoration(
@@ -382,7 +382,7 @@ class _ConfirmPaymentViewState extends State<ConfirmPaymentView> {
                     height: 60.h,
                     width: 60.w,
                   ),
-                ), // todo replace with its icon
+                ),
               ],
             ),
           ),

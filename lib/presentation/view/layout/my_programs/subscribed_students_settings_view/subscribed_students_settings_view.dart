@@ -28,7 +28,6 @@ class _SubscribedStudentsSettingsViewState
     programId = context.read<LectureCubit>().currentProgramId;
     log("$programId");
 
-    // myProgramsCubit.getAssignedChildrenToProgram(programId: programId);
     lectureCubit.showProgramDetails(programId: programId);
     super.initState();
   }
@@ -64,7 +63,7 @@ class _SubscribedStudentsSettingsViewState
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         children: [
           16.ph,
-          // Program Name Container with Loader
+
           BlocBuilder(
             bloc: lectureCubit,
             builder: (context, state) {
@@ -122,7 +121,7 @@ class _SubscribedStudentsSettingsViewState
             },
           ),
           8.ph,
-          // Student Count Container with Loader
+
           SizedBox(
             height: 78.h,
             child: Row(
@@ -208,7 +207,7 @@ class _SubscribedStudentsSettingsViewState
             ),
           ),
           28.ph,
-          // Students List with Loader
+
           BlocBuilder(
             bloc: myProgramsCubit,
             builder: (context, state) {
@@ -258,7 +257,8 @@ class _SubscribedStudentsSettingsViewState
                         InkWell(
                           onTap: () {
                             myProgramsCubit.getAssignedChildrenToProgram(
-                              subscriptionId: myProgramsCubit.mainSubscriptionId,
+                              subscriptionId:
+                                  myProgramsCubit.mainSubscriptionId,
                             );
                           },
                           child: Container(

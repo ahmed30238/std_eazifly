@@ -52,15 +52,12 @@ Future<dynamic> studentMoreBottomSheet(
               log("parent id ${loginData?.parentId}");
 
               log("$userId");
-              // if (isParent) {
+
               Navigator.pushNamed(
                 arguments: {"userId": userId, "fromSettings": true},
                 context,
                 RoutePaths.updateChildProfile,
               );
-              // } else {
-              //   delightfulToast(message: "ليس لديك صلاحيات", context: context);
-              // }
             },
             child: SizedBox(
               height: 45.h,

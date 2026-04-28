@@ -28,7 +28,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final plugin = GeideapayPlugin();
 
-  // late DataModel loginData;
   late bool isGuest;
   late HomeCubit cubit;
 
@@ -37,9 +36,6 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     cubit = context.read<HomeCubit>();
 
-    // Initialize Geidea keys first
-    // _initializeGeideaKeys();
-
     loginData = DataModel.fromJson(
       jsonDecode(GetStorage().read(StorageEnum.loginModel.name)),
     );
@@ -47,51 +43,10 @@ class _HomePageState extends State<HomePage> {
     isGuest = loginData?.isGuest ?? true;
     log("user id is ${loginData?.id}");
 
-    // cubit.getHomeClosestSessions();
-    // cubit.getHomeLibrary();
-
-    // Initialize all data
     WidgetsBinding.instance.addPostFrameCallback((_) {
       cubit.initializeHomeData();
     });
   }
-
-  // دالة منفصلة لتحميل قيم Geidea
-  //   Future<void> _initializeGeideaKeys() async {
-  //     try {
-  //       // احصل على merchant key
-  //       await cubit.getGeideaData(
-  //           key: GetGeideaValues.geideaApiMerchantKey.title);
-  //       if (cubit.getGeideaDataEntity?.data?.key ==
-  //           GetGeideaValues.geideaApiMerchantKey.title) {
-  //         merchantKey = cubit.getGeideaDataEntity?.data?.value ?? "";
-  //       }
-  //
-  //       // احصل على merchant secret
-  //       await cubit.getGeideaData(key: GetGeideaValues.geideaApiSecret.title);
-  //       if (cubit.getGeideaDataEntity?.data?.key ==
-  //           GetGeideaValues.geideaApiSecret.title) {
-  //         merchantSecret = cubit.getGeideaDataEntity?.data?.value ?? "";
-  //       }
-  //
-  //       log("Merchant Key: $merchantKey");
-  //       log("Merchant Secret: $merchantSecret");
-  //
-  //       // Initialize plugin after getting the keys
-  //       plugin.initialize(
-  //         serverEnvironment: ServerEnvironmentModel(
-  //           "title",
-  //           "apiBaseUrl",
-  //           "hppBaseUrl",
-  //         ),
-  //         publicKey: merchantKey,
-  //         apiPassword: merchantSecret,
-  //       );
-  //     } catch (e) {
-  //       log("Error initializing Geidea keys: $e");
-  //       // يمكنك استخدام قيم افتراضية أو إظهار رسالة خطأ
-  //     }
-  //   }
 
   @override
   Widget build(BuildContext context) {
@@ -118,148 +73,11 @@ class _HomePageState extends State<HomePage> {
         },
         child: Column(
           children: [
-            // GestureDetector(
-            //   onTap: () {
-            //     cubit.updateFcmToken(
-            //         fcmToken: GetStorage().read(StorageEnum.fcmToken.name));
-            //   },
-            //   child: Text("data"),
-            // ),
-            // BlocBuilder<AppLanguageCubit, ApplanuageState>(
-            //   builder: (context, state) {
-            //     return GestureDetector(
-            //       child: Text(lang.language),
-            //       onTap: () {
-            //         showDialog(
-            //           context: context,
-            //           builder: (context) =>
-            //               BlocBuilder<AppLanguageCubit, ApplanuageState>(
-            //                 builder: (context, state) {
-            //                   var appLangCubit = context.read<AppLanguageCubit>();
-            //                   if (state is! AppLanguageCurrentState) {
-            //                     return const SizedBox();
-            //                   }
-            //                   return AlertDialog(
-            //                     content: Container(
-            //                       clipBehavior: Clip.antiAliasWithSaveLayer,
-            //                       height: 130.h,
-            //                       width: 150.w,
-            //                       decoration: BoxDecoration(
-            //                         borderRadius: BorderRadius.circular(25),
-            //                       ),
-            //                       child: Column(
-            //                         mainAxisSize: MainAxisSize.min,
-            //                         children: [
-            //                           Expanded(
-            //                             child: InkWell(
-            //                               onTap: () {
-            //                                 appLangCubit.storeLanguage(
-            //                                     languageCode: 'ar');
-            //                                 Navigator.pop(context);
-            //                               },
-            //                               child: IgnorePointer(
-            //                                 child: Row(
-            //                                   children: [
-            //                                     Checkbox(
-            //                                       autofocus: true,
-            //                                       splashRadius: 20,
-            //                                       tristate: true,
-            //                                       shape: const CircleBorder(
-            //                                           side: BorderSide(width: 2)),
-            //                                       value: context.isArabicLanguage,
-            //                                       activeColor: MainColors.primary,
-            //                                       onChanged: (value) {},
-            //                                     ),
-            //                                     Text(
-            //                                       lang.arabic,
-            //                                       style:
-            //                                       MainTextStyle.boldTextStyle(
-            //                                           fontSize: 20,
-            //                                           color:
-            //                                           MainColors.primary),
-            //                                     ),
-            //                                   ],
-            //                                 ),
-            //                               ),
-            //                             ),
-            //                           ),
-            //                           // const HorizontalDivider(),
-            //                           Expanded(
-            //                             child: InkWell(
-            //                               onTap: () {
-            //                                 appLangCubit.storeLanguage(
-            //                                     languageCode: 'en');
-            //                                 Navigator.pop(context);
-            //                               },
-            //                               child: IgnorePointer(
-            //                                 child: Row(
-            //                                   children: [
-            //                                     Checkbox(
-            //                                       tristate: true,
-            //                                       shape: const CircleBorder(
-            //                                           eccentricity: 0),
-            //                                       value: !context.isArabicLanguage,
-            //                                       onChanged: (value) {},
-            //                                     ),
-            //                                     Text(
-            //                                       lang.english,
-            //                                       style:
-            //                                       MainTextStyle.boldTextStyle(
-            //                                           fontSize: 20,
-            //                                           color:
-            //                                           MainColors.primary),
-            //                                     ),
-            //                                   ],
-            //                                 ),
-            //                               ),
-            //                             ),
-            //                           ),
-            //                         ],
-            //                       ),
-            //                     ),
-            //                   );
-            //                 },
-            //               ),
-            //         );
-            //       },
-            //     );
-            //   },
-            // ),
-            // Text("$merchantSecret"),
-            // Text("$merchantKey"),
-            // GestureDetector(
-            //   onTap: () async {
-            //     try {
-            //       OrderApiResponse response = await plugin.checkout(
-            //         context: context,
-            //         checkoutOptions: GeideaService().checkoutOptions,
-            //       );
-            //       debugPrint('Response = $response');
-            //
-            //       // Payment successful, order returned in response
-            //       // _updateStatus(response.detailedResponseMessage,
-            //       //     truncate(response.toString()));
-            //     } catch (e) {
-            //       debugPrint("OrderApiResponse Error: $e");
-            //       // An unexpected error due to improper SDK
-            //       // integration or Plugin internal bug
-            //       // _showMessage(e.toString());
-            //     }
-            //   },
-            //   child: const Text(
-            //     "geidea",
-            //   ),
-            // ),
             Expanded(
               child: ListView(
                 physics: const BouncingScrollPhysics(),
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
                 children: [
-                  // 16.ph,
-                  // CustomTextFormField(
-                  //   hintText: lang.search,
-                  //   prefixIconWidget: const PrefixSearchFormField(),
-                  // ),
                   16.ph,
                   const HomeCarousel(),
                   if (!isGuest) ...{
@@ -296,16 +114,16 @@ class _HomePageState extends State<HomePage> {
                       },
                     ),
                     12.ph,
-                    // Next Lectures Section with loader
+
                     _buildNextLecturesSection(),
                   },
                   24.ph,
-                  // Home Library Section with loader
+
                   _buildHomeLibrarySection(),
                 ],
               ),
             ),
-            // Current Session Section with loader
+
             if (!isGuest) _buildCurrentSessionSection(),
           ],
         ),
@@ -316,11 +134,6 @@ class _HomePageState extends State<HomePage> {
   Widget _buildNextLecturesSection() {
     var lang = context.loc!;
     return BlocBuilder<HomeCubit, HomeState>(
-      // buildWhen: (previous, current) {
-      //   return current is GetHomeClosestSessionsLoadingState ||
-      //       current is GetHomeClosestSessionsSuccessState ||
-      //       current is GetHomeClosestSessionsErrorState;
-      // },
       builder: (context, state) {
         if (state is GetHomeClosestSessionsErrorState) {
           return _buildErrorWidget(
@@ -333,7 +146,6 @@ class _HomePageState extends State<HomePage> {
           return _buildLoadingWidget(height: 200.h);
         }
 
-        // Check if there's data to show
         if (cubit.getHomeClosestSessionsEntity?.data == null ||
             cubit.getHomeClosestSessionsEntity!.data!.isEmpty) {
           return _buildEmptyWidget(message: lang.noUpcomingLectures);
@@ -460,17 +272,9 @@ class _HomePageState extends State<HomePage> {
       },
       builder: (context, state) {
         if (state is GetHomeCurrentSessionErrorState) {
-          return const SizedBox.shrink(); // Hide on error
+          return const SizedBox.shrink();
         }
 
-        // if (cubit.getHomeCurrentSessionLoader) {
-        //   return Padding(
-        //     padding: EdgeInsets.all(16.w),
-        //     child: const Center(
-        //       child: CircularProgressIndicator(),
-        //     ),
-        //   );
-        // }
         return const SizedBox.shrink();
       },
     );

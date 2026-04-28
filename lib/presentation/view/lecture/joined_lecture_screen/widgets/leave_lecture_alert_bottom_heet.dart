@@ -62,9 +62,7 @@ class LeaveLectureAlertBottomSheetDesign extends StatelessWidget {
                 Navigator.pushNamed(
                   context,
                   RoutePaths.lectureView,
-                  arguments: {
-                    "programId": 1, // TODO
-                  },
+                  arguments: {"programId": 1},
                 );
               },
             ),

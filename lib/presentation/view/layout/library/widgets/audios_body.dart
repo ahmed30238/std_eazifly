@@ -60,43 +60,5 @@ class AudiosBody extends StatelessWidget {
         );
       },
     );
-
-    // ListView(
-    //   physics: const BouncingScrollPhysics(),
-    //   children: [
-    //     24.ph,
-
-    // 24.ph,
-    // Padding(
-    //   padding: EdgeInsets.symmetric(horizontal: 16.w),
-    //   child: Text(
-    //     voiceListCategories?.first.title ?? "",
-    //     style: MainTextStyle.boldTextStyle(fontSize: 16),
-    //   ),
-    // ),
-    // 8.ph,
-    // 24.ph,
-    // Padding(
-    //   padding: EdgeInsets.symmetric(horizontal: 16.w),
-    //   child: Text(
-    //     lang.forYou,
-    //     style: MainTextStyle.boldTextStyle(fontSize: 16),
-    //   ),
-    // ),
-    // 8.ph,
-    // const ForYouList(),
-    // 24.ph,
-    // Padding(
-    //   padding: EdgeInsets.symmetric(horizontal: 16.w),
-    //   child: Text(
-    //     lang.mostSellers,
-    //     style: MainTextStyle.boldTextStyle(fontSize: 16),
-    //   ),
-    // ),
-    // 8.ph,
-    // const BestSellersList(),
-    // 16.ph,
-    //   ],
-    // );
   }
 }

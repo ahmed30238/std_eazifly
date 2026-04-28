@@ -28,7 +28,6 @@ class DmView extends StatefulWidget {
     this.orderId,
     required this.chatId,
   }) : assert(
-         // التأكد من أن orderId يُمرر فقط عندما isReport = true
          !isReport || orderId != null,
          'orderId is required when isReport is true',
        );
@@ -38,7 +37,6 @@ class DmView extends StatefulWidget {
 }
 
 class _DmViewState extends State<DmView> {
-  // getter للحصول على orderId بشكل آمن
   int? get safeOrderId => widget.isReport ? widget.orderId : null;
 
   CreateOrderDataEntity? myOrder;
@@ -48,31 +46,24 @@ class _DmViewState extends State<DmView> {
   void initState() {
     super.initState();
 
-    // Initialize the cubit
     cubit = context.read<ChatsCubit>();
 
-    // Initialize record variables
     cubit.initializeRecordVars();
 
-    // Initialize scroll controller
     cubit.initScrollController(widget.chatId);
 
-    // استدعاء getMessages عند دخول الشاشة
     _loadMessages();
 
-    // إذا كان isReport = true، نحتاج لتحميل الـ order
     if (widget.isReport && widget.orderId != null) {
       _loadOrderData();
     }
   }
 
-  // دالة منفصلة لتحميل الرسائل
   void _loadMessages() {
     log('Loading messages for chat ID: ${widget.chatId}');
     cubit.getMessages(chatId: widget.chatId, isInitial: true, showLoader: true);
   }
 
-  // دالة منفصلة لتحميل بيانات الطلب (للتقارير)
   void _loadOrderData() {
     log('Loading order data for order ID: ${widget.orderId}');
     var programCubit = context.read<ProgramsUnderReviewCubit>();
@@ -82,22 +73,6 @@ class _DmViewState extends State<DmView> {
 
   @override
   Widget build(BuildContext context) {
-    // String? getTitle() {
-    //   if (cubit.controller?.index == 0) {
-    //     return cubit.currentInstructor?.name ?? "";
-    //   } else {
-    //     return cubit.currentClient?.participant?.name ?? "";
-    //   }
-    // }
-    //
-    // String? getAvatar() {
-    //   if (cubit.controller?.index == 0) {
-    //     return cubit.currentInstructor?.image ?? "";
-    //   } else {
-    //     return cubit.currentClient?.participant?.image ?? "";
-    //   }
-    // }
-
     return Scaffold(
       appBar: widget.isReport
           ? CustomAppBar(
@@ -141,7 +116,7 @@ class _DmViewState extends State<DmView> {
               dmTitle: cubit.controller?.index == 0 || cubit.controller == null
                   ? cubit.currentInstructor?.name
                   : "إدارة التطبيق",
-              // getTitle(),
+
               dmImageUrl:
                   cubit.controller?.index == 0 || cubit.controller == null
                   ? cubit.currentInstructor?.image

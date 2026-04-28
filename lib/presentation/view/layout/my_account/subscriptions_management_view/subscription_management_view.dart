@@ -1,4 +1,3 @@
-// Updated subscription_management_view.dart
 import 'package:eazifly_student/core/component/custom_appbar.dart';
 import 'package:eazifly_student/core/extensions/context.dart';
 import 'package:eazifly_student/core/extensions/num_extentions.dart';

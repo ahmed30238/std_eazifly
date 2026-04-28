@@ -20,7 +20,7 @@ class ReportBodyView extends StatelessWidget {
   Widget build(BuildContext context) {
     var cubit = context.read<ChatsCubit>();
     var programsUnderReviewCubit = context.read<ProgramsUnderReviewCubit>();
-    // var programsUnderReview = context.read<ProgramsUnderReviewCubit>();
+
     return Column(
       children: [
         Expanded(
@@ -43,7 +43,7 @@ class ReportBodyView extends StatelessWidget {
                           builder: (context, state) {
                             return ListView.builder(
                               shrinkWrap: true,
-                              // reverse: true,
+
                               physics: const BouncingScrollPhysics(),
                               controller: cubit.scrollController,
                               padding: const EdgeInsets.symmetric(vertical: 16),

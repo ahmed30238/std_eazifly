@@ -51,7 +51,6 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
                 return const ProgramDetailsViewLoader();
               }
 
-              // التحقق من وجود البيانات
               if (program == null) {
                 return Expanded(
                   child: Center(
@@ -141,10 +140,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
                           ),
                         ),
                         8.ph,
-                        Html(
-                          data: program.description ?? "",
-                          // style: htmlStyle,
-                        ),
+                        Html(data: program.description ?? ""),
                         16.ph,
                         CustomTabBar(
                           padding: EdgeInsets.only(right: 16.w),
@@ -178,7 +174,7 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
             },
           ),
           8.ph,
-          // إخفاء الزر أثناء التحميل أو في حالة عدم وجود بيانات
+
           BlocBuilder<ProgramDetailsCubit, ProgramdetailsState>(
             builder: (context, state) {
               if (cubit.getProgramDetailsLoading ||
@@ -215,13 +211,6 @@ class _ProgramDetailsViewState extends State<ProgramDetailsView>
                     context,
                     getRouteForPlanPage(planPage) ?? "",
                   );
-                  // return Navigator.pushNamed(
-                  //   arguments: {
-
-                  //   },
-                  //   context,
-                  //   RoutePaths.programSubscriptionPlan,
-                  // );
                 },
               );
             },

@@ -27,7 +27,6 @@ import 'package:record/record.dart';
 
 import '../../../data/models/order_and_subscribe/create_order_model.dart';
 import '../../../domain/entities/create_order_entities.dart';
-// import 'package:record/record.dart';
 
 class ChatsCubit extends Cubit<ChatsState> {
   ChatsCubit({
@@ -35,7 +34,6 @@ class ChatsCubit extends Cubit<ChatsState> {
     required this.getMyChatsUsecase,
     required this.sendMessagesUsecase,
     required this.addNoteUsecase,
-    // required this.getOldChatsUsecase,
   }) : super(ChatsInitial());
 
   static ChatsCubit get(BuildContext context) => BlocProvider.of(context);
@@ -67,7 +65,6 @@ class ChatsCubit extends Cubit<ChatsState> {
         });
   }
 
-
   late AudioRecorder audioRecord;
   late AudioPlayer audioPlayer;
   bool isRecording = false;
@@ -78,7 +75,6 @@ class ChatsCubit extends Cubit<ChatsState> {
     audioPlayer = AudioPlayer();
     audioRecord = AudioRecorder();
 
-    // Listen to player state changes
     audioPlayer.playerStateStream.listen((PlayerState state) {
       if (state.processingState == ProcessingState.completed) {
         isPlaying = false;
@@ -167,8 +163,6 @@ class ChatsCubit extends Cubit<ChatsState> {
     }
   }
 
-  //! ###################### API #######################
-
   AddNoteEntity? addNoteEntity;
   AddNoteUsecase addNoteUsecase;
   bool addNoteLoader = false;
@@ -178,7 +172,7 @@ class ChatsCubit extends Cubit<ChatsState> {
     required BuildContext context,
   }) async {
     String? imagePath;
-    // إذا كان في صورة جديدة
+
     if (image != null) {
       final File file = image!;
 
@@ -208,8 +202,6 @@ class ChatsCubit extends Cubit<ChatsState> {
       },
       (r) {
         log("right");
-        // CreateOrderOrderNoteModel
-        // AddNoteEntity
 
         addNoteEntity = r;
         final lastNote = r.data?.orderNotes?.last;
@@ -237,7 +229,6 @@ class ChatsCubit extends Cubit<ChatsState> {
 
   ScrollController get scrollController => _scrollController;
 
-  //
   void initScrollController(String chatId) {
     _scrollController.addListener(() {
       if (_scrollController.position.pixels >=
@@ -264,13 +255,12 @@ class ChatsCubit extends Cubit<ChatsState> {
     log("has more $hasMore");
     log("initial $isInitial");
     if (_isFetching || !hasMore) return;
-    // log("started messages");
 
     _isFetching = true;
     if (isInitial) {
       if (showLoader) emit(GetMesssagesLoadingState());
       uiMessages.clear();
-      // messages?.clear();
+
       _offset = 0;
       hasMore = true;
     }
@@ -305,15 +295,12 @@ class ChatsCubit extends Cubit<ChatsState> {
               [];
 
           uiMessages.addAll(newUiMessages);
-          // messages?.addAll(newMessages);
         }
 
         _offset += newMessages.length;
         hasMore = newMessages.length == _limit;
 
         emit(GetMesssagesSuccesState(uiMessages: uiMessages));
-        // emit(GetUiMesssagesSuccesState(uiMessages: uiMessages));
-        // _updateMessagesStream();
       },
     );
 
@@ -323,8 +310,6 @@ class ChatsCubit extends Cubit<ChatsState> {
   SendMessagesEntities? sendMessagesEntities;
   SendMessagesUsecase sendMessagesUsecase;
   List<MessageUIModel> uiMessages = [];
-
-  // List<GetMessagesDatumModel>? messages = [];
 
   Future<void> sendMessages({
     required BuildContext context,
@@ -336,9 +321,8 @@ class ChatsCubit extends Cubit<ChatsState> {
 
     String? imagePath;
     String currentRecordPath = recordPath;
-    String messageType = "text"; // default
+    String messageType = "text";
 
-    // إذا كان في صورة جديدة
     if (image != null) {
       final File file = image!;
       if (!await file.exists()) {
@@ -373,7 +357,6 @@ class ChatsCubit extends Cubit<ChatsState> {
       ),
     );
 
-    // امسح المتغيرات دلوقتي
     image = null;
     recordPath = "";
 
@@ -384,7 +367,6 @@ class ChatsCubit extends Cubit<ChatsState> {
 
     result.fold(
       (l) {
-        // فشل في الإرسال
         final failed = uiMessages.last.copyWith(
           isSending: false,
           isFailed: true,
@@ -394,7 +376,6 @@ class ChatsCubit extends Cubit<ChatsState> {
         emit(SendMessagesErrorState(errorMessage: l.message));
       },
       (r) {
-        // نجح الإرسال
         if (r.data != null) {
           final serverMessage = GetMessagesDatumModel.fromJson(
             r.data!.toJson(),
@@ -413,7 +394,6 @@ class ChatsCubit extends Cubit<ChatsState> {
   GetMyChatsUsecase getMyChatsUsecase;
   GetMyChatsEntity? getMyChatsEntity;
 
-  // Method
   Future<void> getMyChats() async {
     getMyChatsLoader = true;
     emit(GetMyChatsLoadingState());
@@ -443,8 +423,6 @@ class ChatsCubit extends Cubit<ChatsState> {
     return super.close();
   }
 
-  // this is a variable to use in the dm screen to get student(user) data
-  // filled when the user click on the student item in the chat screen
   GetMyChatsParticipantModel? currentInstructor;
 
   bool isClientParticipant(GetMyChatsDatumEntity element) {
@@ -484,7 +462,7 @@ class ChatsCubit extends Cubit<ChatsState> {
           }) ??
           [],
     );
-    // emit(FillInstructorListState());
+
     log("this is instructor list filled");
   }
 
@@ -492,7 +470,9 @@ class ChatsCubit extends Cubit<ChatsState> {
     GetMyChatsParticipantModel? participant1,
     GetMyChatsParticipantModel? participant2,
   }) {
-    log("filling receiver - p1 type: ${participant1?.type}, p2 type: ${participant2?.type}");
+    log(
+      "filling receiver - p1 type: ${participant1?.type}, p2 type: ${participant2?.type}",
+    );
 
     if (participant1?.type == "Instructor") {
       currentInstructor = participant1;
@@ -501,8 +481,9 @@ class ChatsCubit extends Cubit<ChatsState> {
       currentInstructor = participant2;
       log("instructor from p2: ${currentInstructor?.name}");
     } else {
-      // fallback: خد اللي مش User
-      currentInstructor = participant1?.type != "User" ? participant1 : participant2;
+      currentInstructor = participant1?.type != "User"
+          ? participant1
+          : participant2;
       log("instructor fallback: ${currentInstructor?.name}");
     }
 

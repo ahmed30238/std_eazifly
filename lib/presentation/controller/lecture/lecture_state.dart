@@ -36,9 +36,7 @@ class GetProgramSessionsErrorState extends LectureState {
 }
 
 class GetProgramSessionsLoadingState extends LectureState {}
-// إضافة هذه الحالات الجديدة لـ LectureState
 
-// حالات الإحصائيات
 class StatisticsLoadedState extends LectureState {}
 
 class StatisticsErrorState extends LectureState {
@@ -46,7 +44,6 @@ class StatisticsErrorState extends LectureState {
   StatisticsErrorState({required this.errorMessage});
 }
 
-// حالات الإمتحانات
 class ExamsLoadedState extends LectureState {}
 
 class ExamsErrorState extends LectureState {
@@ -54,7 +51,6 @@ class ExamsErrorState extends LectureState {
   ExamsErrorState({required this.errorMessage});
 }
 
-// حالات التسليمات
 class GetProgramAssignmentsSuccessState extends LectureState {}
 
 class GetProgramAssignmentsLoadingState extends LectureState {}
@@ -64,7 +60,6 @@ class GetProgramAssignmentsErrorState extends LectureState {
   GetProgramAssignmentsErrorState({required this.errorMessage});
 }
 
-// حالات التقارير
 class GetUserReportsSuccessState extends LectureState {}
 
 class GetUserReportsLoadingState extends LectureState {}
@@ -91,7 +86,6 @@ class PostAssignmentErrorState extends LectureState {
   PostAssignmentErrorState(this.error);
 }
 
-// حالات الملاحظات
 class GetUserFeedbacksSuccessState extends LectureState {}
 
 class GetUserFeedbacksLoadingState extends LectureState {}
@@ -101,7 +95,6 @@ class GetUserFeedbacksErrorState extends LectureState {
   GetUserFeedbacksErrorState({required this.errorMessage});
 }
 
-// لحالات ChapterLessons
 class GetChapterLessonsLoadingState extends LectureState {}
 
 class GetChapterLessonsSuccessState extends LectureState {}
@@ -112,7 +105,6 @@ class GetChapterLessonsErrorState extends LectureState {
   GetChapterLessonsErrorState({required this.errorMessage});
 }
 
-// لحالات ContentChapters
 class GetContentChaptersLoadingState extends LectureState {}
 
 class GetContentChaptersSuccessState extends LectureState {}
@@ -123,7 +115,6 @@ class GetContentChaptersErrorState extends LectureState {
   GetContentChaptersErrorState({required this.errorMessage});
 }
 
-// لحالات CompleteChapterLesson
 class CompleteChapterLessonLoadingState extends LectureState {}
 
 class CompleteChapterLessonSuccessState extends LectureState {}
@@ -134,7 +125,6 @@ class CompleteChapterLessonErrorState extends LectureState {
   CompleteChapterLessonErrorState({required this.errorMessage});
 }
 
-// Get User Quizzes States
 class GetUserQuizzesLoadingState extends LectureState {}
 
 class GetUserQuizzesSuccessState extends LectureState {}
@@ -144,7 +134,6 @@ class GetUserQuizzesErrorState extends LectureState {
   GetUserQuizzesErrorState({required this.errorMessage});
 }
 
-// حالات خاصة بالتابات
 class TabLoadingState extends LectureState {
   final int tabIndex;
   TabLoadingState({required this.tabIndex});

@@ -24,7 +24,6 @@ class DeliveriesBodyWidget extends StatelessWidget {
         var assignment = assignments?[index];
         var date = assignment?.createdAt;
 
-        // تحويل الـ state من السيرفر إلى enum
         DeliverStatus deliverState = getDeliverStatusFromString(
           assignments?[index].status,
         );
@@ -70,7 +69,6 @@ class DeliveriesBodyWidget extends StatelessWidget {
   }
 }
 
-// دالة لتحويل الـ state من String إلى DeliverStatus enum
 DeliverStatus getDeliverStatusFromString(String? state) {
   if (state == null || state.isEmpty) {
     return DeliverStatus.notDelivered;
@@ -95,12 +93,10 @@ DeliverStatus getDeliverStatusFromString(String? state) {
       return DeliverStatus.notDelivered;
 
     default:
-      // إذا جاءت حالة غير متوقعة، نعتبرها غير مسلمة
       return DeliverStatus.notDelivered;
   }
 }
 
-// دالة لتحديد إذا كانت المهمة مسلمة أم لا
 bool isAssignmentDelivered(String? state) {
   if (state == null || state.isEmpty) {
     return false;
@@ -127,7 +123,6 @@ bool isAssignmentDelivered(String? state) {
   }
 }
 
-// دالة لتنسيق التاريخ
 String formatDate(String? dateString) {
   if (dateString == null || dateString.isEmpty) {
     return "غير محدد";
@@ -136,13 +131,11 @@ String formatDate(String? dateString) {
   try {
     DateTime date = DateTime.parse(dateString);
 
-    // تنسيق التاريخ والوقت
     String formattedDate = DateFormat('dd-MM-yyyy').format(date);
     String formattedTime = DateFormat('hh:mm a').format(date);
 
     return "$formattedDate   $formattedTime";
   } catch (e) {
-    // إذا فشل parsing التاريخ
     return dateString;
   }
 }

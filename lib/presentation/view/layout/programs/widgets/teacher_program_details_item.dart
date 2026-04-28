@@ -3,13 +3,13 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 
 class TeacherProgramDetailsItem extends StatelessWidget {
   final TeacherProgramDetailsModel model;
-  // final GetProgramEntities? dataModel;
+
   final int index;
   final int listIndex;
   const TeacherProgramDetailsItem({
     super.key,
     required this.model,
-    // required this.dataModel,
+
     required this.index,
     required this.listIndex,
   });
@@ -45,8 +45,6 @@ class TeacherProgramDetailsItem extends StatelessWidget {
                     ),
                   ).center(),
                 )
-              // ProgramStatusWidget(
-              //     state: "{dataModel?.data?[listIndex].sessionType}")
               : Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,

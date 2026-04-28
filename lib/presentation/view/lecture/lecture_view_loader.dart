@@ -11,7 +11,7 @@ class LectureViewLoader extends StatelessWidget {
         child: Column(
           children: [
             10.ph,
-            // LectureStates Loader
+
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Row(
@@ -116,7 +116,6 @@ class LectureViewLoader extends StatelessWidget {
             ),
             8.ph,
 
-            // Program Goals Section
             Container(
               padding: EdgeInsets.all(16.w),
               margin: EdgeInsets.symmetric(horizontal: 16.w),
@@ -152,7 +151,6 @@ class LectureViewLoader extends StatelessWidget {
             ),
             20.ph,
 
-            // Student Name Section
             Material(
               elevation: 1,
               child: Container(
@@ -193,14 +191,12 @@ class LectureViewLoader extends StatelessWidget {
             ),
             8.ph,
 
-            // Tab bar loader
             Container(
               margin: EdgeInsets.symmetric(horizontal: 16.w),
               child: ShimmerContainer(height: 40.h, width: double.infinity),
             ),
             8.ph,
 
-            // Lectures List
             ListView.separated(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),

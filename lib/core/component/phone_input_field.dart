@@ -89,10 +89,7 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
             fillColor: MainColors.inputFill,
             enabled: widget.enabled,
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(
-                width: 1.5.w,
-                color: MainColors.outline,
-              ),
+              borderSide: BorderSide(width: 1.5.w, color: MainColors.outline),
               borderRadius: 12.cr,
             ),
             focusedBorder: OutlineInputBorder(

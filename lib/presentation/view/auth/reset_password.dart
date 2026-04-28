@@ -21,7 +21,7 @@ class ResetPasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var lang = context.loc!; // استدعاء متغير الترجمة
+    var lang = context.loc!;
 
     return BlocProvider(
       create: (context) => ForgotPasswordCubit(
@@ -34,7 +34,7 @@ class ResetPasswordScreen extends StatelessWidget {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  lang.passwordResetSuccess, // استخدام النص من الترجمة
+                  lang.passwordResetSuccess,
                   style: MainTextStyle.mediumTextStyle(
                     fontSize: 14,
                     color: Colors.white,
@@ -88,7 +88,7 @@ class ResetPasswordScreen extends StatelessWidget {
                 ),
               ),
               title: Text(
-                lang.resetPassword, // استخدام النص من الترجمة
+                lang.resetPassword,
                 style: MainTextStyle.boldTextStyle(
                   fontSize: 18,
                   color: MainColors.onSecondary,
@@ -122,7 +122,7 @@ class ResetPasswordScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             32.ph,
-                            // Header Section
+
                             Center(
                               child: Column(
                                 children: [
@@ -149,7 +149,7 @@ class ResetPasswordScreen extends StatelessWidget {
                                   ),
                                   24.ph,
                                   Text(
-                                    lang.resetPassword, // استخدام النص من الترجمة
+                                    lang.resetPassword,
                                     style: MainTextStyle.boldTextStyle(
                                       fontSize: 24,
                                       color: MainColors.onSecondary,
@@ -158,7 +158,7 @@ class ResetPasswordScreen extends StatelessWidget {
                                   ),
                                   12.ph,
                                   Text(
-                                    "${lang.verificationCodeSentTo} $email", // استخدام النص من الترجمة
+                                    "${lang.verificationCodeSentTo} $email",
                                     style: MainTextStyle.mediumTextStyle(
                                       fontSize: 14,
                                       color: MainColors.onSurfaceSecondary,
@@ -169,9 +169,9 @@ class ResetPasswordScreen extends StatelessWidget {
                               ),
                             ),
                             40.ph,
-                            // Email Field (Read Only)
+
                             Text(
-                              lang.email, // استخدام النص من الترجمة
+                              lang.email,
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 14,
                                 color: MainColors.onSecondary,
@@ -192,9 +192,9 @@ class ResetPasswordScreen extends StatelessWidget {
                               ),
                             ),
                             24.ph,
-                            // Verification Code Field
+
                             Text(
-                              lang.verificationCode, // استخدام النص من الترجمة
+                              lang.verificationCode,
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 14,
                                 color: MainColors.onSecondary,
@@ -203,8 +203,7 @@ class ResetPasswordScreen extends StatelessWidget {
                             8.ph,
                             CustomTextFormField(
                               controller: cubit.codeController,
-                              hintText: lang
-                                  .enterVerificationCode, // استخدام النص من الترجمة
+                              hintText: lang.enterVerificationCode,
                               keyboardType: TextInputType.number,
                               inputFormatter: [
                                 FilteringTextInputFormatter.digitsOnly,
@@ -212,12 +211,10 @@ class ResetPasswordScreen extends StatelessWidget {
                               ],
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return lang
-                                      .pleaseEnterVerificationCode; // استخدام النص من الترجمة
+                                  return lang.pleaseEnterVerificationCode;
                                 }
                                 if (value.length < 4) {
-                                  return lang
-                                      .verificationCodeMinLength; // استخدام النص من الترجمة
+                                  return lang.verificationCodeMinLength;
                                 }
                                 return null;
                               },
@@ -231,9 +228,9 @@ class ResetPasswordScreen extends StatelessWidget {
                               ),
                             ),
                             24.ph,
-                            // New Password Field
+
                             Text(
-                              lang.newPassword, // استخدام النص من الترجمة
+                              lang.newPassword,
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 14,
                                 color: MainColors.onSecondary,
@@ -243,17 +240,14 @@ class ResetPasswordScreen extends StatelessWidget {
                             CustomTextFormField(
                               maxLines: 1,
                               controller: cubit.passwordController,
-                              hintText: lang
-                                  .enterNewPassword, // استخدام النص من الترجمة
+                              hintText: lang.enterNewPassword,
                               isSecured: cubit.isNewPasswordVisible,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return lang
-                                      .pleaseEnterNewPassword; // استخدام النص من الترجمة
+                                  return lang.pleaseEnterNewPassword;
                                 }
                                 if (value.length < 6) {
-                                  return lang
-                                      .passwordMinLength; // استخدام النص من الترجمة
+                                  return lang.passwordMinLength;
                                 }
                                 return null;
                               },
@@ -278,9 +272,9 @@ class ResetPasswordScreen extends StatelessWidget {
                               ),
                             ),
                             24.ph,
-                            // Confirm Password Field
+
                             Text(
-                              lang.confirmPassword, // استخدام النص من الترجمة
+                              lang.confirmPassword,
                               style: MainTextStyle.boldTextStyle(
                                 fontSize: 14,
                                 color: MainColors.onSecondary,
@@ -290,17 +284,14 @@ class ResetPasswordScreen extends StatelessWidget {
                             CustomTextFormField(
                               maxLines: 1,
                               controller: cubit.passwordConfirmationController,
-                              hintText: lang
-                                  .confirmNewPassword, // استخدام النص من الترجمة
+                              hintText: lang.confirmNewPassword,
                               isSecured: cubit.isConfirmPasswordVisible,
                               validator: (value) {
                                 if (value == null || value.isEmpty) {
-                                  return lang
-                                      .pleaseConfirmPassword; // استخدام النص من الترجمة
+                                  return lang.pleaseConfirmPassword;
                                 }
                                 if (value != cubit.passwordController.text) {
-                                  return lang
-                                      .passwordsDoNotMatch; // استخدام النص من الترجمة
+                                  return lang.passwordsDoNotMatch;
                                 }
                                 return null;
                               },
@@ -329,14 +320,14 @@ class ResetPasswordScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Bottom Section
+
                     Padding(
                       padding: EdgeInsets.all(24.w),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           CustomElevatedButton(
-                            text: lang.resetPassword, // استخدام النص من الترجمة
+                            text: lang.resetPassword,
                             onPressed: cubit.resetPasswordLoader
                                 ? () {}
                                 : () {
@@ -371,9 +362,8 @@ class ResetPasswordScreen extends StatelessWidget {
                                   },
                             child: Text(
                               cubit.forgotPasswordLoader
-                                  ? lang
-                                        .resendingCode // استخدام النص من الترجمة
-                                  : lang.resendVerificationCode, // استخدام النص من الترجمة
+                                  ? lang.resendingCode
+                                  : lang.resendVerificationCode,
                               style: MainTextStyle.mediumTextStyle(
                                 fontSize: 14,
                                 color: cubit.forgotPasswordLoader

@@ -1,4 +1,3 @@
-// session_card_item.dart
 import 'package:eazifly_student/core/extensions/num_extentions.dart';
 import 'package:eazifly_student/core/theme/colors/main_colors.dart';
 import 'package:eazifly_student/core/theme/text_styles.dart/styles.dart';
@@ -29,9 +28,7 @@ class SessionCardItem extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: index == 1 ? 7.w : 0),
       child: InkWell(
-        onTap: () {
-          // Handle card tap if needed
-        },
+        onTap: () {},
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: index == 2 ? 12.w : 0),
           height: 78.h,
@@ -46,7 +43,6 @@ class SessionCardItem extends StatelessWidget {
                 ? CrossAxisAlignment.start
                 : CrossAxisAlignment.center,
             children: [
-              // Card title
               Text(
                 title,
                 style: MainTextStyle.boldTextStyle(
@@ -55,7 +51,6 @@ class SessionCardItem extends StatelessWidget {
                 ),
               ),
 
-              // Card content based on index
               _buildCardContent(context),
             ],
           ),

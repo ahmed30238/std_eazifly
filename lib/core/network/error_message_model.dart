@@ -28,10 +28,7 @@ class ErrorMessageModel {
       final message = json['message'];
       if (message is String) return message;
 
-      // الرسالة نفسها عبارة عن ماب فيها تفاصيل
       if (message is Map<String, dynamic>) {
-        // Handle validation errors: {"email": ["The email has already been used."], ...}
-        // Join all error messages with newlines
         List<String> allErrors = [];
         message.forEach((key, value) {
           if (value is List) {
@@ -47,7 +44,7 @@ class ErrorMessageModel {
         if (allErrors.isNotEmpty) {
           return allErrors.join('\n');
         }
-        // If no errors found, recursively try nested message
+
         return _extractMessage(message);
       }
     }

@@ -59,7 +59,7 @@ class _GoalDetailsViewState extends State<GoalDetailsView> {
         child: Column(
           children: [
             32.ph,
-            // Goal Data Widget مع Loader
+
             BlocBuilder<LectureCubit, LectureState>(
               builder: (context, state) {
                 if (cubit.getChapterLessonsLoader) {
@@ -94,7 +94,7 @@ class _GoalDetailsViewState extends State<GoalDetailsView> {
               },
             ),
             20.ph,
-            // Progress Container مع Loader
+
             BlocBuilder<LectureCubit, LectureState>(
               builder: (context, state) {
                 if (cubit.getChapterLessonsLoader) {
@@ -136,7 +136,7 @@ class _GoalDetailsViewState extends State<GoalDetailsView> {
               ),
             ),
             12.ph,
-            // Sub Goals List مع Loader
+
             BlocBuilder<LectureCubit, LectureState>(
               builder: (context, state) {
                 if (cubit.getChapterLessonsLoader) {
@@ -147,7 +147,6 @@ class _GoalDetailsViewState extends State<GoalDetailsView> {
 
                 var lessons = cubit.chapterLessonsEntity?.data;
 
-                // إذا لم تكن هناك دروس
                 if (lessons == null || lessons.isEmpty) {
                   return Expanded(
                     child: Center(

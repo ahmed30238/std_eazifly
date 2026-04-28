@@ -46,18 +46,10 @@ class _LectureQuizDetailsViewState extends State<LectureQuizDetailsView> {
       ),
       body: BlocBuilder<LecturequizCubit, LecturequizState>(
         builder: (context, state) {
-          // Show loader while loading
           if (cubit.getQuizQuestionsLoader) {
             return const Center(child: CircularProgressIndicator());
           }
 
-          // Check if quهz is corrected (has userAnswer)
-          // bool isQuizCorrected =
-          //     cubit.getQuizQuestionsEntity?.data?.userAnswer != null;
-
-          // return isQuizCorrected
-          //   ? CorrectedQuizBody(cubit: cubit, widget: widget)
-          //   :
           return NotCorrectedQuizBody(cubit: cubit, widget: widget);
         },
       ),
@@ -88,7 +80,6 @@ class NotCorrectedQuizBody extends StatelessWidget {
                 builder: (context, state) {
                   var quizData = cubit.getQuizQuestionsEntity?.data;
 
-                  // Calculate total possible marks
                   double totalPossibleMarks = 0;
                   if (quizData?.questions != null) {
                     for (var question in quizData!.questions!) {

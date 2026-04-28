@@ -10,8 +10,6 @@ onMyProgramTap({
   required int noOfChildren,
   required int programId,
 }) {
-  // الداتا الجديدة مفيهاش current_session
-  // بنعتمد على subscription_status بدلها
   final String? statusKey = item.subscriptionStatus?.key;
 
   if (statusKey == "active") {
@@ -42,7 +40,6 @@ void _handleNotStartedLecture({
       message: "لم تقم بالاشتراك لاي من الطلاب في هذا البرنامج",
       context: context,
     );
-    // _navigateToProgramDetails(context, programId: programId);
   }
 }
 
@@ -64,12 +61,3 @@ void _showChildrenBottomSheet(
     ),
   );
 }
-
-// دالة للانتقال لتفاصيل البرنامج
-// void _navigateToProgramDetails(BuildContext context, {required int programId}) {
-//   Navigator.pushNamed(
-//     context,
-//     RoutePaths.lectureView,
-//     arguments: {"programId": programId},
-//   );
-// }

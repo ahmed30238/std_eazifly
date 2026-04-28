@@ -34,14 +34,7 @@ class AllMeetingItem extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            //! image
-            AvatarImage(
-              // fit: BoxFit.fill,
-              radius: 8.r,
-              height: 143.h,
-              width: 327.w,
-              // imageUrl: Assets.imagesPersona,
-            ),
+            AvatarImage(radius: 8.r, height: 143.h, width: 327.w),
             12.ph,
             SizedBox(
               height: 26.h,

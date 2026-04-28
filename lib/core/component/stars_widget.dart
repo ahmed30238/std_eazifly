@@ -19,11 +19,10 @@ class StarsWidget extends StatelessWidget {
       allowHalfRating: true,
       itemCount: 5,
       itemSize: starSize,
-      // itemPadding: EdgeInsets.symmetric(horizontal: 2.0.h),
+
       itemBuilder: (context, _) =>
           Icon(Icons.star, color: MainColors.warning, size: 13.r),
-      onRatingUpdate:
-          (_) {}, // set onRatingUpdate to null to make the widget read-only
+      onRatingUpdate: (_) {},
     );
   }
 }

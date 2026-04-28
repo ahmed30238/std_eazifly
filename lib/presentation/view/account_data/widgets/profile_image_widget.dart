@@ -11,7 +11,7 @@ class ProfileImageWidget extends StatelessWidget {
   final Color? borderColor;
   final String image;
   final VoidCallback? onTap;
-  // final DecorationImage decorationImage;
+
   final VoidCallback onEditTap;
   const ProfileImageWidget({
     super.key,
@@ -21,14 +21,13 @@ class ProfileImageWidget extends StatelessWidget {
     this.borderColor,
     this.borderWidth,
     this.width,
-    // required this.decorationImage,
+
     required this.onEditTap,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    // AccountdataCubit cubit = AccountdataCubit.get(context);
     return Stack(
       fit: StackFit.loose,
       children: [
@@ -39,17 +38,9 @@ class ProfileImageWidget extends StatelessWidget {
             child: AvatarImage(
               imageUrl: image,
               shape: BoxShape.circle,
-              // clipBehavior: Clip.antiAliasWithSaveLayer,
+
               height: height ?? 100.h,
               width: width ?? 100.w,
-              // decoration: BoxDecoration(
-              //   shape: BoxShape.circle,
-              //   border: Border.all(
-              //     color: borderColor ?? MainColors.blueTextColor,
-              //     width: borderWidth ?? 3.w,
-              //   ),
-              //   image: decorationImage,
-              // ),
             ),
           ),
         ),

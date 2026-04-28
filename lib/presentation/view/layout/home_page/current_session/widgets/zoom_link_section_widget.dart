@@ -29,7 +29,7 @@ class ZoomLinkSectionWidget extends StatelessWidget {
           context: context,
           sessionId: sessionId,
           sessionStartTime: sessionStartTime,
-          duration: duration ,
+          duration: duration,
           lectureState: lectureState.requestValue,
         );
       },
@@ -45,24 +45,4 @@ class ZoomLinkSectionWidget extends StatelessWidget {
       ),
     );
   }
-
-  // void _handleZoomLinkTap(BuildContext context) {
-  //   final isSessionStarted = sessionData.status?.key == "started";
-  //
-  //   if (isSessionStarted) {
-  //     _joinSession();
-  //   } else {
-  //     _showSessionNotStartedMessage(context);
-  //   }
-  // }
-
-  // void _joinSession() {
-  //   cubit.joinSession(sessionId: sessionData.id ?? 0).then((value) {
-  //     openUrl(sessionData.meetingUrl ?? "");
-  //   });
-  // }
-  //
-  // void _showSessionNotStartedMessage(BuildContext context) {
-  //   delightfulToast(message: "لم يحن موعد المحاضرة بعد", context: context);
-  // }
 }

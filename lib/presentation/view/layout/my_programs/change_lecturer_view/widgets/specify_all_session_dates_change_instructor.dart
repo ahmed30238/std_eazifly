@@ -11,7 +11,6 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // var lang = context.loc!;
     return BlocBuilder<ChangelecturerCubit, ChangelecturerState>(
       builder: (context, state) {
         var cubit = context.read<ChangelecturerCubit>();
@@ -118,7 +117,6 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
                             Expanded(
                               child: InkWell(
                                 onTap: () {
-                                  // التأكد من وجود controller قبل استدعاء الدالة
                                   if (sessionIndex <
                                       cubit.fromControllers.length) {
                                     cubit.showFromTimePickerDialog(
@@ -133,7 +131,7 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
                                           cubit.fromControllers.length
                                       ? cubit.fromControllers[sessionIndex]
                                       : null,
-                                  // ربط من controller
+
                                   enabled: false,
                                   validator: customValidation,
                                   keyboardType: TextInputType.datetime,
@@ -159,7 +157,6 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
                             Expanded(
                               child: InkWell(
                                 onTap: () {
-                                  // التأكد من وجود controller قبل استدعاء الدالة
                                   if (sessionIndex <
                                       cubit.toControllers.length) {
                                     cubit.showToTimePickerDialog(
@@ -173,7 +170,7 @@ class SpecifyAllSessionDatesChangeInstructor extends StatelessWidget {
                                       sessionIndex < cubit.toControllers.length
                                       ? cubit.toControllers[sessionIndex]
                                       : null,
-                                  // ربط إلى controller
+
                                   enabled: false,
                                   keyboardType: TextInputType.datetime,
                                   validator: customValidation,

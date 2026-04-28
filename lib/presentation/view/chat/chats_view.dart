@@ -16,12 +16,12 @@ class ChatsView extends StatefulWidget {
 
 class _ChatsViewState extends State<ChatsView>
     with SingleTickerProviderStateMixin {
-
   @override
   void dispose() {
     super.dispose();
     cubit.controller?.dispose();
   }
+
   late final ChatsCubit cubit;
   bool _isInitialized = false;
 

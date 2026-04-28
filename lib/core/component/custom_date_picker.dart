@@ -568,10 +568,8 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog>
     if (input.isEmpty) return;
 
     try {
-      // Support multiple date formats
       DateTime? parsedDate;
 
-      // Try dd/mm/yyyy format
       if (RegExp(r'^\d{1,2}/\d{1,2}/\d{4}$').hasMatch(input)) {
         final parts = input.split('/');
         parsedDate = DateTime(
@@ -579,9 +577,7 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog>
           int.parse(parts[1]),
           int.parse(parts[0]),
         );
-      }
-      // Try yyyy-mm-dd format
-      else if (RegExp(r'^\d{4}-\d{1,2}-\d{1,2}$').hasMatch(input)) {
+      } else if (RegExp(r'^\d{4}-\d{1,2}-\d{1,2}$').hasMatch(input)) {
         parsedDate = DateTime.parse(input);
       }
 
@@ -660,7 +656,6 @@ class _CustomCalendarDialogState extends State<CustomCalendarDialog>
   }
 }
 
-// Extension to make it easier to use
 extension CustomCalendarExtension on BuildContext {
   Future<DateTime?> showCustomCalendar({
     DateTime? initialDate,

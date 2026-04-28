@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 
 class CreateOrderTojson {
   final String? code;
-  final String? image; // للمسار
+  final String? image;
   final int? payAsYouCanAmount;
-  final MultipartFile? imageFile; // للـ MultipartFile المباشر
+  final MultipartFile? imageFile;
   final List<int>? planId;
   final List<int>? programId;
   final List<String>? startDate;

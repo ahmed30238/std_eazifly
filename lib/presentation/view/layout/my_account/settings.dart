@@ -18,7 +18,6 @@ class MyAccountView extends StatefulWidget {
 }
 
 class _MyAccountViewState extends State<MyAccountView> {
-  // late final DataModel dataModel;
   @override
   initState() {
     super.initState();
@@ -30,21 +29,12 @@ class _MyAccountViewState extends State<MyAccountView> {
       backgroundColor: Colors.white,
       appBar: CustomAppBar(
         context,
-        // onLeadinTap: () => Navigator.pop(context),
+
         mainTitle: context.loc!.settings,
         mainTitleFontSize: 18,
         leadingText: "",
-        // customLeading: Padding(
-        //   padding: EdgeInsets.symmetric(horizontal: 12.w),
-        //   child: AppbarIconWidget(
-        //     iconWidget: SvgPicture.asset(
-        //       fit: BoxFit.scaleDown,
-        //       MyImages.menu,
-        //     ),
-        //   ),
-        // ),
+
         leadingCustomWidth: 0.w,
-        // leadingIcon: Icons.dangerous,
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),

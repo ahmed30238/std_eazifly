@@ -15,14 +15,13 @@ void showAudioPlayerBottomSheet(
     ),
     builder: (context) => BlocProvider.value(
       value: cubit,
-      // create: (context) => SubjectCubit(),
+
       child: Container(
         padding: EdgeInsets.all(20.w),
         height: 250.h,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            // عنوان الملف
             Text(
               title,
               style: MainTextStyle.boldTextStyle(fontSize: 16),
@@ -32,7 +31,6 @@ void showAudioPlayerBottomSheet(
             ),
             20.ph,
 
-            // شريط التقدم
             BlocBuilder<LibraryCubit, LibraryState>(
               builder: (context, state) {
                 return Column(
@@ -62,19 +60,16 @@ void showAudioPlayerBottomSheet(
 
             20.ph,
 
-            // أزرار التحكم
             BlocBuilder<LibraryCubit, LibraryState>(
               builder: (context, state) {
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    // زر الترجيع 10 ثواني
                     IconButton(
                       onPressed: () => cubit.seekBackward(),
                       icon: Icon(Icons.replay_10, size: 30.w),
                     ),
 
-                    // زر التشغيل/الإيقاف
                     Container(
                       decoration: const BoxDecoration(
                         color: MainColors.success,
@@ -90,7 +85,6 @@ void showAudioPlayerBottomSheet(
                       ),
                     ),
 
-                    // زر التقديم 10 ثواني
                     IconButton(
                       onPressed: () => cubit.seekForward(),
                       icon: Icon(Icons.forward_10, size: 30.w),

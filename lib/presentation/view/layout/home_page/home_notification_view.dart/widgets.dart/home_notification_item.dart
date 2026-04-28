@@ -79,7 +79,6 @@ class HomeNotificationItem extends StatelessWidget {
                             ),
                             4.ph,
                             Text(
-                              // overflow: TextOverflow.ellipsis,
                               message,
                               style: MainTextStyle.mediumTextStyle(
                                 fontSize: 12,

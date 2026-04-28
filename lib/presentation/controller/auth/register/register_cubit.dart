@@ -28,42 +28,34 @@ class RegisterCubit extends Cubit<RegisterState> {
   final TextEditingController passwordConfirmationController =
       TextEditingController();
 
-   // متغير الجنس
-   String selectedGender = "female"; // القيمة الافتراضية
+  String selectedGender = "female";
 
-   // Phone country codes
-   String selectedCountryPhoneCode = "+20";
-   String selectedCountryWhatsappCode = "+20";
+  String selectedCountryPhoneCode = "+20";
+  String selectedCountryWhatsappCode = "+20";
 
-   // Form Key للتحقق من صحة البيانات
-   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   RegisterEntity? registerEntity;
   RegisterUsecase registerUsecase;
   bool registerLoader = false;
 
-   /// دالة تغيير الجنس
-   void changeGender(String gender) {
-     selectedGender = gender;
-     emit(GenderChangedState(selectedGender));
-   }
+  void changeGender(String gender) {
+    selectedGender = gender;
+    emit(GenderChangedState(selectedGender));
+  }
 
-   /// Set phone country code
-   void setCountryPhoneCode(String isoCode, String countryCode) {
-     selectedCountryPhoneCode = '+$countryCode';
-   }
+  void setCountryPhoneCode(String isoCode, String countryCode) {
+    selectedCountryPhoneCode = '+$countryCode';
+  }
 
-   /// Set whatsapp country code
-   void setCountryWhatsappCode(String isoCode, String countryCode) {
-     selectedCountryWhatsappCode = '+$countryCode';
-   }
+  void setCountryWhatsappCode(String isoCode, String countryCode) {
+    selectedCountryWhatsappCode = '+$countryCode';
+  }
 
-  /// دالة التحقق من تطابق كلمة المرور
   bool validatePasswordMatch() {
     return passwordController.text == passwordConfirmationController.text;
   }
 
-  /// دالة التحقق من صحة البيانات
   String? validateField(
     String? value,
     String fieldName, {
@@ -83,7 +75,6 @@ class RegisterCubit extends Cubit<RegisterState> {
     return null;
   }
 
-  /// دالة التحقق من كلمة المرور
   String? validatePassword(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'كلمة المرور مطلوبة';
@@ -94,7 +85,6 @@ class RegisterCubit extends Cubit<RegisterState> {
     return null;
   }
 
-  /// دالة التحقق من تأكيد كلمة المرور
   String? validatePasswordConfirmation(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'تأكيد كلمة المرور مطلوب';
@@ -105,39 +95,17 @@ class RegisterCubit extends Cubit<RegisterState> {
     return null;
   }
 
-  /// إنشاء UserRegistrationToJson من البيانات المدخلة
-  // RegisterToJson createRegistrationData() {
-  //   return RegisterToJson(
-  //     firstName: firstNameController.text.trim(),
-  //     lastName: lastNameController.text.trim(),
-  //     email: emailController.text.trim(),
-  //     phone: phoneController.text.trim().isEmpty
-  //         ? null
-  //         : phoneController.text.trim(),
-  //     whatsApp: whatsAppController.text.trim().isEmpty
-  //         ? null
-  //         : whatsAppController.text.trim(),
-  //     gender: selectedGender,
-  //     password: passwordController.text,
-  //     userName: userNameController.text.trim(),
-  //     passwordConfirmation: passwordConfirmationController.text,
-  //   );
-  // }
-
-   /// دالة التسجيل الرئيسية
-   Future<void> register(BuildContext context, {File? profileImage}) async {
+  Future<void> register(BuildContext context, {File? profileImage}) async {
     try {
       registerLoader = true;
       emit(RegisterLoadingState());
 
-      // التحقق من صحة النموذج
       if (!formKey.currentState!.validate()) {
         registerLoader = false;
         emit(RegisterValidationErrorState("يرجى التحقق من البيانات المدخلة"));
         return;
       }
 
-      // التحقق من تطابق كلمة المرور
       if (!validatePasswordMatch()) {
         registerLoader = false;
         emit(RegisterValidationErrorState("كلمة المرور غير متطابقة"));
@@ -151,7 +119,6 @@ class RegisterCubit extends Cubit<RegisterState> {
 
       log("📤 بدء عملية التسجيل...");
 
-      // إنشاء بيانات التسجيل
       final registrationData = RegisterToJson(
         firstName: firstNameController.text.trim(),
         lastName: lastNameController.text.trim(),
@@ -168,16 +135,11 @@ class RegisterCubit extends Cubit<RegisterState> {
         passwordConfirmation: passwordConfirmationController.text,
       );
 
-      // استدعاء Use Case
       final data = await registerUsecase.call(
-        parameter: RegisterParameters(
-          data: registrationData,
-        ),
+        parameter: RegisterParameters(data: registrationData),
       );
 
-      // معالجة النتيجة
       data.fold(
-        // في حالة الفشل
         (failure) {
           log("❌ فشل التسجيل: ${failure.toString()}");
           registerLoader = false;
@@ -188,42 +150,35 @@ class RegisterCubit extends Cubit<RegisterState> {
             toastColor: MainColors.onError,
           );
         },
-        // في حالة النجاح
+
         (response) async {
           log("✅ تم التسجيل بنجاح");
 
           if (response.data != null) {
-            // حفظ التوكن
             if (response.data?.token != null &&
                 response.data!.token!.isNotEmpty) {
               TokenUtil.saveToken(response.data!.token!);
               log("🔐 تم حفظ التوكن: ${response.data!.token}");
             }
 
-            // حفظ بيانات المستخدم
             GetStorage().write(
               StorageEnum.loginModel.name,
               jsonEncode(response.data),
             );
 
-            // الحصول على FCM Token
             String fcmToken =
                 await NotificationService.instance.getFcmToken() ?? "";
             log("📱 FCM Token: $fcmToken");
 
-            // تحديث FCM Token
             if (fcmToken.isNotEmpty && context.mounted) {
               context.read<HomeCubit>().updateFcmToken(fcmToken: fcmToken);
             }
 
-            // تحديث المتغيرات
             registerLoader = false;
             registerEntity = response;
 
-            // إصدار حالة النجاح
             emit(RegisterSuccessState());
 
-            // عرض رسالة النجاح
             if (!context.mounted) return;
 
             delightfulToast(
@@ -232,32 +187,19 @@ class RegisterCubit extends Cubit<RegisterState> {
               toastColor: MainColors.success,
             );
 
-            // تنظيف الحقول
             clearControllers();
 
-            // الانتقال للشاشة الرئيسية أو شاشة تأكيد البريد الإلكتروني
             Future.delayed(Duration.zero, () {
               if (context.mounted) {
-                // if (false/*response.data?.isEmailVerified == false*/) {
-                // Navigator.pushNamedAndRemoveUntil(
-                //   context,
-                //   RoutePaths.emailVerificationPath,
-                //   (route) => false,
-                // );
-                // } else {
-
                 context.read<LayoutCubit>().changeIndex(0);
                 Navigator.pushNamedAndRemoveUntil(
                   context,
                   RoutePaths.layoutPath,
                   (route) => false,
                 );
-
-                // }
               }
             });
           } else {
-            // البيانات فارغة رغم النجاح
             log("⚠️ استجابة فارغة من الخادم");
             registerLoader = false;
             emit(RegisterFailedState("حدث خطأ غير متوقع"));
@@ -270,7 +212,6 @@ class RegisterCubit extends Cubit<RegisterState> {
         },
       );
     } catch (e) {
-      // معالجة الأخطاء غير المتوقعة
       log("💥 خطأ غير متوقع في التسجيل: $e");
       registerLoader = false;
       if (e is ServerException) {
@@ -293,7 +234,6 @@ class RegisterCubit extends Cubit<RegisterState> {
     }
   }
 
-  /// دالة التسجيل مع إعادة المحاولة
   Future<void> registerWithRetry(
     BuildContext context, {
     int maxRetries = 3,
@@ -307,19 +247,16 @@ class RegisterCubit extends Cubit<RegisterState> {
 
       await register(context);
 
-      // إذا نجح التسجيل، اخرج من الحلقة
       if (state is RegisterSuccessState) {
         break;
       }
 
-      // انتظار قبل المحاولة التالية (إلا في المحاولة الأخيرة)
       if (attemptCount < maxRetries) {
         await Future.delayed(Duration(seconds: attemptCount * 2));
       }
     }
   }
 
-  /// تنظيف الحقول
   void clearControllers() {
     firstNameController.clear();
     lastNameController.clear();
@@ -332,7 +269,6 @@ class RegisterCubit extends Cubit<RegisterState> {
     selectedGender = "female";
   }
 
-  /// تنظيف الموارد
   @override
   Future<void> close() {
     firstNameController.dispose();

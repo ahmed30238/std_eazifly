@@ -20,7 +20,6 @@ class JoinSessionErrorState extends MyProgramsState {
   JoinSessionErrorState(this.errorMessage);
 }
 
-// States for changeSessionStatus
 class ChangeSessionStatusSuccessState extends MyProgramsState {}
 
 class ChangeSessionStatusLoadingState extends MyProgramsState {}

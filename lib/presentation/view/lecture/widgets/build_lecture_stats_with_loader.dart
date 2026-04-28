@@ -6,11 +6,6 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 Widget buildLectureStatsWithLoading(MyProgramsCubit cubit, int index) {
   var programData = cubit.getAssignedChildrenToProgramEntity?.data?[index];
 
-  // if (programData == null) {
-  //   return buildLoadingContainer(height: 120.h);
-  // }
-
-  // تحديد حالة المحاضرة
   LectureStatesEnum lectureState = LectureStateHelper.getLectureState(
     nextSession: programData?.nextSession?.sessionDatetime.toString(),
     nextSessionDuration: int.tryParse(
@@ -18,7 +13,6 @@ Widget buildLectureStatsWithLoading(MyProgramsCubit cubit, int index) {
     ),
   );
 
-  // حساب الوقت المتبقي/المنقضي
   String timeDifference = LectureStateHelper.getTimeDifference(
     nextSession: programData?.nextSession?.sessionDatetime?.toString(),
     nextSessionDuration: int.tryParse(
@@ -29,9 +23,7 @@ Widget buildLectureStatsWithLoading(MyProgramsCubit cubit, int index) {
   return LectureStats(
     status: lectureState,
     reJoin: lectureState == LectureStatesEnum.started,
-    onRejoinTap: () {
-      // كود إعادة الدخول
-    },
+    onRejoinTap: () {},
     nextLecture:
         programData?.nextSession?.sessionDatetime?.toString().substring(
           0,

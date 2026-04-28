@@ -27,15 +27,12 @@ Future<void> confirmSelection(
   log("===============================");
 
   try {
-    // التحقق من وجود? fullDate
     if (cubit.selectedTimeSlotData?.fullDate == null ||
         cubit.selectedTimeSlotData?.fullDate.toString().isEmpty == true) {
       throw Exception("التاريخ غير متاح للوقت المحدد");
     }
 
-    // التحقق من اكتمال البيانات
     if (cubit.isScheduleDataComplete()) {
-      // استدعاء تغيير موعد الجلسة
       await cubit.changeSessionDate(sessionId: sessionId, context: context);
 
       if (!context.mounted) return;
@@ -43,13 +40,11 @@ Future<void> confirmSelection(
       if (navigateToMyPrograms) {
         Navigator.pushReplacementNamed(context, RoutePaths.layoutPath);
       } else {
-        // حفظ المعلومات المطلوبة قبل استخدام context
         final userId = lectureCubit.userId;
         final programId = lectureCubit.currentProgramId;
 
         back(context);
 
-        // استدعاء getProgramSessions
         lectureCubit.getProgramSessions(programId: programId, userId: userId);
       }
     } else {
@@ -86,7 +81,6 @@ List<MapEntry<String, List<GetInstructorAvailabilitieDayModel>?>> dayList(
     "Friday": availabilityData?.friday,
   };
 
-  // تصفية الأيام التي تحتوي على بيانات فقط
   final filteredDaysMap = Map.fromEntries(
     daysMap.entries.where(
       (entry) => entry.value != null && entry.value!.isNotEmpty,

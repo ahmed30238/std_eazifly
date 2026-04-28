@@ -69,7 +69,6 @@ class _ChosenStudentBodyState extends State<ChosenStudentBody> {
               return const Center(child: CircularProgressIndicator());
             } else if (!cubit.getMyChildrenLoader &&
                 cubit.getMyChildrenEntity?.data != null) {
-              // الشرط المُصحح: عدم التحميل ووجود البيانات
               final childrenList = cubit.getMyChildrenEntity?.data;
               final chosen = cubit.chosen;
 
@@ -98,7 +97,6 @@ class _ChosenStudentBodyState extends State<ChosenStudentBody> {
                           value: chosen.length > index ? chosen[index] : false,
                           onChanged: (value) {
                             cubit.changeChosen(index, context);
-                            // cubit.fillAddedUsersIds(index, context);
                           },
                         ),
                         Expanded(
@@ -139,34 +137,20 @@ class _ChosenStudentBodyState extends State<ChosenStudentBody> {
             height: 48.h,
             width: 343.w,
             radius: 16.r,
-            onPressed:
-                // cubit.stepperIndex == 1
-                //     ?
-                () {
-                  if (cubit.addedUsersIds.isEmpty) {
-                    delightfulToast(
-                      message: "يرجي اختيار احد الطلاب",
-                      context: context,
-                    );
-                    return;
-                  } else {
-                    // if (cubit.getOrderDetailsEntity?.data?.group != null) {
-                      log("message");
-                    // }
-                    // else {
-                      cubit.incrementStepperIndex(context, widget.programId);
-                      cubit.fillAddedChildrenData();
-                    // }
-                  }
-                },
-            // : () {
-            //     if (cubit.getInstructorsEntity?.data != null &&
-            //         cubit.getInstructorsEntity!.data!.isNotEmpty) {
-            //       cubit.createMeetingSessions();
-            //     } else {
-            //       delightfulToast(message: "غير متوفر", context: context);
-            //     }
-            //   },
+            onPressed: () {
+              if (cubit.addedUsersIds.isEmpty) {
+                delightfulToast(
+                  message: "يرجي اختيار احد الطلاب",
+                  context: context,
+                );
+                return;
+              } else {
+                log("message");
+
+                cubit.incrementStepperIndex(context, widget.programId);
+                cubit.fillAddedChildrenData();
+              }
+            },
           ),
         ),
         16.ph,

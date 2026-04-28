@@ -67,20 +67,17 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
     try {
       await audioPlayer.setUrl(widget.audioUrl);
 
-      // Listen to player state changes
       audioPlayer.playerStateStream.listen((state) {
         if (mounted) {
           setState(() {
             isPlaying = state.playing;
           });
 
-          // Handle playing state
           if (state.playing &&
               state.processingState != ProcessingState.completed) {
             animationController.repeat();
             widget.onPlaying?.call();
           } else {
-            // Stop animation when paused or completed
             animationController.stop();
             if (!state.playing &&
                 state.processingState != ProcessingState.completed) {
@@ -88,7 +85,6 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
             }
           }
 
-          // Handle completion
           if (state.processingState == ProcessingState.completed) {
             setState(() {
               isPlaying = false;
@@ -101,7 +97,6 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
         }
       });
 
-      // Listen to duration changes
       audioPlayer.durationStream.listen((duration) {
         if (mounted && duration != null) {
           setState(() {
@@ -111,7 +106,6 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
         }
       });
 
-      // Listen to position changes
       audioPlayer.positionStream.listen((position) {
         if (mounted && totalDuration.inMilliseconds > 0) {
           setState(() {
@@ -182,7 +176,6 @@ class _VoiceMessageWidgetState extends State<VoiceMessageWidget>
       if (isPlaying) {
         await audioPlayer.pause();
       } else {
-        // If the audio has completed, seek to the beginning before playing
         if (audioPlayer.processingState == ProcessingState.completed) {
           await audioPlayer.seek(Duration.zero);
         }
@@ -390,15 +383,13 @@ class WaveformPainter extends CustomPainter {
       ..strokeWidth = 2.0;
 
     final barWidth = size.width / barsCount;
-    final random = Random(42); // Fixed seed for consistent waveform
+    final random = Random(42);
 
     for (int i = 0; i < barsCount; i++) {
       final x = i * barWidth + barWidth / 2;
 
-      // Generate consistent random heights for the waveform
       final baseHeight = (random.nextDouble() * 0.7 + 0.3) * size.height;
 
-      // Add animation effect only when playing
       double height = baseHeight;
       if (isPlaying) {
         final animationOffset =
@@ -406,11 +397,9 @@ class WaveformPainter extends CustomPainter {
         height = baseHeight * (1 + animationOffset);
       }
 
-      // Determine color based on progress
       final barProgress = i / barsCount;
       paint.color = barProgress <= progress ? activeColor : inactiveColor;
 
-      // Draw the bar
       final startY = (size.height - height) / 2;
       final endY = startY + height;
 

@@ -2,7 +2,7 @@ enum MessageTypeEnum { text, image, voiceMessage }
 
 class Message {
   final MessageTypeEnum type;
-  final String content; // Could be text, image URL, or voice file path
+  final String content;
   final bool isSender;
   final String createdAt;
 

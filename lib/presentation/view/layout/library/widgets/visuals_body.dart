@@ -14,7 +14,6 @@ class VisualsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     var cubit = context.read<LibraryCubit>();
 
-    // var lang = context.loc!;
     return BlocBuilder<LibraryCubit, LibraryState>(
       builder: (context, state) {
         if (state is LibraryCategoriesErrorState) {
@@ -71,7 +70,7 @@ class VisualsBodyItem extends StatelessWidget {
         right: 16.w,
         left: 16.w,
         top: index != 0 ? 0 : 16.h,
-        bottom: index == 3 ? 16.h : 0, // todo last item list length - 1
+        bottom: index == 3 ? 16.h : 0,
       ),
       width: 343.w,
       decoration: BoxDecoration(
@@ -151,7 +150,7 @@ class VisualsBodyItem extends StatelessWidget {
                 borderRadius: 12.cr,
                 btnColor: MainColors.surface,
                 height: 26.h,
-                // color:
+
                 textColor: MainColors.primary,
                 text: "أضف إلى مكتبتك",
                 onTap: () {

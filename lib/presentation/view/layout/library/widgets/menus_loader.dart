@@ -12,9 +12,7 @@ class LibraryMenuListItemShimmer extends StatelessWidget {
         right: 16.w,
         left: 16.w,
         top: index == 0 ? 16.h : 0,
-        bottom: index == 5
-            ? 16.h
-            : 0, // أو استخدم list.length - 1 في مكان الاستدعاء
+        bottom: index == 5 ? 16.h : 0,
       ),
       padding: EdgeInsets.all(8.r),
       height: 96.h,

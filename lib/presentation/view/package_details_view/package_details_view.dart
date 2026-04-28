@@ -22,7 +22,7 @@ class PackageDetailsView extends StatelessWidget {
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                // padding: EdgeInsets.symmetric(horizontal: 16.w),
+
                 children: [
                   16.ph,
                   StudentStats(
@@ -37,10 +37,9 @@ class PackageDetailsView extends StatelessWidget {
                   ),
                   16.ph,
                   Expanded(
-                    // height: (12 * 241) + 16,
                     child: ListView.separated(
                       padding: EdgeInsets.only(bottom: 16.h),
-                      // physics: const NeverScrollableScrollPhysics(),
+
                       shrinkWrap: true,
                       itemBuilder: (context, index) =>
                           PackageContentsItem(index: index),

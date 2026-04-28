@@ -164,7 +164,7 @@ class ProperScheduleBody extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // ! second screen
+
                       Column(
                         children: [
                           Expanded(

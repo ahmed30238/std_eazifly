@@ -2,7 +2,7 @@ import 'package:eazifly_student/core/component/separated_widget.dart';
 import 'package:eazifly_student/presentation/controller/lecture/lecture_cubit.dart';
 import 'package:eazifly_student/presentation/view/lecture/widgets/report_item.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
-import 'package:intl/intl.dart'; // للتعامل مع التواريخ
+import 'package:intl/intl.dart';
 
 class ReportBody extends StatelessWidget {
   const ReportBody({super.key});

@@ -11,16 +11,13 @@ class LoginToJson {
     required this.password,
   });
 
-  // التحقق من وجود بيانات تسجيل دخول
   bool get isValid {
     return (phone?.trim().isNotEmpty == true) ||
         (email?.trim().isNotEmpty == true) ||
         (userName?.trim().isNotEmpty == true);
   }
 
-  // الحصول على بيانات تسجيل الدخول
   MapEntry<String, String>? get loginCredential {
-    // الأولوية: هاتف > إيميل > اسم مستخدم
     if (phone?.trim().isNotEmpty == true) {
       return MapEntry("phone", phone!.trim());
     }
@@ -33,7 +30,6 @@ class LoginToJson {
     return null;
   }
 
-  // تحويل إلى JSON
   Map<String, dynamic> toJson() {
     final credential = loginCredential;
     if (credential == null) {

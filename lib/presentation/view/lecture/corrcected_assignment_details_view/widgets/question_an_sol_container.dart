@@ -10,7 +10,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
   final String answerText;
   final String teacherFeedback;
   final List<String> studentAttachments;
-  // final List<String> teacherAttachments;
+
   final String? studentVoiceNote;
   final String? teacherVoiceNote;
   final double? studentVoiceDuration;
@@ -25,7 +25,7 @@ class QuestionAndSolutionContainer extends StatelessWidget {
     required this.answerText,
     required this.teacherFeedback,
     required this.studentAttachments,
-    // required this.teacherAttachments,
+
     this.studentVoiceNote,
     this.teacherVoiceNote,
     this.studentVoiceDuration,
@@ -37,7 +37,6 @@ class QuestionAndSolutionContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<LectureCubit>();
-    // final isPassed = isCorrected && (int.tryParse(mark) ?? 0) >= (int.tryParse(fullMark) ?? 10) / 2;
 
     return SingleChildScrollView(
       child: Container(
@@ -50,10 +49,6 @@ class QuestionAndSolutionContainer extends StatelessWidget {
           children: [
             16.ph,
 
-            // النتيجة العامة
-            // if (isCorrected) _buildResultStatus(isPassed),
-
-            // عنوان السؤال
             Text(
               "نص السؤال",
               style: MainTextStyle.boldTextStyle(
@@ -66,14 +61,12 @@ class QuestionAndSolutionContainer extends StatelessWidget {
             Text(title, style: MainTextStyle.mediumTextStyle(fontSize: 12)),
             16.ph,
 
-            // إجابة الطالب
             _buildSectionHeader("إجابة الطالب"),
             8.ph,
 
             Text(answerText, style: MainTextStyle.boldTextStyle(fontSize: 14)),
             8.ph,
 
-            // مرفقات الطالب
             if (studentAttachments.isNotEmpty)
               _buildAttachments(
                 studentAttachments,
@@ -81,7 +74,6 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                 cubit: cubit,
               ),
 
-            // تسجيل صوتي للطالب
             if (studentVoiceNote != null && studentVoiceNote!.isNotEmpty)
               _buildVoiceNote(
                 studentVoiceNote!,
@@ -92,7 +84,6 @@ class QuestionAndSolutionContainer extends StatelessWidget {
                 },
               ),
 
-            // تقييم المعلم (يظهر فقط إذا تم التصحيح)
             if (isCorrected) ...[
               _buildSectionHeader("تقييم المعلم"),
               8.ph,
@@ -103,11 +94,6 @@ class QuestionAndSolutionContainer extends StatelessWidget {
               ),
               8.ph,
 
-              // مرفقات المعلم
-              // if (teacherAttachments.isNotEmpty)
-              //   _buildAttachments(teacherAttachments, isStudent: false),
-
-              // تسجيل صوتي للمعلم
               if (teacherVoiceNote != null && teacherVoiceNote!.isNotEmpty)
                 _buildVoiceNote(
                   teacherVoiceNote!,
@@ -125,43 +111,6 @@ class QuestionAndSolutionContainer extends StatelessWidget {
       ),
     );
   }
-
-  // Widget _buildResultStatus(bool isPassed) {
-  //   return Container(
-  //     padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 16.w),
-  //     margin: EdgeInsets.only(bottom: 16.h),
-  //     decoration: BoxDecoration(
-  //       color: isPassed ? MainColors.lightgreenTeal : MainColors.lightRed,
-  //       borderRadius: BorderRadius.circular(8.r),
-  //     ),
-  //     child: Row(
-  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //       children: [
-  //         Text(
-  //           "النتيجة: $mark/$fullMark",
-  //           style: MainTextStyle.boldTextStyle(
-  //             fontSize: 14,
-  //             color: MainColors.blackText,
-  //           ),
-  //         ),
-  //         Container(
-  //           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-  //           decoration: BoxDecoration(
-  //             color: isPassed ? MainColors.greenTeal : MainColors.red,
-  //             borderRadius: BorderRadius.circular(16.r),
-  //           ),
-  //           child: Text(
-  //             isPassed ? "ناجح" : "راسب",
-  //             style: MainTextStyle.mediumTextStyle(
-  //               fontSize: 12,
-  //               color: Colors.white,
-  //             ),
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   Widget _buildSectionHeader(String title) {
     return Align(
@@ -268,15 +217,14 @@ class QuestionAndSolutionContainer extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
           child: VoiceMessageWidget(
             areaWidth: 300.w,
-            // isFile: false,
+
             audioUrl: audioUrl,
-            // duration: duration,
+
             activeSliderColor: isStudent
                 ? MainColors.primary
                 : MainColors.success,
-            // showPlayButton: true,
+
             onPlaying: onPlayingAdio,
-            // showCounter: true,
           ),
         ),
         12.ph,
@@ -297,22 +245,8 @@ class QuestionAndSolutionContainer extends StatelessWidget {
         context: context,
         title: title,
       );
-
-      // افتح ملف PDF باستخدام PDF viewer
-      // يمكن استخدام حزمة مثل: flutter_pdfview
-      // PdfViewer.openFile(fileUrl);
     } else {
       showFullScreenImage(context, fileUrl);
-      // عرض الصورة في وضع ملء الشاشة
-      // يمكن استخدام حزمة مثل: photo_view
-      // Navigator.push(context, MaterialPageRoute(
-      //   builder: (_) => PhotoViewGallery.builder(
-      //     itemCount: 1,
-      //     builder: (_, index) => PhotoViewGalleryPageOptions(
-      //       imageProvider: NetworkImage(fileUrl),
-      //     ),
-      //   ),
-      // ));
     }
   }
 }

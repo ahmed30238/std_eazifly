@@ -25,7 +25,7 @@ class ViewAllNextSessions extends StatelessWidget {
             ),
           ),
           24.ph,
-          // إضافة Hero Widget مع نفس الـ tag
+
           const Expanded(
             child: Hero(
               tag: "next_lectures_hero",

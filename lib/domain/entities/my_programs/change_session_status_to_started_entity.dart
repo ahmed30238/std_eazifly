@@ -1,5 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 import '../../../data/models/my_programs/change_session_status_to_started_model.dart';
+
 class ChangeSessionStatusToStartedEntity {
   @JsonKey(name: "data")
   ChangeSessionStatusToStartedDataModel? data;

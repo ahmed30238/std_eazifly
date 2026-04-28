@@ -16,7 +16,6 @@ class RecordSecondState extends ChatsState {}
 
 class RecordThirdState extends ChatsState {}
 
-// GetMyChats States
 class GetMyChatsLoadingState extends ChatsState {}
 
 class GetMyChatsSuccessState extends ChatsState {}

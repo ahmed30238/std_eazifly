@@ -139,8 +139,7 @@ class EssayReportQuestion extends StatelessWidget {
           (element) =>
               element.id! ==
               int.tryParse(question?.reportQuestionAnswerId ?? ""),
-          orElse: () =>
-              GetReportQuestionsOptionModel(), // أو يمكنك إنشاء object فارغ
+          orElse: () => GetReportQuestionsOptionModel(),
         )
         .title;
     return Container(

@@ -2,7 +2,6 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 import 'package:shimmer/shimmer.dart';
 
 class LibraryFavouriteListItemShimmer extends StatelessWidget {
-  // final int index;
   const LibraryFavouriteListItemShimmer({super.key});
 
   @override
@@ -20,7 +19,6 @@ class LibraryFavouriteListItemShimmer extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Image placeholder
             Container(
               height: 80.h,
               width: 80.h,

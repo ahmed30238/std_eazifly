@@ -11,7 +11,7 @@ class QTypeTextedContainer extends StatelessWidget {
     "صح وخطأ": "true_false",
     "true_false": "true_false",
     "أختيار من متعدد": "multiple_choice",
-    "اختيار من متعدد": "multiple_choice", // بدون همزة
+    "اختيار من متعدد": "multiple_choice",
     "multiple_choice": "multiple_choice",
   };
 

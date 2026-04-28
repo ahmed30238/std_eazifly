@@ -6,12 +6,8 @@ import 'package:eazifly_student/presentation/view/subscription_details_view/widg
 
 class CompletePaymentProcessView extends StatefulWidget {
   final int itemId;
-  // final bool isFromLibrary;
-  const CompletePaymentProcessView({
-    super.key,
-    required this.itemId,
-    // this.isFromLibrary = false,
-  });
+
+  const CompletePaymentProcessView({super.key, required this.itemId});
 
   @override
   State<CompletePaymentProcessView> createState() =>
@@ -58,7 +54,6 @@ class _CompletePaymentProcessViewState
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Handle different states
               if (cubit.getProgramPaymentMethodLoader) {
                 return const PaymentMethodsLoader();
               }
@@ -67,7 +62,6 @@ class _CompletePaymentProcessViewState
                 return Center(child: Text('Error: ${state.errorMessage}'));
               }
 
-              // Success state
               var paymentMethodsList =
                   cubit.getProgramPaymentMethodsEntity?.data;
 

@@ -49,7 +49,6 @@ class SpecifyTimeslotWidget extends StatelessWidget {
 
                 final times = selectedDayEntry.value ?? [];
 
-                // افتح Dialog بالساعات
                 final selectedTime = await showDialog<String>(
                   context: context,
                   builder: (context) {
@@ -62,10 +61,10 @@ class SpecifyTimeslotWidget extends StatelessWidget {
                           shrinkWrap: true,
                           gridDelegate:
                               SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2, // عدد الأعمدة
+                                crossAxisCount: 2,
                                 crossAxisSpacing: 8.w,
                                 mainAxisSpacing: 8.h,
-                                childAspectRatio: 2.5, // شكل المربع (عرض × طول)
+                                childAspectRatio: 2.5,
                               ),
                           itemCount: times.length,
                           itemBuilder: (context, index) {

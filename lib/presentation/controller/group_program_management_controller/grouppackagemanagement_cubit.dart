@@ -1,5 +1,3 @@
-// ignore_for_file: unnecessary_null_comparison
-
 import 'dart:developer';
 
 import 'package:eazifly_student/core/enums/session_type.dart';
@@ -46,7 +44,6 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     required this.getProgramGroupsUseCase,
   }) : super(GroupPackageManagementInitial());
 
-  //! ui
   TabController? fixedDateController;
 
   void initFixedDateTabBarController(TickerProvider vsync) {
@@ -231,12 +228,15 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     ];
   }
 
-  //! TimePicker
   List<TimeOfDay?> selectedTimesOfDay = [];
   List<String> selectedTimes = [];
 
   void initializeSessionTimes(int numberOfSessions) {
-    selectedTimesOfDay = List<TimeOfDay?>.filled(numberOfSessions, null, growable: true);
+    selectedTimesOfDay = List<TimeOfDay?>.filled(
+      numberOfSessions,
+      null,
+      growable: true,
+    );
     selectedTimes = List.filled(numberOfSessions, "24 ساعة", growable: true);
   }
 
@@ -711,9 +711,6 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     int subscriptionId =
         int.tryParse(getOrderDetailsEntity?.data?.subscriptionId ?? "0") ?? 0;
 
-    // بناء الـ appointments بناءً على التاب المختار
-    // tapbarIndex == 0 → RepeatedWeekly (dayController + time)
-    // tapbarIndex == 1 → SpecifyAllSessions (specifyAllDayController + from time)
     List<MeetingAppointment> appointments = [];
     if (tapbarIndex == 0) {
       for (int i = 0; i < dayController.length; i++) {
@@ -789,10 +786,8 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
         createMeetingSessionsLoader = false;
         emit(CreateMeetingSessionsSuccessState());
 
-        // Reset form after successful submission
         _resetFormFields();
 
-        // Move to next student or finish
         incrementSelectedStudentIndex(context);
       },
     );
@@ -860,8 +855,16 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
   List<String> selectedFromTimesDisplay = [];
 
   void initializeFromTimes(int numberOfSessions) {
-    selectedFromTimes = List<TimeOfDay?>.filled(numberOfSessions, null, growable: true);
-    selectedFromTimesDisplay = List.filled(numberOfSessions, "24 ساعة", growable: true);
+    selectedFromTimes = List<TimeOfDay?>.filled(
+      numberOfSessions,
+      null,
+      growable: true,
+    );
+    selectedFromTimesDisplay = List.filled(
+      numberOfSessions,
+      "24 ساعة",
+      growable: true,
+    );
   }
 
   Future<void> showFromTimePickerDialog(
@@ -915,8 +918,8 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     }
     return '';
   }
+
   void _resetFormFields() {
-    // Clear text controllers (these methods work fine)
     for (var c in hoursControllers) {
       c.clear();
     }
@@ -933,23 +936,43 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
       c.clear();
     }
 
-    // Reset time lists - reassign to new empty growable lists
-    selectedTimesOfDay = List<TimeOfDay?>.filled(dayController.length, null, growable: true);
-    selectedTimes = List.filled(dayController.length, "24 ساعة", growable: true);
-    selectedFromTimes = List<TimeOfDay?>.filled(specifyAllDayController.length, null, growable: true);
-    selectedFromTimesDisplay = List.filled(specifyAllDayController.length, "24 ساعة", growable: true);
-    selectedToTimes = List<TimeOfDay?>.filled(specifyAllDayController.length, null, growable: true);
-    selectedToTimesDisplay = List.filled(specifyAllDayController.length, "24 ساعة", growable: true);
+    selectedTimesOfDay = List<TimeOfDay?>.filled(
+      dayController.length,
+      null,
+      growable: true,
+    );
+    selectedTimes = List.filled(
+      dayController.length,
+      "24 ساعة",
+      growable: true,
+    );
+    selectedFromTimes = List<TimeOfDay?>.filled(
+      specifyAllDayController.length,
+      null,
+      growable: true,
+    );
+    selectedFromTimesDisplay = List.filled(
+      specifyAllDayController.length,
+      "24 ساعة",
+      growable: true,
+    );
+    selectedToTimes = List<TimeOfDay?>.filled(
+      specifyAllDayController.length,
+      null,
+      growable: true,
+    );
+    selectedToTimesDisplay = List.filled(
+      specifyAllDayController.length,
+      "24 ساعة",
+      growable: true,
+    );
 
-    // Reset UI state
     selectedLecturerIndex = 0;
     tapbarIndex = 0;
 
-    // Reset tab controllers to first tab
     controller?.animateTo(0);
     fixedDateController?.animateTo(0);
 
-    // Clear specified dates
     specifiedDates = [];
 
     emit(ResetFormState());
@@ -1058,12 +1081,10 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     );
   }
 
-  /// Showing Groups + Filtering Groups — kept for future use
   GetProgramGroupsEntity? getProgramGroupsEntity;
   GetProgramGroupsUseCase getProgramGroupsUseCase;
   bool getProgramGroupsLoader = false;
 
-  // kept for future re-enable of group programs
   bool isGroupProgram(String programId) =>
       getOrderDetailsEntity?.data?.programIds?[programId] ==
       SessionType.oneToMany.requestValue;

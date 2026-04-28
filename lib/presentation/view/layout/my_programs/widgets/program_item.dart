@@ -48,7 +48,6 @@ class ProgramItem extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // الصورة
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12.r),
                     child: AvatarImage(
@@ -59,7 +58,7 @@ class ProgramItem extends StatelessWidget {
                     ),
                   ),
                   12.pw,
-                  // الاسم والوصف
+
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

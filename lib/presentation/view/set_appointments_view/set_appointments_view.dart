@@ -29,7 +29,6 @@ class _SetAppointmentsViewState extends State<SetAppointmentsView>
 
   @override
   Widget build(BuildContext context) {
-    // var cubit = SetappointmentsCubit.get(context);
     var lang = context.loc!;
     return Scaffold(
       appBar: CustomAppBar(
@@ -54,8 +53,7 @@ class _SetAppointmentsViewState extends State<SetAppointmentsView>
                   ),
                 ),
                 12.ph,
-                // دي المفروض تعرض ليستة الطلاب اللي اختارتهم من الصفحة اللي فاتت
-                // ولما اخلص تسجيل طالب في البرنامج دا اعلم عليه علامة صح
+
                 const StudentsList(),
                 32.ph,
                 Text(
@@ -63,9 +61,9 @@ class _SetAppointmentsViewState extends State<SetAppointmentsView>
                   style: MainTextStyle.boldTextStyle(fontSize: 12),
                 ),
                 8.ph,
-                //! tab bar
+
                 const ScreenTabBar(),
-                //! tab bar view
+
                 ScreenTabbarView(programId: widget.programId),
               ],
             ),

@@ -309,7 +309,6 @@ class ServiceLocator {
       () => RequestToFindInstructorUsecase(baseRepository: sl()),
     );
 
-    // Registering the Factories
     sl.registerLazySingleton<PaymentCubit>(
       () => PaymentCubit(getProgramPaymentMethodsUsecase: sl()),
     );
@@ -325,7 +324,7 @@ class ServiceLocator {
         getHomeQuizzesUsecase: sl(),
         updateFcmTokenUsecase: sl(),
         checkChatUsecase: sl(),
-        // requestToFindInstructorUsecase: sl(),
+
         joinSessionUsecase: sl(),
       ),
     );
@@ -358,12 +357,9 @@ class ServiceLocator {
         getReportQuestionsUsecase: sl(),
       ),
     );
-    // sl.registerLazySingleton<SimpleAudioCubit>(() => SimpleAudioCubit());
+
     sl.registerLazySingleton<ProgramsUnderReviewCubit>(
-      () => ProgramsUnderReviewCubit(
-        getUserOrdersUsecase: sl(),
-        // addNoteUsecase: sl(),
-      ),
+      () => ProgramsUnderReviewCubit(getUserOrdersUsecase: sl()),
     );
     sl.registerLazySingleton<HomeNotificationCubit>(
       () => HomeNotificationCubit(

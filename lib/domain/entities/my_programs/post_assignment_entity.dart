@@ -1,5 +1,3 @@
-// post_assignment_entity.dart
-
 import 'package:json_annotation/json_annotation.dart';
 
 class PostAssignmentEntity {

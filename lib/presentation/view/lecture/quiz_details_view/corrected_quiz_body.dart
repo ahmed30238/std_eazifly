@@ -26,19 +26,16 @@ class CorrectedQuizBody extends StatelessWidget {
               16.ph,
               BlocBuilder<LecturequizCubit, LecturequizState>(
                 builder: (context, state) {
-                  // Show loader while loading
                   if (cubit.getQuizQuestionsLoader) {
                     return const Center(child: CircularProgressIndicator());
                   }
 
                   var quizData = cubit.getQuizQuestionsEntity?.data;
 
-                  // Handle null or empty data
                   if (quizData == null) {
                     return const SizedBox.shrink();
                   }
 
-                  // Parse marks safely
                   double totalMark =
                       double.tryParse(quizData.userAnswer?.totalMark ?? "0") ??
                       0;
@@ -46,7 +43,6 @@ class CorrectedQuizBody extends StatelessWidget {
                       double.tryParse(quizData.userAnswer?.fullMark ?? "0") ??
                       0;
 
-                  // Calculate pass/fail status
                   bool isPassed = fullMark > 0 && totalMark >= (fullMark / 2);
 
                   return StudentStats(
@@ -111,13 +107,11 @@ class CorrectedQuizBody extends StatelessWidget {
                         var userAnswer =
                             quizData?.userAnswer?.questionAnswer?[index];
 
-                        // تحديد ما إذا كان المستخدم قد اختار الإجابة الصحيحة
                         bool isUserAnswerCorrect = false;
                         List<bool> optionsCorrectness = [];
                         int? userSelectedOptionIndex;
 
                         if (question?.type == "multiple_choice") {
-                          // إنشاء قائمة بصحة كل خيار
                           optionsCorrectness =
                               question?.options
                                   ?.map(
@@ -127,7 +121,6 @@ class CorrectedQuizBody extends StatelessWidget {
                                   .toList() ??
                               [];
 
-                          // العثور على فهرس الخيار الذي اختاره المستخدم
                           userSelectedOptionIndex = question?.options
                               ?.indexWhere(
                                 (option) =>
@@ -141,7 +134,6 @@ class CorrectedQuizBody extends StatelessWidget {
                                 optionsCorrectness[userSelectedOptionIndex];
                           }
                         } else if (question?.type == "true_false") {
-                          // للأسئلة صح وخطأ
                           optionsCorrectness =
                               question?.options
                                   ?.map(
@@ -151,7 +143,6 @@ class CorrectedQuizBody extends StatelessWidget {
                                   .toList() ??
                               [];
 
-                          // العثور على فهرس الخيار الذي اختاره المستخدم
                           userSelectedOptionIndex = question?.options
                               ?.indexWhere(
                                 (option) =>
@@ -165,7 +156,6 @@ class CorrectedQuizBody extends StatelessWidget {
                                 optionsCorrectness[userSelectedOptionIndex];
                           }
                         } else if (question?.type == "text") {
-                          // للأسئلة النصية - نقارن النص المكتوب مع الإجابة الصحيحة
                           var correctAnswer = question?.options
                               ?.firstWhere(
                                 (option) => option.optionStatus == "correct",

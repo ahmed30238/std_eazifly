@@ -48,8 +48,6 @@ class ReportsAndComplaintsView extends StatelessWidget {
             itemCount: 3,
           ),
           Container(
-            // padding: EdgeInsets.symmetric(horizontal: 16.w),
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
             decoration: BoxDecoration(
               borderRadius: 8.cr,
               color: MainColors.onPrimary.withValues(alpha: .4),

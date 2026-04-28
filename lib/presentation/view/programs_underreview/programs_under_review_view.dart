@@ -66,7 +66,6 @@ class _ProgramsUnderReviewViewState extends State<ProgramsUnderReviewView> {
                 orderId: order.id.toString(),
                 image: order.programData?.programImage ?? "",
                 state: order.status?.color ?? "",
-                // state depends on the color because of the API response
               );
             },
             itemCount: orders.length,

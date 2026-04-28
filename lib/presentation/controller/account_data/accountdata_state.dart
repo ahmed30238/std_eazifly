@@ -14,7 +14,6 @@ class UpdateProfileErrorState extends AccountdataState {
   UpdateProfileErrorState({required this.errorMessage});
 }
 
-// Logout States
 class LogoutLoadingState extends AccountdataState {}
 
 class LogoutSuccessState extends AccountdataState {}
@@ -24,7 +23,6 @@ class LogoutErrorState extends AccountdataState {
   LogoutErrorState(this.message);
 }
 
-// Account Deletion States
 class DeleteAccountLoadingState extends AccountdataState {}
 
 class DeleteAccountSuccessState extends AccountdataState {}

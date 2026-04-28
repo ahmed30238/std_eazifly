@@ -28,8 +28,8 @@ class ExamBodyCustomTrailing extends StatelessWidget {
           text: studentStatus(status).text,
           onPressed: () {},
         ),
-        4.ph, // إضافة مسافة صغيرة
-        // عرض العلامات فقط إذا لم يكن الامتحان جديد ولديه علامات صحيحة
+        4.ph,
+
         if (!isNewExam && _hasValidGrades()) ...{
           Text(
             "$stdGrade / $quizGrade",
@@ -43,7 +43,6 @@ class ExamBodyCustomTrailing extends StatelessWidget {
     );
   }
 
-  /// التحقق من وجود علامات صحيحة للعرض
   bool _hasValidGrades() {
     return quizGrade.isNotEmpty &&
         stdGrade.isNotEmpty &&
@@ -52,7 +51,6 @@ class ExamBodyCustomTrailing extends StatelessWidget {
         status != StudentStatus.pending;
   }
 
-  /// اختيار لون النص للعلامات بناءً على الحالة
   Color _getGradeTextColor() {
     switch (status) {
       case StudentStatus.successful:
@@ -68,7 +66,6 @@ class ExamBodyCustomTrailing extends StatelessWidget {
   }
 }
 
-/// دالة تحديد ألوان ونصوص الأزرار حسب حالة الطالب
 BtnColors studentStatus(StudentStatus state) {
   switch (state) {
     case StudentStatus.successful:

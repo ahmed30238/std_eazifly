@@ -53,24 +53,20 @@ class _AddSingleIemBottomSheetState extends State<AddSingleIemBottomSheet> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Handle loading state
               if (cubit.getAllItemsLoader || cubit.getAllItemsEntity == null) {
                 return const Center(
                   child: CircularProgressIndicator.adaptive(),
                 );
               }
 
-              // Handle error state
               if (state is GetAllItemsErrorState) {
                 return Center(child: Text('Error: ${state.errorMessage}'));
               }
 
-              // Handle empty state
               if (cubit.getAllItemsEntity?.data?.isEmpty ?? true) {
                 return const Center(child: Text('No items found'));
               }
 
-              // Success state - show list
               return Expanded(
                 child: ListView.separated(
                   physics: const BouncingScrollPhysics(),
@@ -85,7 +81,6 @@ class _AddSingleIemBottomSheetState extends State<AddSingleIemBottomSheet> {
                           .contains(item.id),
                       image: item.image ?? "",
                       onAddTap: () {
-                        // var favPlaylistItems = cubit.getFavouriteListItemsUsingListIdEntity?.data?[0].id;
                         if (cubit.getFavouriteListItemsUsingListIdEntity!.data!
                             .map((e) => e.id)
                             .contains(item.id)) {
@@ -130,9 +125,6 @@ class _AddSingleIemBottomSheetState extends State<AddSingleIemBottomSheet> {
               onPressed: cubit.storeFavouriteListLoader
                   ? () {}
                   : () async {
-                      // await cubit.addSingleItemToFavList(
-                      //     favouriteListId: widget.favListId ?? -1,
-                      //    );
                       back(context);
                     },
               child: cubit.storeFavouriteListLoader

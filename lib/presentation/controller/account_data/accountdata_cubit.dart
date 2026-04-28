@@ -1,5 +1,3 @@
-// ignore_for_file: unnecessary_null_comparison
-
 import 'dart:developer';
 import 'dart:io';
 
@@ -29,11 +27,10 @@ class AccountdataCubit extends Cubit<AccountdataState> {
       firstNameController.text = loginData?.firstName ?? "no name";
       phoneController.text = loginData?.phone ?? "no name";
       whatsAppController.text = loginData?.whatsApp ?? "no name";
-      emailController.text = loginData?.email ?? "no email"; // تم تصحيح هذا
+      emailController.text = loginData?.email ?? "no email";
       userNameController.text = loginData?.userName ?? "";
       ageController.text = loginData?.age.toString() ?? "no age";
 
-      // تحديد الجنس من البيانات المحفوظة
       if (loginData?.gender != null) {
         gender = loginData?.gender == 'male'
             ? GenderEnum.male
@@ -78,7 +75,6 @@ class AccountdataCubit extends Cubit<AccountdataState> {
     try {
       String? imagePath;
 
-      // إذا كان في صورة جديدة
       if (profileImage != null) {
         final File file = profileImage!;
 
@@ -115,7 +111,7 @@ class AccountdataCubit extends Cubit<AccountdataState> {
         (r) {
           updateProfileLoader = false;
           updateProfileEntity = r;
-          // loginData?.age = r.data?.age;
+
           emit(UpdateProfileSuccessState());
         },
       );
@@ -126,12 +122,10 @@ class AccountdataCubit extends Cubit<AccountdataState> {
     }
   }
 
-  // Variables
   bool logoutLoader = false;
   LogoutUsecase logoutUsecase;
   LogoutEntity? logoutEntity;
 
-  // Method
   Future<void> logout(BuildContext context) async {
     logoutLoader = true;
     emit(LogoutLoadingState());
@@ -159,12 +153,10 @@ class AccountdataCubit extends Cubit<AccountdataState> {
     );
   }
 
-  // Variables
   bool deleteAccountLoader = false;
   DeleteAccountUsecase deleteAccountUsecase;
   DeleteAccountEntity? deleteAccountEntity;
 
-  // Method
   Future<void> deleteAccount(BuildContext context) async {
     deleteAccountLoader = true;
     emit(DeleteAccountLoadingState());
@@ -197,7 +189,6 @@ class AccountdataCubit extends Cubit<AccountdataState> {
 
   @override
   Future<void> close() {
-    // إغلاق جميع الكونترولرات
     lastNameController.dispose();
     firstNameController.dispose();
     phoneController.dispose();
@@ -205,7 +196,6 @@ class AccountdataCubit extends Cubit<AccountdataState> {
     emailController.dispose();
     userNameController.dispose();
     ageController.dispose();
-    // image.dispose();
 
     return super.close();
   }

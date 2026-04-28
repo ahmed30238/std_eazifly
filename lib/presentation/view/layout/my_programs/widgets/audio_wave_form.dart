@@ -28,7 +28,6 @@ class AudioWaveformWidget extends StatelessWidget {
   }
 
   List<Widget> _buildWaveBars() {
-    // ارتفاعات مختلفة للموجات لتبدو طبيعية
     List<double> waveHeights = [
       0.3,
       0.7,

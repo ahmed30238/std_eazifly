@@ -166,7 +166,6 @@ class Login extends StatelessWidget {
                           alignment: Alignment.centerLeft,
                           child: TextButton(
                             onPressed: () {
-                              // Navigate to forgot password screen
                               Navigator.pushNamed(
                                 context,
                                 RoutePaths.forgotPasswordView,
@@ -185,7 +184,7 @@ class Login extends StatelessWidget {
                     ),
                   ),
                 ),
-                // الزرار والنص في أسفل الشاشة
+
                 Padding(
                   padding: EdgeInsets.all(16.w),
                   child: Column(

@@ -25,9 +25,7 @@ class PeriodTapBarWidget extends StatelessWidget {
                       innerRadius: 12.r,
                       outerRadius: 12.cr,
                       controller: cubit.controller!,
-                      onTap: (v) {
-                        // Tab change is handled in controller listener
-                      },
+                      onTap: (v) {},
                       tabs: List.generate(cubit.staticMadeTabs.length, (index) {
                         bool isSelected = cubit.controller!.index == index;
                         final key = cubit.staticMadeTabs.keys.elementAt(index);
@@ -46,18 +44,6 @@ class PeriodTapBarWidget extends StatelessWidget {
                         );
                       }),
                     ),
-              // وفر 20%
-              // if (!cubit.getPlanSubscriptionLoader &&
-              //     cubit.controller != null)
-              //   Positioned(
-              //     left: 15.w,
-              //     top: 0.h,
-              //     child: OfferContainer(
-              //       height: 25.h,
-              //       width: 73.w,
-              //       offerText: lang.saveDiscount,
-              //     ),
-              //   ),
             ],
           ),
         );

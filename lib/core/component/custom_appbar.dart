@@ -54,7 +54,6 @@ class CustomAppBar extends AppBar {
          centerTitle: isCenterTitle,
          title: onTitleTapped != null
              ? Row(
-                 // mainAxisAlignment: MainAxisAlignment.center,
                  children: !isDmView!
                      ? [
                          GestureDetector(
@@ -121,7 +120,6 @@ class CustomAppBar extends AppBar {
 }
 
 class CustomNotificationIcon extends StatelessWidget {
-  // final VoidCallback? onTap;
   final bool showBadge;
   const CustomNotificationIcon({super.key, required this.showBadge});
 

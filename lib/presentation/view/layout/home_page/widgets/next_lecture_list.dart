@@ -18,7 +18,6 @@ class NextLectureList extends StatelessWidget {
 
         return oneItem
             ? NextLectureItem(
-                // oneItem: closestSessions?.length == 1,
                 isRejoin: session?.status?.key == "started",
                 onRejoinTap: () {
                   openUrl(session?.meetingUrl ?? "", context);
@@ -31,7 +30,7 @@ class NextLectureList extends StatelessWidget {
                       0,
                   int.tryParse(session?.sessionTime?.split(":")[1] ?? "") ?? 0,
                 ),
-                // "${session?.sessionTime?.substring(0, 5)} ${session?.sessionTimeTo?.substring(0, 5)}",
+
                 title: session?.programTitle ?? "",
                 onTap: () =>
                     Navigator.pushNamed(context, RoutePaths.currentSession),
@@ -50,7 +49,6 @@ class NextLectureList extends StatelessWidget {
                     var session = closestSessions?[index];
 
                     return NextLectureItem(
-                      // oneItem: closestSessions?.length == 1,
                       isRejoin: session?.status?.key == "started",
                       onRejoinTap: () {
                         openUrl(session?.meetingUrl ?? "", context);
@@ -68,7 +66,7 @@ class NextLectureList extends StatelessWidget {
                             ) ??
                             0,
                       ),
-                      // "${session?.sessionTime?.substring(0, 5)} ${session?.sessionTimeTo?.substring(0, 5)}",
+
                       title: session?.programTitle ?? "",
                       onTap: () => Navigator.pushNamed(
                         context,

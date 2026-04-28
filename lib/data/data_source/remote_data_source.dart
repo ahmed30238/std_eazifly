@@ -578,7 +578,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
           throw Exception('Image file does not exist at path: ${data.image}');
         }
       }
-      //
+
       log('FormData fields: ${formData.fields.length}');
       log('FormData files: ${formData.files.length}');
 
@@ -860,7 +860,6 @@ class RemoteDataSource extends BaseRemoteDataSource {
     try {
       FormData formData = FormData();
 
-      // إضافة جميع الحقول النصية
       formData.fields.addAll([
         MapEntry("password_confirmation", data.passwordConfirmation),
         MapEntry("user_name", data.userName),
@@ -874,7 +873,6 @@ class RemoteDataSource extends BaseRemoteDataSource {
         MapEntry("age", data.age),
       ]);
 
-      // إضافة الصورة إذا كانت موجودة
       if (data.image != null && data.image!.isNotEmpty) {
         final File imageFile = File(data.image!);
         if (await imageFile.exists()) {
@@ -968,7 +966,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
   }) async {
     FormData formData = FormData();
     formData.fields.add(MapEntry("library_plan_id", data.libraryPlanId));
-    // إضافة الصورة إذا كانت موجودة
+
     if (data.image != null && data.image!.isNotEmpty) {
       final File imageFile = File(data.image!);
       if (await imageFile.exists()) {
@@ -1444,11 +1442,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       for (var number in data.studentNumber) {
         formData.fields.add(MapEntry("student_number[]", number.toString()));
       }
-      // for (var date in data.startDate) {
-      //   formData.fields.add(MapEntry("start_date[]", date.toString()));
-      // }
 
-      // إضافة الصورة إذا كانت موجودة
       if (data.image != null && data.image!.isNotEmpty) {
         final File imageFile = File(data.image!);
         if (await imageFile.exists()) {
@@ -1468,13 +1462,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
           );
         }
       }
-      //
+
       log('FormData fields: ${formData.fields.length}');
       log('FormData files: ${formData.files.length}');
 
       var response = await NetworkCall().post(
         path: EndPoints.renewOrder,
-        data: formData, // استخدم formData بدلاً من data.toJson()
+        data: formData,
         isMultipart: true,
       );
 
@@ -1529,7 +1523,6 @@ class RemoteDataSource extends BaseRemoteDataSource {
         formData.fields.add(MapEntry("student_number[]", number.toString()));
       }
 
-      // إضافة الصورة إذا كانت موجودة
       if (data.image != null && data.image!.isNotEmpty) {
         final File imageFile = File(data.image!);
         if (await imageFile.exists()) {
@@ -1549,13 +1542,13 @@ class RemoteDataSource extends BaseRemoteDataSource {
           );
         }
       }
-      //
+
       log('FormData fields: ${formData.fields.length}');
       log('FormData files: ${formData.files.length}');
 
       var response = await NetworkCall().post(
         path: EndPoints.upgradeOrder,
-        data: formData, // استخدم formData بدلاً من data.toJson()
+        data: formData,
         isMultipart: true,
       );
 
@@ -1719,7 +1712,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
           }
         }
       }
-      //
+
       log('FormData fields: ${formData.fields.length}');
       log('FormData files: ${formData.files.length}');
 
@@ -1899,7 +1892,6 @@ class RemoteDataSource extends BaseRemoteDataSource {
     try {
       FormData formData = FormData();
 
-      // إضافة جميع الحقول النصية
       formData.fields.addAll([
         MapEntry("age", data.age),
         MapEntry("whats_app", data.whatsApp),
@@ -1912,7 +1904,6 @@ class RemoteDataSource extends BaseRemoteDataSource {
         MapEntry("last_name", data.lastName),
       ]);
 
-      // إضافة الصورة إذا كانت موجودة
       if (data.image != null && data.image!.isNotEmpty) {
         final File imageFile = File(data.image!);
         if (await imageFile.exists()) {
@@ -2346,7 +2337,7 @@ String _extractErrorMessage(dynamic message) {
   if (message is Map<String, dynamic>) {
     for (var value in message.values) {
       if (value is List && value.isNotEmpty) {
-        return value.first.toString(); // أول خطأ في أول قائمة
+        return value.first.toString();
       } else if (value is String) {
         return value;
       }

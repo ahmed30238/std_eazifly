@@ -25,7 +25,6 @@ class MeetingCubit extends Cubit<MeetingState> {
   }
 
   var screens = [
-    //! first body
     const AllItemsList(),
     ListView.builder(
       shrinkWrap: true,

@@ -34,9 +34,7 @@ class RowButtons extends StatelessWidget {
             onPressed: () => Navigator.pushNamed(
               context,
               RoutePaths.lectureView,
-              arguments: {
-                "programId": 1, // TODO
-              },
+              arguments: {"programId": 1},
             ),
             color: MainColors.background,
             radius: 16.r,

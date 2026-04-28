@@ -11,14 +11,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// إضافة enum لحالة الرسالة
-enum MessageStatus {
-  sending, // جاري الإرسال
-  sent, // تم الإرسال
-  delivered, // تم التوصيل
-  read, // تم القراءة
-  failed, // فشل الإرسال
-}
+enum MessageStatus { sending, sent, delivered, read, failed }
 
 class TextMessageItem extends StatelessWidget {
   final bool isLastMesage;
@@ -200,7 +193,7 @@ Widget _buildMessageContent(
             },
             child: AvatarImage(imageUrl: file, width: 200.w, height: 200.h),
           ),
-          // إضافة حالة الرسالة للصور أيضاً
+
           if (message.isSender && messageStatus != null) ...[
             4.ph,
             Align(
@@ -288,7 +281,6 @@ Widget _buildTextWithLinks(Message message, BuildContext context) {
     );
   }
 
-  // إذا لم يتم العثور على روابط، أرجع النص العادي
   if (spans.isEmpty) {
     return Text(
       message.content,
@@ -304,7 +296,6 @@ Widget _buildTextWithLinks(Message message, BuildContext context) {
     );
   }
 
-  // إرجاع النص مع الروابط
   return RichText(
     text: TextSpan(children: spans),
     softWrap: true,

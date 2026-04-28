@@ -1,4 +1,3 @@
-// 2. Change Instructor Use Case
 import 'package:dartz/dartz.dart';
 import 'package:eazifly_student/core/base_usecase/base_usecase.dart';
 import 'package:eazifly_student/core/general_failure/failure.dart';

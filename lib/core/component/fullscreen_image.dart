@@ -1,4 +1,3 @@
-// import 'package:eazifly/core/component/avatar_image.dart';
 import 'package:eazifly_student/core/component/avatar_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -14,24 +13,22 @@ class FullScreenImageView extends StatelessWidget {
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          // الصورة في ملء الشاشة
           Center(
             child: Hero(
-              tag: 'image_hero', // نفس الـ tag المستخدم في الصورة الأصلية
+              tag: 'image_hero',
               child: InteractiveViewer(
-                // يسمح بالتكبير والتصغير
                 minScale: 0.1,
                 maxScale: 4.0,
                 child: AvatarImage(
                   imageUrl: imageUrl,
-                  // fit: BoxFit.contain,
+
                   width: double.infinity,
                   height: double.infinity,
                 ),
               ),
             ),
           ),
-          // زر الإغلاق
+
           SafeArea(
             child: Padding(
               padding: EdgeInsets.all(16.0.r),

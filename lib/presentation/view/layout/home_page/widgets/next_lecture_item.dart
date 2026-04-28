@@ -8,7 +8,6 @@ class NextLectureItem extends StatelessWidget {
   final VoidCallback onRejoinTap;
   final bool isRejoin;
   final String sessionState;
-  // final bool oneItem;
 
   const NextLectureItem({
     super.key,
@@ -19,7 +18,6 @@ class NextLectureItem extends StatelessWidget {
     required this.onRejoinTap,
     required this.isRejoin,
     required this.sessionState,
-    // required this.oneItem,
   });
 
   @override

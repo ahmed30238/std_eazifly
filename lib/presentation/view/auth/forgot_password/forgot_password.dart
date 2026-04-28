@@ -121,7 +121,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             60.ph,
-                            // App Logo
+
                             Container(
                               padding: EdgeInsets.all(24.w),
                               decoration: BoxDecoration(
@@ -162,15 +162,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                               textAlign: TextAlign.center,
                             ),
                             48.ph,
-                            //   Align(
-                            //     child: Text(
-                            //     ,
-                            //     style: MainTextStyle.boldTextStyle(
-                            //     fontSize: 14,
-                            //     color: MainColors.onSecondary,
-                            //     ),
-                            //   ),
-                            // ),
+
                             8.ph,
                             TitledFormFieldItem(
                               iconWidget: 0.ph,
@@ -203,7 +195,7 @@ class ForgotPasswordScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Bottom Section
+
                     Padding(
                       padding: EdgeInsets.all(24.w),
                       child: Column(

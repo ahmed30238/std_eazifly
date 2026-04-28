@@ -41,7 +41,7 @@ class AddtolibrarypackagedetailsCubit
 
   void _createTabController() {
     if (_vsync != null && subscriptionTypeTabs.isNotEmpty) {
-      controller?.dispose(); // Dispose old controller if exists
+      controller?.dispose();
       controller =
           TabController(length: subscriptionTypeTabs.length, vsync: _vsync!)
             ..addListener(() {
@@ -51,9 +51,8 @@ class AddtolibrarypackagedetailsCubit
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeIn,
                 );
-                packageIndex = 0; // Reset package index on tab change
+                packageIndex = 0;
 
-                // Get library plans for selected period
                 final selectedPeriod =
                     getPlanSubscriptionPeriodEntity?.data?[controller!.index];
                 int days = int.tryParse(selectedPeriod?.days ?? "0") ?? -1;
@@ -83,7 +82,6 @@ class AddtolibrarypackagedetailsCubit
     emit(ChangePackageIndexState());
   }
 
-  //! ################### APIS #################
   bool getPlanSubscriptionLoader = false;
   GetPlanSubscriptionPeriodEntity? getPlanSubscriptionPeriodEntity;
   GetPlanSubscriptionPeriodUsecase getPlanSubscriptionUsecase;
@@ -106,13 +104,11 @@ class AddtolibrarypackagedetailsCubit
         getPlanSubscriptionPeriodEntity = success;
         getPlanSubscriptionLoader = false;
 
-        // Clear and populate tabs
         subscriptionTypeTabs.clear();
         final titles = success.data?.map((e) => e.title ?? "").toList() ?? [];
         subscriptionTypeTabs.addAll(titles);
         log("DEBUG: Subscription tabs: $subscriptionTypeTabs");
 
-        // Create tab controller after getting data
         _createTabController();
         if (success.data?.isNotEmpty == true) {
           int days = int.tryParse(success.data?.first.days ?? "0") ?? -1;
@@ -156,7 +152,6 @@ class AddtolibrarypackagedetailsCubit
         getLibraryPlansEntity = success;
         getLibraryPlansLoader = false;
 
-        // Debug API response
         log(
           "DEBUG: API Response - Number of plans: ${success.data?.length ?? 0}",
         );
@@ -168,7 +163,6 @@ class AddtolibrarypackagedetailsCubit
             );
           }
 
-          // Auto-select first plan if planId is still -1 and we have valid data
           if (planId == -1) {
             final firstPlan = success.data!.first;
             if (firstPlan.id != null && firstPlan.id! > 0) {
@@ -295,7 +289,6 @@ class AddtolibrarypackagedetailsCubit
     );
   }
 
-  // Debug method to check current state
   void debugCurrentState() {
     log("=== DEBUG STATE ===");
     log("planId: $planId");
@@ -308,7 +301,7 @@ class AddtolibrarypackagedetailsCubit
   @override
   Future<void> close() {
     controller?.dispose();
-    libraryOrderImage = null; // Clear file reference
+    libraryOrderImage = null;
     return super.close();
   }
 }

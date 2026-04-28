@@ -30,12 +30,10 @@ class _LectureViewState extends State<LectureView>
   late MyProgramsCubit myProgramsCubit;
   final GetStorage storage = GetStorage();
 
-  /// Tutorial setup
   late TutorialCoachMark tutorialCoachMark;
   List<TargetFocus> targets = [];
   GlobalKey btnKey = GlobalKey();
 
-  // Key for storing tutorial completion status
   static const String _lectureTutorialCompletedKey =
       'lecture_tutorial_completed';
 
@@ -50,11 +48,7 @@ class _LectureViewState extends State<LectureView>
         await Future.delayed(const Duration(milliseconds: 100));
 
         if (mounted) {
-          cubit.studentPageViewController.jumpToPage(
-            cubit.currentUserIndex,
-            // duration: const Duration(milliseconds: 300),
-            // curve: Curves.easeInOut,
-          );
+          cubit.studentPageViewController.jumpToPage(cubit.currentUserIndex);
         }
       }
     }
@@ -66,10 +60,7 @@ class _LectureViewState extends State<LectureView>
     myProgramsCubit = context.read<MyProgramsCubit>();
     cubit.initController(this, widget.programId);
     cubit.showProgramDetails(programId: widget.programId);
-    // myProgramsCubit.getAssignedChildrenToProgram(
-    //   programId: widget.programId,
-    // );
-    /// 🟡 Start the tutorial only if not shown before
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Future.delayed(const Duration(milliseconds: 300), () {
         if (!_isTutorialCompleted()) {
@@ -84,17 +75,14 @@ class _LectureViewState extends State<LectureView>
     super.initState();
   }
 
-  // Check if tutorial has been completed before
   bool _isTutorialCompleted() {
     return storage.read(_lectureTutorialCompletedKey) ?? false;
   }
 
-  // Mark tutorial as completed
   void _markTutorialCompleted() {
     storage.write(_lectureTutorialCompletedKey, true);
   }
 
-  ///  Show tutorial coach mark
   void showTutorial() {
     initTargets();
     tutorialCoachMark = TutorialCoachMark(
@@ -103,16 +91,15 @@ class _LectureViewState extends State<LectureView>
       paddingFocus: 8,
       colorShadow: Colors.black.withValues(alpha: 0.8),
       onFinish: () {
-        _markTutorialCompleted(); // Mark as completed when finished
+        _markTutorialCompleted();
       },
       onSkip: () {
-        _markTutorialCompleted(); // Mark as completed when skipped
+        _markTutorialCompleted();
         return true;
       },
     )..show(context: context);
   }
 
-  /// Define what elements to highlight
   void initTargets() {
     targets.clear();
     targets.add(

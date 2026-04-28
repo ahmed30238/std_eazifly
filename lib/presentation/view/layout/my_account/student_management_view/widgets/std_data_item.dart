@@ -9,7 +9,7 @@ import 'package:flutter_svg/svg.dart';
 
 class StudentDataItem extends StatelessWidget {
   final bool hasTrailingIcon;
-  // final int index;
+
   final double? width;
   final VoidCallback? onTrailingIconTap;
   final VoidCallback onChildTap;
@@ -19,7 +19,7 @@ class StudentDataItem extends StatelessWidget {
   final String image;
   const StudentDataItem({
     super.key,
-    // required this.index,
+
     this.width,
     this.onTrailingIconTap,
     this.hasTrailingIcon = true,
@@ -35,12 +35,7 @@ class StudentDataItem extends StatelessWidget {
     return GestureDetector(
       onTap: onChildTap,
       child: Container(
-        padding: EdgeInsets.only(
-          right: 8.w,
-          left: 8.w,
-          // top: index == 0 ? 12 : 0,
-          // bottom: index == 12 ? 12 : 0,
-        ),
+        padding: EdgeInsets.only(right: 8.w, left: 8.w),
         height: 65.h,
         width: width ?? 343.w,
         decoration: BoxDecoration(
@@ -50,7 +45,6 @@ class StudentDataItem extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            //! image
             AvatarImage(
               shape: BoxShape.circle,
               imageUrl: image,
@@ -58,7 +52,7 @@ class StudentDataItem extends StatelessWidget {
               width: 45.w,
             ),
             8.pw,
-            //! name and age
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -83,7 +77,7 @@ class StudentDataItem extends StatelessWidget {
               ],
             ),
             if (hasTrailingIcon) ...{20.pw} else ...{const Spacer()},
-            //! phone
+
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,

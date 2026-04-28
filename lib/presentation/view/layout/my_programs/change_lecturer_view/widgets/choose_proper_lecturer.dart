@@ -11,7 +11,7 @@ class ChooseProperLecturerBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var cubit = context.read<ChangelecturerCubit>();
-    // var lang = context.loc!;
+
     return Column(
       children: [
         44.ph,
@@ -23,46 +23,14 @@ class ChooseProperLecturerBody extends StatelessWidget {
           ),
         ),
         28.ph,
-        // SizedBox(
-        //   height: 157.h,
-        //   child: ListView.separated(
-        //     scrollDirection: Axis.horizontal,
-        //     itemBuilder: (context, index) {
-        //       bool isSelected = cubit.selectedLecturerIndex == index;
-        //       return SuggestedTeachersItem(
-        //         image: "",
-        //         instructorName: "",
-        //         isSelected: isSelected,
-        //         blured: false,
-        //         onTap: () {
-        //           cubit.changeLecturerIndex(index);
-        //         },
-        //       );
-        //     },
-        //     separatorBuilder: (context, index) => 16.pw,
-        //     itemCount: 5,
-        //   ),
-        // ),
-        // if (cubit.getRemainingProgramSessionsEntity != null)
-        // Text(
-        //   lang.chooseAppropriateLecturer,
-        //   style: MainTextStyle.boldTextStyle(
-        //     fontSize: 12,
-        //   ),
-        // ),
-        // 8.ph,
-        //! Instrcutors
+
         BlocBuilder(
           bloc: cubit,
           builder: (context, state) {
-            // Handle loading state
-            if (cubit.getInstructorsLoader
-            // cubit.getInstructorsEntity == null
-            ) {
+            if (cubit.getInstructorsLoader) {
               return SizedBox(height: 130.h, child: buildShimmerLoader());
             }
 
-            // Handle error state (optional)
             if (state is GetInstructorsErrorState) {
               return SizedBox(
                 height: 130.h,
@@ -101,9 +69,6 @@ class ChooseProperLecturerBody extends StatelessWidget {
                       cubit.findInstructor(context: context);
                     },
                   ),
-                  // Text(
-
-                  // ),
                 ),
               );
             }
@@ -155,24 +120,6 @@ class ChooseProperLecturerBody extends StatelessWidget {
           },
         ),
 
-        // BlocBuilder(
-        //   bloc: cubit,
-        //   builder: (context, state) => CustomElevatedButton(
-        //     text: cubit.stepperIndex == 1 ? lang.next : "بدء البرامج",
-        //     color: MainColors.blueTextColor,
-        //     height: 48.h,
-        //     width: 343.w,
-        //     radius: 16.r,
-        //     onPressed: cubit.stepperIndex == 1
-        //         ? () {
-        //             cubit.incrementStepperIndex(context);
-        //             cubit.fillAddedChildrenData();
-        //           }
-        //         : () {
-        //             cubit.createMeetingSessions();
-        //           },
-        //   ),
-        // ),
         const Spacer(),
         32.ph,
         BlocBuilder(

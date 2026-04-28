@@ -77,7 +77,6 @@ class _AudioPlayListViewState extends State<AudioPlayListView> {
                     var isPaid = audioPlayListItem.paymentType == "paid";
                     Color fileColor;
 
-                    // تحديد لون الملف حسب النوع
                     switch (fileType.toLowerCase()) {
                       case 'pdf':
                         fileColor = Colors.red;
@@ -87,13 +86,12 @@ class _AudioPlayListViewState extends State<AudioPlayListView> {
                         break;
                       case 'mp3':
                       case 'audio':
-                        fileColor = Colors.green; // لون أخضر للملفات الصوتية
+                        fileColor = Colors.green;
                         break;
                       default:
                         fileColor = Colors.grey;
                     }
 
-                    // إضافة أيقونة خاصة للملفات الصوتية
                     bool isAudioFile =
                         fileType.toLowerCase() == 'mp3' ||
                         fileType.toLowerCase() == 'audio';
@@ -108,7 +106,7 @@ class _AudioPlayListViewState extends State<AudioPlayListView> {
                       downloadProgress:
                           cubit.downloadingProgress[fileUrl] ?? 0.0,
                       isDownloaded: cubit.downloadedFiles.containsKey(fileUrl),
-                      // إضافة معلومات الملف الصوتي
+
                       isAudioFile: isAudioFile,
                       isCurrentlyPlaying:
                           cubit.currentPlayingUrl == fileUrl && cubit.isPlaying,

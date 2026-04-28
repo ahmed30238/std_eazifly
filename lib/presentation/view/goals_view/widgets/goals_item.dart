@@ -29,7 +29,7 @@ class GoalsItem extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.only(left: 16.w, bottom: 16.h),
         height: 96.h,
-        // Remove fixed width - let it expand to available space
+
         decoration: BoxDecoration(
           color: MainColors.inputFill,
           borderRadius: BorderRadius.circular(20.r),
@@ -40,7 +40,7 @@ class GoalsItem extends StatelessWidget {
           children: [
             const CustomBadge(),
             12.pw,
-            // Wrap the column in Expanded to take remaining space
+
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -48,11 +48,10 @@ class GoalsItem extends StatelessWidget {
                 children: [
                   SizedBox(
                     height: 21.h,
-                    // Remove fixed width here too
+
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        // Wrap title in Flexible to handle overflow
                         Flexible(
                           child: Text(
                             title,
@@ -60,10 +59,10 @@ class GoalsItem extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        8.pw, // Small spacing instead of Spacer
+                        8.pw,
                         const Spacer(),
                         SvgPicture.asset(Assets.iconsCoin),
-                        // 4.pw, // Small spacing
+
                         Text(
                           points,
                           style: MainTextStyle.boldTextStyle(
@@ -75,23 +74,12 @@ class GoalsItem extends StatelessWidget {
                     ),
                   ),
                   8.ph,
-                  // Wrap Html in Flexible to prevent overflow
-                  Flexible(
-                    child: Html(
-                      data: description,
-                      // Add these properties to control Html widget behavior
-                      // style: {
-                      //   "body": Style(
-                      //     // margin: EdgeInsets.zero,
-                      //     // padding: EdgeInsets.zero,
-                      //   ),
-                      // },
-                    ),
-                  ),
+
+                  Flexible(child: Html(data: description)),
                 ],
               ),
             ),
-            // Add some right padding
+
             8.pw,
           ],
         ),

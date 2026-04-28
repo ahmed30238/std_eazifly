@@ -26,7 +26,6 @@ class PackageContainer extends StatelessWidget {
           8.ph,
           Expanded(
             child: ListView.builder(
-              // padding: ,
               physics: const BouncingScrollPhysics(),
               itemBuilder: (context, index) => const PackageFeatureItem(
                 text: "خر تطورات الإدارة والعلوادر موثوقة وحديثة",

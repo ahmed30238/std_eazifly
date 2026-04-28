@@ -14,7 +14,6 @@ class NotificationCubit extends Cubit<NotificationState> {
   }
 
   void changeSwitchState() {
-    //  controller = ValueNotifier<turnedOn>;
     turnedOn = !turnedOn;
 
     emit(ChangeNotificationSwitchState());

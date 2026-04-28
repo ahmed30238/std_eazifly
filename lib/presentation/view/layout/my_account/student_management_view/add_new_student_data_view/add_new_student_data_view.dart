@@ -247,27 +247,6 @@ class _AddNewStudentDataViewState extends State<AddNewStudentDataView>
           32.ph,
         ],
       ),
-      //!NOTUSED
-      // Column(
-      //   children: [
-      //     8.ph,
-      //     BlocBuilder<AddNewStudentDataToProgramCubit,
-      //         AddNewStudentDataToProgramState>(
-      //       builder: (context, state) {
-      //         return CustomLinearPercentIndicator(
-      //           percent: cubit.linearIndicatorPercent,
-      //           alignment: MainAxisAlignment.center,
-      //         );
-      //       },
-      //     ),
-      //     Expanded(child: BlocBuilder<AddNewStudentDataToProgramCubit,
-      //         AddNewStudentDataToProgramState>(
-      //       builder: (context, state) {
-      //         return cubit.bodies[cubit.screenIndex];
-      //       },
-      //     ))
-      //   ],
-      // ),
     );
   }
 }

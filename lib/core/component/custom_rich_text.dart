@@ -10,8 +10,8 @@ class CustomRichText extends StatelessWidget {
   final String? spaceText;
   final TextStyle? spaceStyle;
   final TextStyle? text2Style;
-  final VoidCallback? onText1Tap; // وظيفة النقر للنص الأول
-  final VoidCallback? onText2Tap; // وظيفة النقر للنص الثاني
+  final VoidCallback? onText1Tap;
+  final VoidCallback? onText2Tap;
 
   const CustomRichText({
     super.key,

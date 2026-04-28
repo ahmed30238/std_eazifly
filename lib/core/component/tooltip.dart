@@ -147,14 +147,12 @@ class TooltipPainter extends CustomPainter {
 
     final path = Path();
 
-    // رسم المستطيل الأساسي
     final rect = RRect.fromRectAndRadius(
       Rect.fromLTWH(0, 0, size.width, size.height),
       const Radius.circular(8.0),
     );
     path.addRRect(rect);
 
-    // رسم السهم حسب الاتجاه
     if (showArrow) {
       switch (direction) {
         case TooltipDirection.top:
@@ -189,7 +187,6 @@ class TooltipPainter extends CustomPainter {
   }
 }
 
-// مثال على الاستخدام
 class TooltipExample extends StatelessWidget {
   const TooltipExample({super.key});
 
@@ -219,7 +216,7 @@ class TooltipExample extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 50),
-            // استخدام Tooltip المدمج في Flutter
+
             Tooltip(
               message: 'هذا tooltip بسيط',
               decoration: BoxDecoration(
@@ -246,7 +243,6 @@ class TooltipExample extends StatelessWidget {
   }
 }
 
-// طريقة أخرى باستخدام Overlay
 class OverlayTooltip {
   static OverlayEntry? _overlayEntry;
   static bool _isVisible = false;
@@ -265,7 +261,6 @@ class OverlayTooltip {
     final renderBox = key.currentContext?.findRenderObject() as RenderBox?;
 
     if (renderBox != null) {
-      // final size = renderBox.size;
       final offset = renderBox.localToGlobal(Offset.zero);
 
       _overlayEntry = OverlayEntry(
@@ -291,7 +286,6 @@ class OverlayTooltip {
 
       overlay.insert(_overlayEntry!);
 
-      // إخفاء تلقائي بعد 3 ثوان
       Future.delayed(const Duration(seconds: 3), () {
         hide();
       });

@@ -30,11 +30,5 @@ class Bullet extends Text {
 }
 
 class HtmlBullet extends Html {
-  // ignore: use_super_parameters
-  HtmlBullet(String data, {super.key})
-    : super(
-        // data: data,
-        // key: key,
-        data: '• $data',
-      );
+  HtmlBullet(String data, {super.key}) : super(data: '• $data');
 }

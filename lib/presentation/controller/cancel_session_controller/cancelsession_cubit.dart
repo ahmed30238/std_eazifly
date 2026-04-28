@@ -44,14 +44,6 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
     return allFalse;
   }
 
-  // bool noDateTypeChosen() {
-  //   if (chooseNewDateOption || cancelSession) {
-  //     return false;
-  //   } else {
-  //     return true;
-  //   }
-  // }
-
   void chooseCancelReasons(int index, bool value) {
     cancelSessionReasons[index] = value;
     int reasonId = getCancelReasonsEntity?.data?[index].id ?? -1;
@@ -117,8 +109,6 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
   List<Widget> bodies = [
     const CancelSessionsReasonsBody(),
     const ChooseNewDatesOptionsBody(),
-    // const SpecifyNewDatesBody(),
-    // const ChooseProperLecturerBody(),
   ];
 
   bool getCancelReasonsLoader = false;
@@ -151,10 +141,7 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
 
   Future<void> getInstructorAvailabilities({
     required int userSubscriptionId,
-    // required int duration,
-    // required BuildContext context,
   }) async {
-    // var lectureCubit = context.read<LectureCubit>();
     getInstructorAvailabilitiesLoader = true;
     emit(GetInstructorAvailabilitiesLoadingState());
     final result = await getInstructorAvailabilitiesUsecase.call(
@@ -234,21 +221,16 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
     );
   }
 
-  //! change date
-  // String specifiedDay = "";
   TextEditingController dayController = TextEditingController();
   TextEditingController timeController = TextEditingController();
 
-  // String? selectedDayName;
   TimeOfDay? selectedTime;
   GetInstructorAvailabilitieDayModel? selectedTimeSlotData;
 
-  // تحديث دالة changeSessionDate لتستخدم البيانات المحفوظة
   Future<void> changeSessionDate({
     required int sessionId,
     required BuildContext context,
   }) async {
-    // التحقق من وجود البيانات المطلوبة
     if (dayController.text.isEmpty || selectedTimeSlotData == null) {
       log("Error: Day or time slot data not selected");
       emit(ChangeSessionDateErrorState("يرجى تحديد اليوم والوقت"));
@@ -258,7 +240,6 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
     changeSessionDateLoader = true;
     emit(ChangeSessionDateLoadingState());
 
-    // استخراج الوقت من selectedTimeSlotData بدلاً من timeController
     String startTime = selectedTimeSlotData?.startTime ?? "";
     if (startTime.isEmpty) {
       log("Error: Start time is empty");
@@ -266,13 +247,11 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
       return;
     }
 
-    // التأكد من أن الوقت في فورمات HH:MM
     String formattedTime = startTime;
     if (startTime.length > 5) {
       formattedTime = startTime.substring(0, 5);
     }
 
-    // الحصول على التاريخ المنسق
     String sessionDate = _formatSessionDate();
     if (sessionDate.isEmpty) {
       log("Error: Could not get session date");
@@ -309,14 +288,13 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
       (data) {
         changeSessionDateLoader = false;
         changeSessionDateEntity = data;
-        // Navigator.pushReplacementNamed(context, RoutePaths.layoutPath);
+
         log("Change session date success: ${data.message}");
         emit(ChangeSessionDateSuccessState());
       },
     );
   }
 
-  // دالة لتنسيق التاريخ حسب المطلوب من الـ API
   String _formatSessionDate() {
     if (selectedDate == null) return "";
 
@@ -329,28 +307,24 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
     required String dayName,
     required dynamic timeSlotData,
   }) {
-    // dayController.text = dayName;
     selectedTimeSlotData = timeSlotData;
 
-    // حفظ البيانات في الـ Controllers
     dayController.text = dayName;
     if (timeSlotData != null) {
       timeController.text =
           "${timeSlotData.startTime} - ${timeSlotData.endTime}";
 
-      // طباعة جميع بيانات الـ time slot للتحقق
       log("=== Selected Time Slot Data ===");
       log("Day: $dayName");
       log("Start Time: ${timeSlotData.startTime}");
       log("End Time: ${timeSlotData.endTime}");
-      // log("Full Date: ${timeSlotData.fullDate}");
+
       log("================================");
     }
 
     emit(ChangeSpecifiedDayState());
   }
 
-  // دالة محسنة للتحقق من البيانات قبل الإرسال
   bool isScheduleDataComplete() {
     bool isComplete =
         dayController.text.isNotEmpty &&
@@ -372,10 +346,9 @@ class CancelSessionCubit extends Cubit<CancelSessionState> {
 
   DateTime? selectedDate;
 
-  // تحديث دالة changeSpecifiedDay لتكون أكثر شمولية
   void changeSpecifiedDay(String day, DateTime? date) {
     dayController.text = day;
-    selectedDate = date; // احفظ التاريخ الفعلي
+    selectedDate = date;
     selectedTimeSlotData = null;
     timeController.clear();
     selectedTime = null;

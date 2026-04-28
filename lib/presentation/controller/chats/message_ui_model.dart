@@ -1,11 +1,10 @@
-// في message_ui_model.dart - لو موجود
 import 'package:eazifly_student/data/models/chat_model/get_messages_model.dart';
 
 class MessageUIModel {
   final GetMessagesDatumModel message;
   final bool isSending;
   final bool isFailed;
-  final String? messageType; // إضافة جديدة
+  final String? messageType;
 
   MessageUIModel({
     required this.message,

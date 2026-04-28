@@ -78,7 +78,6 @@ class ProgramGroupCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header: Title and Status
             Row(
               children: [
                 Expanded(
@@ -114,7 +113,6 @@ class ProgramGroupCard extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
 
-            // Plan Title
             Row(
               children: [
                 Icon(
@@ -138,24 +136,20 @@ class ProgramGroupCard extends StatelessWidget {
             ),
             SizedBox(height: 10.h),
 
-            // Details Row
             Row(
               children: [
-                // Duration
                 _buildInfoChip(
                   icon: Icons.calendar_today_outlined,
                   label: '$duration أسبوع',
                 ),
                 SizedBox(width: 10.w),
 
-                // Sessions per week
                 _buildInfoChip(
                   icon: Icons.event_repeat_outlined,
                   label: '$sessionsPerWeek جلسات/أسبوع',
                 ),
                 SizedBox(width: 10.w),
 
-                // Max users
                 _buildInfoChip(
                   icon: Icons.people_outline,
                   label: '$maxUsers مشترك',
@@ -190,8 +184,11 @@ class ProgramGroupsList extends StatelessWidget {
   final GroupPackageManagementCubit cubit;
   final List<GetProgramGroupsDatumEntity> groups;
 
-  const ProgramGroupsList(
-      {super.key, required this.groups, required this.cubit});
+  const ProgramGroupsList({
+    super.key,
+    required this.groups,
+    required this.cubit,
+  });
 
   @override
   Widget build(BuildContext context) {

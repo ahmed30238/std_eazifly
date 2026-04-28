@@ -48,17 +48,14 @@ class _HomeQuizzesState extends State<HomeQuizzes> {
             bloc: cubit,
             builder: (context, state) {
               if (cubit.getHomeQuizzesLoader) {
-                // Show loading indicator while data is being fetched
                 return const Expanded(
                   child: Center(child: CircularProgressIndicator()),
                 );
               }
 
-              // Check if data is loaded or if there's an error
               var quizzes = cubit.getHomeQuizzesEntity?.data;
 
               if (quizzes == null || quizzes.isEmpty) {
-                // Show empty state or error message
                 return Expanded(
                   child: Center(
                     child: Text(

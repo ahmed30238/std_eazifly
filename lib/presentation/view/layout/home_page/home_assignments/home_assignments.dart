@@ -48,14 +48,12 @@ class _HomeAssignmentsState extends State<HomeAssignments> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Handle loading state
               if (cubit.getHomeAssignmentsLoader) {
                 return const Expanded(
                   child: Center(child: CircularProgressIndicator()),
                 );
               }
 
-              // Handle error state
               if (state is GetHomeAssignmentsErrorState) {
                 return Expanded(
                   child: Center(
@@ -90,7 +88,6 @@ class _HomeAssignmentsState extends State<HomeAssignments> {
 
               var assignments = cubit.getHomeAssignmentsEntity?.data;
 
-              // Handle empty state
               if (assignments == null || assignments.isEmpty) {
                 return Expanded(
                   child: Center(
@@ -125,7 +122,6 @@ class _HomeAssignmentsState extends State<HomeAssignments> {
                     var assignment = assignments[index];
                     var date = assignment.createdAt;
 
-                    // تحويل الـ state من السيرفر إلى enum
                     DeliverStatus deliverState = getDeliverStatusFromString(
                       assignments[index].status,
                     );

@@ -62,7 +62,6 @@ class GoalsPercentContainer extends StatelessWidget {
             ),
           ),
 
-          // temporarily
           Container(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             margin: EdgeInsets.symmetric(horizontal: 16.w),

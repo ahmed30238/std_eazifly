@@ -83,13 +83,11 @@ class DmBody extends StatelessWidget {
                         bool isLastElement = index == messages.length - 1;
                         final message = messages[index];
                         log("building message: ${message.message.message}");
-                        String type = "text"; // default
+                        String type = "text";
 
-                        // لو في messageType محفوظ، استخدمه
                         if (message.messageType != null) {
                           type = message.messageType!;
                         } else {
-                          // لو مفيش، استخدم المنطق القديم
                           switch (message.message.fileType) {
                             case "jpg" || "png" || "webp":
                               type = "image";
@@ -98,7 +96,6 @@ class DmBody extends StatelessWidget {
                               type = "voice_message";
                               break;
                             default:
-                              // شوف لو في file path
                               if (message.message.file != null &&
                                   message.message.file!.isNotEmpty) {
                                 String filePath = message.message.file!

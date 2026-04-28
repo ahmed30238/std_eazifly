@@ -25,12 +25,10 @@ class ChangeLecturerReasonBody extends StatelessWidget {
             return BlocBuilder<MyProgramsCubit, MyProgramsState>(
               bloc: programCubit,
               builder: (context, programState) {
-                // Handle loading state with shimmer effect
                 if (programCubit.getAssignedChildrenLoader) {
                   return const ChosenStudentLoader();
                 }
 
-                // Handle error state
                 if (programState is GetAssignedChildrenErrorState) {
                   return SizedBox(
                     height: 98.h,
@@ -44,9 +42,7 @@ class ChangeLecturerReasonBody extends StatelessWidget {
                 }
 
                 var children = programCubit.students;
-                // programCubit.getAssignedChildrenToProgramEntity?.data;
 
-                // Handle empty state
                 if (children.isEmpty) {
                   return SizedBox(
                     height: 98.h,

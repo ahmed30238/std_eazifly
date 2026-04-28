@@ -64,7 +64,7 @@ class _NavigateToLectureViewState extends State<NavigateToLectureView> {
                       width: 216.w,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
                         children: [
                           Text(
                             "إسم البرنامج",
@@ -101,17 +101,15 @@ class _NavigateToLectureViewState extends State<NavigateToLectureView> {
                       ? LectureStatesEnum.finished
                       : LectureStatesEnum.canceled,
                   reJoin: item?.status == "started",
-                  onRejoinTap: () {
-                    // كود إعادة الدخول
-                  },
-                  // nextLecture: nextLec, // الوقت المنسق من الدالة السابقة
+                  onRejoinTap: () {},
+
                   duration: "${item?.duration} دقيقة",
-                  // timeDiff: formattedTimeDiff, // الوقت المنسق من الدالة السابقة
+
                   titleText: const [
                     "المحاضرة التالية",
                     "مدة الجلسة",
                     "حالة الجلسة",
-                  ], // اختياري
+                  ],
                 );
               },
             ),

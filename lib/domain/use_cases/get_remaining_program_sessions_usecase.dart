@@ -4,7 +4,6 @@ import 'package:eazifly_student/core/general_failure/failure.dart';
 import 'package:eazifly_student/domain/base_repo/repo.dart';
 import 'package:eazifly_student/domain/entities/change_instructor/get_remaining_program_sessions_entity.dart';
 
-// 1. Get Remaining Program Sessions Use Case
 class GetRemainingProgramSessionsUsecase
     extends
         BaseUsecase<

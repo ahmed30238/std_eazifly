@@ -83,18 +83,15 @@ class _ProgramsViewState extends State<ProgramsView> {
           BlocBuilder(
             bloc: cubit,
             builder: (context, state) {
-              // Show loader if state is loading
               if (cubit.getProgramsLoading) {
                 return const ProgramsShimmerLoader();
               }
 
-              // Show error message if state is error
               if (state is GetProgramsErrorState) {
                 log("error state");
                 return Center(child: Text(state.errorMessage));
               }
 
-              // Default case (LoadedState or similar)
               var programsList = cubit.getProgramsEntity?.data;
               if (programsList == null || programsList.isEmpty) {
                 log("empty state");

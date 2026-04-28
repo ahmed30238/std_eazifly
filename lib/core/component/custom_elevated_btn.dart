@@ -91,7 +91,6 @@ class CustomMaterialButton extends StatelessWidget {
       onPressed: onPressed,
       child: Center(
         child: FittedBox(
-          // fit: BoxFit.,
           child: Text(
             text,
             style: MainTextStyle.boldTextStyle(
@@ -140,7 +139,6 @@ class CustomElevatedButton extends StatelessWidget {
     return ElevatedButton(
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
-        // side: const BorderSide(color: MainColors.primaryColor),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(radius ?? 0.r),
           side: BorderSide(

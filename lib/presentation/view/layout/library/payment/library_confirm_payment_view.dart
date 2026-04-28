@@ -31,9 +31,9 @@ class _ConfirmPaymentViewState extends State<ConfirmLibraryPaymentView> {
     );
     var orderDetail = libraryCubit.getLibraryPlansEntity?.data?.firstWhere(
       (element) => element.id == libraryCubit.planId,
-      orElse: () => LibraryPlanModel(), // في حالة عدم وجود العنصر
+      orElse: () => LibraryPlanModel(),
     );
-    // var orderData = libraryCubit.getLibraryPlansEntity?.data;
+
     return Scaffold(
       appBar: CustomAppBar(
         context,
@@ -43,11 +43,11 @@ class _ConfirmPaymentViewState extends State<ConfirmLibraryPaymentView> {
       ),
       body: ListView(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
-        // crossAxisAlignment: CrossAxisAlignment.start,
+
         children: [
           Container(
             padding: EdgeInsets.all(12.r),
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
+
             width: double.infinity,
             constraints: BoxConstraints(minHeight: 200.h),
             decoration: BoxDecoration(
@@ -100,7 +100,7 @@ class _ConfirmPaymentViewState extends State<ConfirmLibraryPaymentView> {
           8.ph,
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
+
             height: 82.h,
             width: double.infinity,
             decoration: BoxDecoration(
@@ -222,7 +222,7 @@ class _ConfirmPaymentViewState extends State<ConfirmLibraryPaymentView> {
           16.ph,
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
-            // margin: EdgeInsets.symmetric(horizontal: 16.w),
+
             height: 166.63.h,
             width: double.infinity,
             decoration: BoxDecoration(
@@ -256,7 +256,7 @@ class _ConfirmPaymentViewState extends State<ConfirmLibraryPaymentView> {
                     height: 60.h,
                     width: 60.w,
                   ),
-                ), // todo replace with its icon
+                ),
               ],
             ),
           ),
@@ -264,7 +264,6 @@ class _ConfirmPaymentViewState extends State<ConfirmLibraryPaymentView> {
           BlocBuilder(
             bloc: libraryCubit,
             builder: (context, state) => CustomElevatedButton(
-              // onPressed: () {},
               text: "إتمام الدفع",
               width: 343.w,
               onPressed: libraryCubit.libraryOrderAndSubscriptionLoader
@@ -279,8 +278,6 @@ class _ConfirmPaymentViewState extends State<ConfirmLibraryPaymentView> {
                       }
                       await libraryCubit.libraryOrderAndSubscription(
                         context: context,
-                        // programId: libraryCubit.programId,
-                        // context: context,
                       );
                     },
               color: MainColors.primary,

@@ -4,10 +4,7 @@ import 'package:eazifly_student/presentation/controller/children_controller/chil
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
 
 class ChildrenCubit extends Cubit<ChildrenState> {
-  ChildrenCubit({
-    required this.getChildrenUsecase,
-    // required this.createNewChildUsecase,
-  }) : super(ChildrenInitial());
+  ChildrenCubit({required this.getChildrenUsecase}) : super(ChildrenInitial());
 
   List<bool> chosen = [];
 

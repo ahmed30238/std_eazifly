@@ -1,11 +1,5 @@
-// إضافة enum لحالة الرسالة
-enum MessageStatus {
-  sending, // جاري الإرسال
-  sent, // تم الإرسال بنجاح
-  failed, // فشل الإرسال
-}
+enum MessageStatus { sending, sent, failed }
 
-// تحديث OrderNote class ليشمل المؤشر
 class OrderNote {
   final int? id;
   final String? title;
@@ -14,7 +8,7 @@ class OrderNote {
   final String? type;
   final DateTime? createdAt;
   final Maker? maker;
-  final MessageStatus status; // إضافة المؤشر الجديد
+  final MessageStatus status;
 
   OrderNote({
     this.id,
@@ -24,10 +18,9 @@ class OrderNote {
     this.type,
     this.createdAt,
     this.maker,
-    this.status = MessageStatus.sent, // القيمة الافتراضية
+    this.status = MessageStatus.sent,
   });
 
-  // إضافة copyWith method للتحديث
   OrderNote copyWith({
     int? id,
     String? title,

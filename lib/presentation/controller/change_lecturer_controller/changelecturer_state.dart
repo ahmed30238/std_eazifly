@@ -16,7 +16,6 @@ class ChangeDateTypeIndexState extends ChangelecturerState {}
 
 class ChangeSelectedStdentState extends ChangelecturerState {}
 
-// Change Instructor States
 class ChangeInstructorLoadingState extends ChangelecturerState {}
 
 class ChangeInstructorSuccessState extends ChangelecturerState {}
@@ -26,7 +25,6 @@ class ChangeInstructorErrorState extends ChangelecturerState {
   ChangeInstructorErrorState({required this.errorMessage});
 }
 
-// Get User Subscription Data States
 class GetUserSubscriptionDataLoadingState extends ChangelecturerState {}
 
 class GetUserSubscriptionDataSuccessState extends ChangelecturerState {}
@@ -42,7 +40,6 @@ class ChangeTapBarIndexState extends ChangelecturerState {}
 
 class InitFixedTabBarControllerState extends ChangelecturerState {}
 
-// Get Remaining Program Sessions States
 class GetRemainingProgramSessionsLoadingState extends ChangelecturerState {}
 
 class GetRemainingProgramSessionsSuccessState extends ChangelecturerState {}
