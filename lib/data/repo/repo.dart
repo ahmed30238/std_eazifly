@@ -136,7 +136,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.login(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -146,7 +146,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getPrograms();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -160,7 +160,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -172,7 +172,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.assignProgramReview(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -188,7 +188,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -200,7 +200,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getPlans(programId: programId);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -212,7 +212,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.filterPlans(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -224,7 +224,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.createOrder(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -236,7 +236,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.checkCopoun(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -249,7 +249,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -266,7 +266,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -276,7 +276,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getUserOrders();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -290,7 +290,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -300,7 +300,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getAllLibraryLists();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -312,7 +312,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.storeFavouriteList(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -322,7 +322,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getFavouriteList();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -335,7 +335,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -345,7 +345,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getAllItems();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -359,7 +359,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -372,7 +372,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -388,7 +388,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -402,7 +402,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -414,7 +414,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.createNewChild(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -426,7 +426,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.showLibraryItem(itemId: itemId);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -437,7 +437,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getPlanSubscriptionPeriod();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -449,7 +449,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getLibraryPlans(days: days);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -464,7 +464,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -474,7 +474,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getMyPrograms();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -488,7 +488,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -500,7 +500,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.joinSession(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -513,7 +513,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -525,7 +525,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.changeSessionStatus(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -539,7 +539,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -555,7 +555,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -571,7 +571,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -583,7 +583,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getUserReports(userId: userId);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -597,7 +597,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -611,7 +611,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -625,7 +625,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -639,7 +639,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -657,7 +657,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -673,7 +673,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -685,7 +685,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.submitQuiz(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -701,7 +701,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -717,7 +717,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -729,7 +729,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.sendMessages(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -741,7 +741,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.postAssignment(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -752,7 +752,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getProgramSubscriptions();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -763,7 +763,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getLibrarySubscription();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -777,7 +777,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -789,7 +789,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.renewSubscription(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -799,7 +799,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.showPlan(planId: planId);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -811,7 +811,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.upgradeOrder(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -833,7 +833,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -847,7 +847,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -861,7 +861,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -875,7 +875,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -887,7 +887,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getInstructors(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -901,7 +901,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -913,7 +913,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.addNote(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -925,7 +925,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.cancelSession(data: data);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -941,7 +941,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -958,7 +958,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -969,7 +969,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getCancelSessionReasons();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -985,7 +985,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1002,7 +1002,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1016,7 +1016,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1027,7 +1027,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getChangeInstructorReasons();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1043,7 +1043,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1059,7 +1059,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1073,7 +1073,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1087,7 +1087,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1097,7 +1097,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getHomeLibrary();
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1111,7 +1111,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1123,7 +1123,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getHomeQuizzes(userId: userId);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1135,7 +1135,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.getMyChats(type: type);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1149,7 +1149,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1165,7 +1165,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1179,7 +1179,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1189,7 +1189,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1201,7 +1201,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1213,7 +1213,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1225,7 +1225,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1235,7 +1235,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1247,7 +1247,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1259,7 +1259,7 @@ class Repository extends BaseRepository {
       final result = await baseRemoteDataSource.forgotPassword(email);
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1271,7 +1271,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1283,7 +1283,7 @@ class Repository extends BaseRepository {
     try {
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1298,7 +1298,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1312,7 +1312,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1327,7 +1327,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 
@@ -1341,7 +1341,7 @@ class Repository extends BaseRepository {
       );
       return Right(result);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.errorMessageModel.statusMessage));
+      return Left(ServerFailure(message: e.message));
     }
   }
 }

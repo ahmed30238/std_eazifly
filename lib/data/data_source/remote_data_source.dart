@@ -425,7 +425,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return LoginModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -437,7 +437,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -453,7 +453,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -470,7 +470,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return AssignProgramReviewModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -487,7 +487,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetPlansWithDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -501,7 +501,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetPlansModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -518,7 +518,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return FilterPlansModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -592,16 +592,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
         return CreateOrderModel.fromJson(response?.data);
       } else if (response?.statusCode == 422) {
         throw ServerException(
-          errorMessageModel: ErrorMessageModel(
-            statusMessage: _extractErrorMessage(response?.data['message']),
-          ),
+          message: _extractErrorMessage(response?.data['message']),
         );
       } else {
-        throw ServerException(
-          errorMessageModel: ErrorMessageModel(
-            statusMessage: "حدث خطأ غير متوقع",
-          ),
-        );
+        throw ServerException(message: "حدث خطأ غير متوقع");
       }
     } catch (e) {
       log('Error in createOrder remote: $e');
@@ -621,7 +615,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CheckCopounModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -637,7 +631,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramPaymentMethodsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -657,7 +651,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetPaymentMethodDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -669,7 +663,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetUserOrdersModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -683,7 +677,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetLibraryCategoriesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -695,7 +689,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetAllLibraryListsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -745,7 +739,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       } else {
         log('Store Fav Error response: ${response?.data}');
         throw ServerException(
-          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+          message: ErrorMessageModel.fromjson(response?.data).statusMessage,
         );
       }
     } catch (e) {
@@ -761,7 +755,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetFavouriteListModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -776,7 +770,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetFavouriteListItemsUsingListIdModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -788,7 +782,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetAllItemsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -805,7 +799,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return AddSingleItemToFavListModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -821,7 +815,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetListItemsUsingListIdModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -838,7 +832,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return LikeItemModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -854,7 +848,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetMyChildrenModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -917,7 +911,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       } else {
         log('UpdateProfile Error response: ${response?.data}');
         throw ServerException(
-          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+          message: ErrorMessageModel.fromjson(response?.data).statusMessage,
         );
       }
     } catch (e) {
@@ -935,7 +929,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ShowLibraryItemModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -949,7 +943,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetPlanSubscriptionPeriodModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -963,7 +957,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetLibraryPlansModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1005,7 +999,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return LibraryOrderAndSubscriptionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1017,7 +1011,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetMyProgramsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1033,7 +1027,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetSessionDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1050,7 +1044,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return JoinSessionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1068,7 +1062,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetAssignedChildrenToProgramModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1082,7 +1076,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ChangeSessionStatusModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1098,7 +1092,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ShowProgramDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1115,7 +1109,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramSessionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1135,7 +1129,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramAssignmentsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1149,7 +1143,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetUserReportsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1163,7 +1157,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetUserFeedbacksModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1179,7 +1173,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetContentChapterModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1195,7 +1189,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetChapterLessonsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1211,7 +1205,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CompleteChapterLessonModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1233,7 +1227,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetQuizQuestionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1250,7 +1244,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetUserQuizzesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1265,7 +1259,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return SubmitQuizModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1285,7 +1279,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetAssignmentDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1303,7 +1297,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetMessagesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1352,16 +1346,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return SendMessagesModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 
@@ -1381,16 +1369,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return PostAssignmentModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 
@@ -1404,7 +1386,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramSubscriptionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1419,7 +1401,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetLibrarySubscriptionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1436,7 +1418,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CancelSubscriptionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1501,7 +1483,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       } else {
         log('Error response: ${response?.data}');
         throw ServerException(
-          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+          message: ErrorMessageModel.fromjson(response?.data).statusMessage,
         );
       }
     } catch (e) {
@@ -1520,7 +1502,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ShowPlanModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1582,7 +1564,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       } else {
         log('Error response: ${response?.data}');
         throw ServerException(
-          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+          message: ErrorMessageModel.fromjson(response?.data).statusMessage,
         );
       }
     } catch (e) {
@@ -1613,16 +1595,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetReportQuestionsModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 
@@ -1639,7 +1615,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return AddWeeklyAppontmentsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1657,16 +1633,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CreateMeetingSessionsModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 
@@ -1680,7 +1650,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetOrderDetailsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1698,7 +1668,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetInstructorsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1715,7 +1685,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramContentModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1764,7 +1734,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       } else {
         log('Error response: ${response?.data}');
         throw ServerException(
-          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+          message: ErrorMessageModel.fromjson(response?.data).statusMessage,
         );
       }
     } catch (e) {
@@ -1786,7 +1756,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CancelSessionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1805,16 +1775,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ChangeSessionDateModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 
@@ -1826,7 +1790,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetCancelSessionReasonModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1845,7 +1809,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetInstructorAvailabilitiesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1867,7 +1831,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ChangeInstructorModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1886,7 +1850,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetRemainingProgramSessionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1907,7 +1871,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetUserSubscriptionDataModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1922,7 +1886,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetChangeInstructorReasonsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -1985,7 +1949,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       } else {
         log('UpdateProfile Error response: ${response?.data}');
         throw ServerException(
-          errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+          message: ErrorMessageModel.fromjson(response?.data).statusMessage,
         );
       }
     } catch (e) {
@@ -2008,7 +1972,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return RemoveAssignedStudentModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2025,7 +1989,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetHomeClosestSessionsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2042,7 +2006,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetHomeCurrentSessionModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2055,7 +2019,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetHomeLibraryModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2072,7 +2036,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetHomeAssignmentsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2087,7 +2051,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetHomeQuizzesModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2102,7 +2066,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetMyChatsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2118,7 +2082,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return UpdateFcmTokenModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2136,7 +2100,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetLatestNotificationModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2153,7 +2117,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ReadNotificationModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2166,7 +2130,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return LogoutModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2181,7 +2145,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return DeleteAccountModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2197,7 +2161,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CheckChatModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2215,7 +2179,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return RequestToFindInstructorModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2228,7 +2192,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return CopounHistoryModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2244,7 +2208,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return RegisterModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2260,16 +2224,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ForgotPasswordModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 
@@ -2286,7 +2244,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ResetPasswordModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2301,7 +2259,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetGeideaDataModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2319,7 +2277,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return AddUserSessionDateAndTimeModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2336,7 +2294,7 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetProgramGroupsModel.fromJson(response?.data);
     } else {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel.fromjson(response?.data),
+        message: ErrorMessageModel.fromjson(response?.data).statusMessage,
       );
     }
   }
@@ -2354,16 +2312,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return ChangeSessionStatusToStartedModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 
@@ -2378,16 +2330,10 @@ class RemoteDataSource extends BaseRemoteDataSource {
       return GetMeetingUrlModel.fromJson(response?.data);
     } else if (response?.statusCode == 422) {
       throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: _extractErrorMessage(response?.data['message']),
-        ),
+        message: _extractErrorMessage(response?.data['message']),
       );
     } else {
-      throw ServerException(
-        errorMessageModel: ErrorMessageModel(
-          statusMessage: "حدث خطأ غير متوقع",
-        ),
-      );
+      throw ServerException(message: "حدث خطأ غير متوقع");
     }
   }
 }

@@ -1,8 +1,6 @@
-import 'package:eazifly_student/core/network/error_message_model.dart';
-
 class ServerException implements Exception {
-  ErrorMessageModel errorMessageModel;
-  ServerException({required this.errorMessageModel});
+  final String message;
+  ServerException({required this.message});
 }
 
 class LocalDbException implements Exception {

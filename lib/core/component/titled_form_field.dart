@@ -16,6 +16,7 @@ class TitledFormFieldItem extends StatelessWidget {
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
   final bool? enabled;
+  final bool? obscureText;
   final Widget? iconWidget;
   final String formfieldHintText;
   final String? formfieldEnText;
@@ -45,6 +46,7 @@ class TitledFormFieldItem extends StatelessWidget {
     this.iconWidget,
     this.maxLines,
     this.isPassword,
+    this.obscureText,
   });
 
   @override
@@ -87,6 +89,7 @@ class TitledFormFieldItem extends StatelessWidget {
           child: CustomTextFormField(
             absorbing: absorbing,
             isSecured: isPassword,
+            obscureText: obscureText,
             keyboardType: keyboardType,
             enabledBorder: enabledBorder,
             focusedBorder: focusedBorder,

@@ -1,11 +1,14 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:eazifly_student/core/component/custom_drop_down.dart';
 import 'package:eazifly_student/core/component/titled_form_field.dart';
 import 'package:eazifly_student/presentation/controller/auth/register/register_cubit.dart';
+import 'package:eazifly_student/presentation/controller/auth/register/register_state.dart';
 import 'package:eazifly_student/presentation/view/subscription_details_view/widgets/imports.dart';
+import 'package:image_picker/image_picker.dart';
 
-import '../../../controller/auth/register/register_state.dart';
+import 'country_codes_list.dart';
 
 class RegisterView extends StatefulWidget {
   const RegisterView({super.key});
@@ -17,10 +20,92 @@ class RegisterView extends StatefulWidget {
 class _RegisterViewState extends State<RegisterView> {
   late RegisterCubit cubit;
 
+  // Profile image state
+  File? _selectedImage;
+  final ImagePicker _imagePicker = ImagePicker();
+
+  // Password visibility state
+  bool _isPasswordVisible = false;
+  bool _isConfirmPasswordVisible = false;
+
+  // Country code dropdown state
+  String _selectedPhoneCountryCode = '+20';
+
+  // WhatsApp phone sync state
+  bool _useSameAsPhone = false;
+
+  // Full country list with flag emoji
+
   @override
   void initState() {
     cubit = context.read<RegisterCubit>();
     super.initState();
+  }
+
+  /// Pick profile image from gallery
+  Future<void> _pickProfileImage() async {
+    try {
+      final pickedFile = await _imagePicker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 512,
+        maxHeight: 512,
+        imageQuality: 85,
+      );
+
+      if (pickedFile != null) {
+        final file = File(pickedFile.path);
+
+        // Validate file type
+        final extension = pickedFile.path.toLowerCase().split('.').last;
+        if (!['jpg', 'jpeg', 'png'].contains(extension)) {
+          if (!mounted) return;
+          delightfulToast(
+            message: 'يرجى اختيار صورة بصيغة jpg أو jpeg أو png فقط',
+            context: context,
+            toastColor: MainColors.onError,
+          );
+          return;
+        }
+
+        // Validate file size (max 2MB)
+        final fileSize = await file.length();
+        if (fileSize > 2 * 1024 * 1024) {
+          if (!mounted) return;
+          delightfulToast(
+            message: 'حجم الصورة يجب ألا يتجاوز 2 ميجابايت',
+            context: context,
+            toastColor: MainColors.onError,
+          );
+          return;
+        }
+
+        setState(() {
+          _selectedImage = file;
+        });
+      }
+    } catch (e) {
+      log('Error picking image: $e');
+      if (!mounted) return;
+      delightfulToast(
+        message: 'حدث خطأ أثناء اختيار الصورة',
+        context: context,
+        toastColor: MainColors.onError,
+      );
+    }
+  }
+
+  void _toggleUseSameAsPhone(bool? value) {
+    setState(() {
+      _useSameAsPhone = value ?? false;
+    });
+    if (value == true) {
+      // Copy phone number including country code to WhatsApp
+      cubit.whatsAppController.text =
+          '${cubit.selectedCountryPhoneCode}${cubit.phoneController.text}';
+      cubit.selectedCountryWhatsappCode = cubit.selectedCountryPhoneCode;
+    } else {
+      cubit.whatsAppController.text = '';
+    }
   }
 
   @override
@@ -32,9 +117,7 @@ class _RegisterViewState extends State<RegisterView> {
         context,
         onLeadinTap: () => Navigator.pop(context),
         mainTitle: lang.createNewAccount,
-        // استخدام النص من ملف الترجمة
         leadingText: lang.back,
-        // استخدام النص من ملف الترجمة
         isCenterTitle: true,
         leadingIcon: Icons.arrow_back_ios,
       ),
@@ -49,60 +132,69 @@ class _RegisterViewState extends State<RegisterView> {
                 children: [
                   24.ph,
 
-                  // صورة البروفايل (اختيارية)
-                  Center(
-                    child: GestureDetector(
-                      onTap: () {
-                        // يمكنك إضافة منطق اختيار الصورة هنا
-                        log("تم النقر على الصورة");
-                      },
-                      child: Container(
-                        width: 100.w,
-                        height: 100.h,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: MainColors.primary,
-                            width: 2.w,
-                          ),
-                          color: Colors.grey.shade100,
-                        ),
-                        child: Icon(
-                          Icons.person_add,
-                          size: 40.sp,
-                          color: MainColors.primary,
-                        ),
-                      ),
-                    ),
-                  ),
+                  // Profile image
+                  // Center(
+                  //   child: GestureDetector(
+                  //     onTap: _pickProfileImage,
+                  //     child: CircleAvatar(
+                  //       radius: 50.r,
+                  //       backgroundColor: MainColors.primary.withValues(
+                  //         alpha: 0.1,
+                  //       ),
+                  //       backgroundImage: _selectedImage != null
+                  //           ? FileImage(_selectedImage!)
+                  //           : null,
+                  //       child: _selectedImage == null
+                  //           ? Icon(
+                  //               Icons.person_add,
+                  //               size: 40.sp,
+                  //               color: MainColors.primary,
+                  //             )
+                  //           : null,
+                  //     ),
+                  //   ),
+                  // ),
 
-                  32.ph,
+                  // 12.ph,
+                  //
+                  // Center(
+                  //   child: Text(
+                  //     lang.profileImageOptional,
+                  //     style: MainTextStyle.regularTextStyle(
+                  //       fontSize: 12,
+                  //       color: MainColors.onSurfaceVariant,
+                  //     ),
+                  //   ),
+                  // ),
+                  // 32.ph,
 
-                  // الاسم الأول
+                  16.ph,
+
+                  // First Name
                   TitledFormFieldItem(
                     maxLines: 1,
                     controller: cubit.firstNameController,
                     validator: (value) =>
                         cubit.validateField(value, lang.firstName),
-                    formfieldHintText: lang.firstNameHint,
+                    formfieldHintText: lang.firstName,
                     titleText: "${lang.firstName} *",
                     iconWidget: 0.ph,
                   ),
                   16.ph,
 
-                  // الاسم الأخير
+                  // Last Name
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.lastName} *",
                     validator: (value) =>
                         cubit.validateField(value, lang.lastName),
-                    formfieldHintText: lang.lastNameHint,
+                    formfieldHintText: lang.lastName,
                     controller: cubit.lastNameController,
                     iconWidget: 0.ph,
                   ),
                   16.ph,
 
-                  // البريد الإلكتروني
+                  // Email
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.email} *",
@@ -115,49 +207,304 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // رقم الهاتف
-                  TitledFormFieldItem(
-                    maxLines: 1,
-                    titleText: "${lang.phoneNumber} *",
-                    controller: cubit.phoneController,
-                    validator: (value) {
-                      if (value != null && value.isNotEmpty) {
-                        if (value.length < 10) {
-                          return lang.invalidPhone;
-                        }
-                      }
-                      return null;
-                    },
-                    formfieldHintText: lang.phoneHint,
-                    iconWidget: 0.ph,
-                    keyboardType: TextInputType.phone,
+
+                  // Phone Number
+                  8.ph,
+                  Row(
+                    children: [
+                      Text(
+                        "${lang.phoneNumber} *",
+                        style: MainTextStyle.boldTextStyle(
+                          fontSize: 14,
+                          color: MainColors.onSecondary,
+                        ),
+                      ),
+                      8.pw,
+                      Container(
+                        height: 26.h,
+                        width: 66.w,
+                        decoration: BoxDecoration(
+                          color: MainColors.surface,
+                          borderRadius: BorderRadius.circular(8.r),
+                        ),
+                        child: Center(
+                          child: Text(
+                            _selectedPhoneCountryCode ,
+                            style: MainTextStyle.boldTextStyle(
+                              fontSize: 11,
+                              color: MainColors.primary,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        flex: 2,
+                        child: DropdownButtonFormField<String>(
+                          initialValue: _selectedPhoneCountryCode,
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: MainColors.inputFill,
+                            enabledBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                width: 1.5.w,
+                                color: MainColors.outline,
+                              ),
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(12.r),
+                                bottomLeft: Radius.circular(12.r),
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderSide: BorderSide(
+                                width: 1.5.w,
+                                color: MainColors.surfaceVariant,
+                              ),
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(12.r),
+                                bottomLeft: Radius.circular(12.r),
+                              ),
+                            ),
+                            border: OutlineInputBorder(
+                              borderSide: BorderSide(width: 1.5.w),
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(12.r),
+                                bottomLeft: Radius.circular(12.r),
+                              ),
+                            ),
+                            contentPadding: EdgeInsets.symmetric(
+                              vertical: 16.h,
+                              horizontal: 8.w,
+                            ),
+                            isDense: true,
+                          ),
+                          style: MainTextStyle.boldTextStyle(
+                            fontSize: 13,
+                            color: MainColors.onPrimary,
+                          ),
+                          icon: Icon(
+                            Icons.keyboard_arrow_down,
+                            color: MainColors.onSurfaceVariant,
+                            size: 20.sp,
+                          ),
+                          items: countryCodes.map((country) {
+                            return DropdownMenuItem<String>(
+                              value: country['code'],
+                              child: Row(
+                                children: [
+                                  Text(
+                                    country['flag']!,
+                                    style: const TextStyle(fontSize: 16),
+                                  ),
+                                  SizedBox(width: 4.w),
+                                  Text(
+                                    country['code']!,
+                                    style: MainTextStyle.boldTextStyle(
+                                      fontSize: 12,
+                                      color: MainColors.onPrimary,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (value) {
+                            setState(() {
+                              _selectedPhoneCountryCode = value!;
+                              cubit.selectedCountryPhoneCode = value;
+                              if (_useSameAsPhone) {
+                                cubit.selectedCountryWhatsappCode = value;
+                              }
+                            });
+                          },
+                        ),
+                      ),
+                      SizedBox(width: 8.w),
+                      Flexible(
+                        flex: 3,
+                        child: CustomTextFormField(
+                          controller: cubit.phoneController,
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return lang.phoneHint;
+                            }
+                            return null;
+                          },
+                          // labelText: _selectedPhoneCountryCode,
+                          // titleText: "${lang.phoneNumber} *",
+                          hintText: lang.phoneHint,
+                          enabled: true,
+                        ),
+                      ),
+                    ],
                   ),
                   16.ph,
 
-                  // رقم واتساب
-                  TitledFormFieldItem(
-                    maxLines: 1,
-                    titleText: "${lang.whatsappNumber} *",
-                    controller: cubit.whatsAppController,
-                    validator: (value) {
-                      if (value != null && value.isNotEmpty) {
-                        if (value.length < 10) {
-                          return lang.invalidWhatsapp;
-                        }
-                      }
-                      return null;
-                    },
-                    formfieldHintText: lang.whatsappHint,
-                    iconWidget: 0.ph,
-                    keyboardType: TextInputType.phone,
-                  ),
-                  16.ph,
+                  // WhatsApp Number
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Checkbox(
+                            value: _useSameAsPhone,
+                            onChanged: _toggleUseSameAsPhone,
+                            activeColor: MainColors.primary,
+                          ),
+                          Text(
+                            lang.useSameAsPhone,
+                            style: MainTextStyle.regularTextStyle(
+                              fontSize: 14,
+                              color: MainColors.onPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (!_useSameAsPhone) ...[
+                        8.ph,
+                        Row(
+                          children: [
+                            Text(
+                              "${lang.whatsappNumber} *",
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 14,
+                                color: MainColors.onSecondary,
+                              ),
+                            ),
+                            8.pw,
+                            Container(
+                              height: 26.h,
+                              width: 66.w,
+                              decoration: BoxDecoration(
+                                color: MainColors.surface,
+                                borderRadius: BorderRadius.circular(8.r),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  cubit.selectedCountryWhatsappCode,
+                                  style: MainTextStyle.boldTextStyle(
+                                    fontSize: 11,
+                                    color: MainColors.primary,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Flexible(
+                            flex: 2,
+                            child: DropdownButtonFormField<String>(
+                              initialValue: cubit.selectedCountryWhatsappCode,
+                              decoration: InputDecoration(
+                                filled: true,
+                                fillColor: MainColors.inputFill,
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    width: 1.5.w,
+                                    color: MainColors.outline,
+                                  ),
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12.r),
+                                    bottomLeft: Radius.circular(12.r),
+                                  ),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    width: 1.5.w,
+                                    color: MainColors.surfaceVariant,
+                                  ),
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12.r),
+                                    bottomLeft: Radius.circular(12.r),
+                                  ),
+                                ),
+                                border: OutlineInputBorder(
+                                  borderSide: BorderSide(width: 1.5.w),
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(12.r),
+                                    bottomLeft: Radius.circular(12.r),
+                                  ),
+                                ),
+                                contentPadding: EdgeInsets.symmetric(
+                                  vertical: 16.h,
+                                  horizontal: 8.w,
+                                ),
+                                isDense: true,
+                              ),
+                              style: MainTextStyle.boldTextStyle(
+                                fontSize: 13,
+                                color: MainColors.onPrimary,
+                              ),
+                              icon: Icon(
+                                Icons.keyboard_arrow_down,
+                                color: MainColors.onSurfaceVariant,
+                                size: 20.sp,
+                              ),
+                              items: countryCodes.map((country) {
+                                return DropdownMenuItem<String>(
+                                  value: country['code'],
+                                  child: Row(
+                                    children: [
+                                      Text(
+                                        country['flag']!,
+                                        style: const TextStyle(fontSize: 16),
+                                      ),
+                                      SizedBox(width: 4.w),
+                                      Text(
+                                        country['code']!,
+                                        style: MainTextStyle.boldTextStyle(
+                                          fontSize: 12,
+                                          color: MainColors.onPrimary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }).toList(),
+                              onChanged: (value) {
+                                setState(() {
+                                  cubit.selectedCountryWhatsappCode = value!;
+                                });
+                              },
+                            ),
+                          ),
+                          SizedBox(width: 8.w),
+                          Flexible(
+                            flex: 3,
+                            child: CustomTextFormField(
+                              controller: cubit.whatsAppController,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return lang.whatsappHint;
+                                }
+                                return null;
+                              },
 
-                  // اسم المستخدم
+                              hintText: lang.whatsappHint,
+                              enabled: !_useSameAsPhone,
+                            ),
+                          ),
+                        ],
+                      ),
+                      ],
+                    ],
+                  ),
+                  if (!_useSameAsPhone) 16.ph,
+
+                  // Username
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.username} *",
-                    formfieldHintText: lang.usernameHint,
+                    formfieldHintText: lang.username,
                     controller: cubit.userNameController,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
@@ -172,7 +519,7 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // النوع
+                  // Gender
                   Text(
                     "${lang.gender} *",
                     style: MainTextStyle.boldTextStyle(
@@ -190,7 +537,6 @@ class _RegisterViewState extends State<RegisterView> {
                         onChanged: (val) {
                           if (val != null) {
                             cubit.changeGender(val);
-                            log("Selected gender: $val");
                           }
                         },
                         hintText: lang.chooseGender,
@@ -215,35 +561,65 @@ class _RegisterViewState extends State<RegisterView> {
                   ),
                   16.ph,
 
-                  // كلمة المرور
+                  // Password
                   TitledFormFieldItem(
                     titleText: "${lang.password} *",
-                    formfieldHintText: lang.passwordHint,
+                    formfieldHintText: lang.password,
                     controller: cubit.passwordController,
                     validator: (value) => cubit.validatePassword(value),
                     iconWidget: 0.ph,
                     maxLines: 1,
                     isPassword: true,
+                    obscureText: _isPasswordVisible,
+                    suffIcon: IconButton(
+                      icon: Icon(
+                        _isPasswordVisible
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: MainColors.onSurfaceVariant,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isPasswordVisible = !_isPasswordVisible;
+                        });
+                      },
+                    ),
                   ),
                   16.ph,
 
-                  // تأكيد كلمة المرور
+                  // Confirm Password
                   TitledFormFieldItem(
                     maxLines: 1,
                     titleText: "${lang.confirmPassword} *",
-                    formfieldHintText: lang.passwordHint,
+                    formfieldHintText: lang.confirmPassword,
                     controller: cubit.passwordConfirmationController,
                     validator: (value) =>
                         cubit.validatePasswordConfirmation(value),
                     iconWidget: 0.ph,
                     isPassword: true,
+                    obscureText: _isConfirmPasswordVisible,
+                    suffIcon: IconButton(
+                      icon: Icon(
+                        _isConfirmPasswordVisible
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: MainColors.onSurfaceVariant,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isConfirmPasswordVisible =
+                              !_isConfirmPasswordVisible;
+                        });
+                      },
+                    ),
                   ),
                   16.ph,
+
+                  // Actions
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.w),
                     child: Column(
                       children: [
-                        // زر التسجيل
                         BlocBuilder<RegisterCubit, RegisterState>(
                           buildWhen: (previous, current) =>
                               current is RegisterLoadingState ||
@@ -255,11 +631,11 @@ class _RegisterViewState extends State<RegisterView> {
                               onPressed: cubit.registerLoader
                                   ? () {}
                                   : () {
-                                      // إخفاء لوحة المفاتيح
                                       FocusScope.of(context).unfocus();
-
-                                      // بدء عملية التسجيل
-                                      cubit.register(context);
+                                      cubit.register(
+                                        context,
+                                        profileImage: _selectedImage,
+                                      );
                                     },
                               color: MainColors.primary,
                               radius: 16.r,
@@ -280,7 +656,6 @@ class _RegisterViewState extends State<RegisterView> {
                         ),
                         16.ph,
 
-                        // زر التسجيل مع إعادة المحاولة (للحالات الخاصة)
                         BlocBuilder<RegisterCubit, RegisterState>(
                           buildWhen: (previous, current) =>
                               current is RegisterFailedState,
@@ -337,7 +712,6 @@ class _RegisterViewState extends State<RegisterView> {
                           },
                         ),
 
-                        // رابط تسجيل الدخول
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -373,8 +747,6 @@ class _RegisterViewState extends State<RegisterView> {
               ),
             ),
           ),
-
-          // أزرار التحكم
         ],
       ),
     );

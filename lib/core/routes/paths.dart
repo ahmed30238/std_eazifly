@@ -16,7 +16,6 @@ class RoutePaths {
   static const forgotPasswordView = "forgotPasswordView";
   static const resetPasswordView = "resetPasswordView";
   static const updateChildProfile = "updateChildProfile";
-  // static const allPossibleFavItems = "allPossibleFavItems";
   static const confirmPaymentView = "confirmPaymentView";
   static const libraryconfirmPaymentView = "libraryconfirmPaymentView";
   static const viewAllNextSessions = "viewAllNextSessions";

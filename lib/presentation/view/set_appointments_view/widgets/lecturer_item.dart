@@ -34,9 +34,11 @@ class LecturerItem extends StatelessWidget {
       child: Row(
         children: [
           AvatarImage(shape: BoxShape.circle, imageUrl: image),
-          Text(
-            instructorName,
-            style: MainTextStyle.boldTextStyle(fontSize: 14),
+          Expanded(
+            child: Text(
+              instructorName,
+              style: MainTextStyle.boldTextStyle(fontSize: 14),
+            ),
           ),
         ],
       ),

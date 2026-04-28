@@ -19,6 +19,8 @@ class _AddNewStudentDataViewState extends State<AddNewStudentDataView>
   @override
   void initState() {
     AddNewStudentDataToProgramCubit.get(context).initTabBarController(this);
+    AddNewStudentDataToProgramCubit.get(context).fillIsAssignToProgram(false);
+
     super.initState();
   }
 
@@ -146,14 +148,6 @@ class _AddNewStudentDataViewState extends State<AddNewStudentDataView>
                   TitledFormFieldItem(
                     validator: customValidation,
                     iconWidget: 0.ph,
-                    maxLines: 4,
-                    titleText: "ملاحظات",
-                    formfieldHintText: "formfieldHintText",
-                  ),
-                  16.ph,
-                  TitledFormFieldItem(
-                    validator: customValidation,
-                    iconWidget: 0.ph,
                     titleText: "أنشأ بريد إلكتروني",
                     keyboardType: TextInputType.emailAddress,
                     formfieldHintText: "email",
@@ -173,7 +167,7 @@ class _AddNewStudentDataViewState extends State<AddNewStudentDataView>
                             vertical: 12.h,
                           ),
                           child: InkWell(
-                            onTap: () => cubit.changeConfirmPassisiblity(),
+                            onTap: () => cubit.changeCreatePassVisibility(),
                             child: Icon(
                               cubit.confirmPassVisible
                                   ? Icons.visibility
@@ -223,6 +217,7 @@ class _AddNewStudentDataViewState extends State<AddNewStudentDataView>
                       );
                     },
                   ),
+                  16.ph,
                 ],
               ),
             ),

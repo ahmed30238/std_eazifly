@@ -49,6 +49,8 @@ class CreateMeetingSessionsLoadingState extends GroupPackageManagementState {}
 
 class CreateMeetingSessionsSuccessState extends GroupPackageManagementState {}
 
+class ResetFormState extends GroupPackageManagementState {}
+
 class CreateMeetingSessionsErrorState extends GroupPackageManagementState {
   final String message;
 

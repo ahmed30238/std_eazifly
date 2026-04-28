@@ -210,22 +210,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emailHint => 'example@email.com';
 
   @override
+  String get countryCode => 'Country Code';
+
+  @override
+  String get selectCountry => 'Select Country';
+
+  @override
   String get phoneNumber => 'Phone Number';
 
   @override
-  String get phoneHint => 'e.g. 0123456789';
+  String get phoneHint => 'Enter phone number';
 
   @override
-  String get invalidPhone => 'Invalid phone number';
+  String get invalidPhone => 'Please enter a valid phone number';
 
   @override
   String get whatsappNumber => 'WhatsApp Number';
 
   @override
-  String get whatsappHint => 'e.g. 0123456789';
+  String get whatsappHint => 'Enter WhatsApp number';
 
   @override
-  String get invalidWhatsapp => 'Invalid WhatsApp number';
+  String get invalidWhatsapp => 'Please enter a valid WhatsApp number';
+
+  @override
+  String get useSameAsPhone => 'Use same as phone number';
+
+  @override
+  String get selectPhoneCode => '+1';
+
+  @override
+  String get selectWhatsappCode => '+1';
 
   @override
   String get username => 'Username';

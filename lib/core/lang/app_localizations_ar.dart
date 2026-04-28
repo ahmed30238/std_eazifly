@@ -210,22 +210,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get emailHint => 'example@email.com';
 
   @override
+  String get countryCode => 'الرمز الدولي';
+
+  @override
+  String get selectCountry => 'اختر الدولة';
+
+  @override
   String get phoneNumber => 'رقم الهاتف';
 
   @override
-  String get phoneHint => '01012345678';
+  String get phoneHint => 'أدخل رقم الهاتف';
 
   @override
-  String get invalidPhone => 'رقم الهاتف غير صحيح';
+  String get invalidPhone => 'يرجى إدخال رقم هاتف صالح';
 
   @override
   String get whatsappNumber => 'رقم واتساب';
 
   @override
-  String get whatsappHint => '01012345678';
+  String get whatsappHint => 'أدخل رقم واتساب';
 
   @override
-  String get invalidWhatsapp => 'رقم واتساب غير صحيح';
+  String get invalidWhatsapp => 'يرجى إدخال رقم واتساب صالح';
+
+  @override
+  String get useSameAsPhone => 'نفس رقم الهاتف';
+
+  @override
+  String get selectPhoneCode => '+20';
+
+  @override
+  String get selectWhatsappCode => '+20';
 
   @override
   String get username => 'اسم المستخدم';

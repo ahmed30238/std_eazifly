@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:developer';
 
 import 'package:eazifly_student/core/enums/storage_enum.dart';
@@ -18,23 +19,25 @@ import 'package:get_storage/get_storage.dart';
 // في NotificationConstants - ضيف الـ types الجديدة
 class NotificationConstants {
   static const String highImportanceChannelId = 'high_importance_channel';
-  static const String highImportanceChannelName = 'High Importance Notifications';
+  static const String highImportanceChannelName =
+      'High Importance Notifications';
   static const String highImportanceChannelDescription =
       'This channel is used for important notifications.';
   static const String androidIcon = '@mipmap/ic_launcher';
 
   // Notification Types
   static const String chatNotificationType = 'chat';
-  static const String reportNotificationType = 'report';
-  static const String sessionNotificationType = 'session';      // ← جديد
-  static const String lectureNotificationType = 'lecture';      // ← جديد
-  static const String generalNotificationType = 'general';      // ← جديد
+  static const String reportNotificationType = 'session_report';
+  static const String sessionReminderType = 'session_reminder';
+  static const String sessionRescheduledType = 'session_rescheduled';
+  static const String generalNotificationType = 'general';
 
   // Data Keys
   static const String chatIdKey = 'chat_id';
-  static const String typeKey = 'type';
-  static const String sessionIdKey = 'session_id';             // ← جديد
-  static const String lectureIdKey = 'lecture_id';             // ← جديد
+  static const String typeKey = 'notification_type';
+  static const String sessionIdKey = 'session_id';
+  static const String programIdKey = 'program_id';
+  static const String reportIdKey = 'report_id';
 }
 
 @pragma('vm:entry-point')
@@ -179,9 +182,8 @@ class NotificationService {
 
   /// Handle messages when app is opened from background
   void _handleBackgroundMessage(RemoteMessage message) {
-    if (_isChatNotification(message)) {
-      _navigateToChatScreen(message);
-    }
+    _logNotificationData(message);
+    _handleNotificationNavigation(message.data);
   }
 
   // Private helper methods
@@ -223,7 +225,17 @@ class NotificationService {
 
     await _localNotifications.initialize(
       initializationSettings,
-      onDidReceiveNotificationResponse: (details) {},
+      onDidReceiveNotificationResponse: (details) async {
+        log('Local notification clicked: ${details.payload}');
+        if (details.payload != null && details.payload!.isNotEmpty) {
+          try {
+            final data = jsonDecode(details.payload!) as Map<String, dynamic>;
+            _handleNotificationNavigation(data);
+          } catch (e) {
+            log('Failed to parse notification payload: $e');
+          }
+        }
+      },
     );
   }
 
@@ -245,7 +257,7 @@ class NotificationService {
       notification.title,
       notification.body,
       _buildNotificationDetails(),
-      payload: message.data.toString(),
+      payload: jsonEncode(message.data),
     );
   }
 
@@ -285,7 +297,83 @@ class NotificationService {
   Future<void> _handleInitialMessage() async {
     final initialMessage = await _messaging.getInitialMessage();
     if (initialMessage != null) {
-      _handleBackgroundMessage(initialMessage);
+      _logNotificationData(initialMessage);
+      _handleNotificationNavigation(initialMessage.data);
+    }
+  }
+
+  /// Unified notification navigation handler for all notification types
+  /// Handles navigation based on notification type and prevents duplicate navigation
+  void _handleNotificationNavigation(Map<String, dynamic> data) {
+    final String? type = data[NotificationConstants.typeKey] as String?;
+    log('Handling notification navigation for type: $type');
+
+    if (type == null) {
+      log('Notification type is null, cannot navigate');
+      return;
+    }
+
+    try {
+      switch (type) {
+        case NotificationConstants.chatNotificationType:
+          {
+            final chatId = data[NotificationConstants.chatIdKey]?.toString();
+            if (chatId == null || chatId.isEmpty) {
+              log('Chat ID is missing or empty');
+              return;
+            }
+            log('Navigating to chat screen with chat_id: $chatId');
+            navKey.currentState?.pushNamed(
+              RoutePaths.dmViewPath,
+              arguments: {NotificationConstants.chatIdKey: chatId},
+            );
+          }
+          break;
+
+        case NotificationConstants.sessionReminderType:
+        case NotificationConstants.sessionRescheduledType:
+          {
+            final entityId = data[NotificationConstants.programIdKey]
+                ?.toString();
+            if (entityId == null || entityId.isEmpty) {
+              log('Entity ID is missing or empty');
+              return;
+            }
+            log('Navigating to lecture screen with entity_id: $entityId');
+            navKey.currentState?.pushNamed(
+              RoutePaths.lectureView,
+              arguments: {'programId': entityId},
+            );
+          }
+          break;
+
+        case NotificationConstants.reportNotificationType:
+          {
+            final entityId = data[NotificationConstants.reportIdKey]
+                ?.toString();
+            if (entityId == null || entityId.isEmpty) {
+              log('Report entity ID is missing or empty');
+              return;
+            }
+            log('Navigating to report screen with entity_id: $entityId');
+            navKey.currentState?.pushNamed(
+              RoutePaths.lectureReportView,
+              arguments: {'report_id': entityId},
+            );
+          }
+          break;
+
+        case NotificationConstants.generalNotificationType:
+          log('General notification - no navigation needed');
+          break;
+
+        default:
+          log('Unknown notification type: $type - no navigation needed');
+          break;
+      }
+    } catch (e, stack) {
+      log('Error during notification navigation: $e');
+      log('Stack trace: $stack');
     }
   }
 

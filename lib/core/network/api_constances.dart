@@ -1,7 +1,7 @@
 class ApiConstance {
   ApiConstance._();
   static const String apiUrl = "$baseUrl/user/";
-  static const String baseUrl = "https://hudaelnas.eazifly.com/api";
+  static const String baseUrl = "https://api.hodaelnas.online/api";
   // https://api.hodaelnas.online
   // https://hudaelnas.eazifly.com
 }

@@ -500,6 +500,18 @@ abstract class AppLocalizations {
   /// **'example@email.com'**
   String get emailHint;
 
+  /// No description provided for @countryCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Country Code'**
+  String get countryCode;
+
+  /// No description provided for @selectCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Country'**
+  String get selectCountry;
+
   /// No description provided for @phoneNumber.
   ///
   /// In en, this message translates to:
@@ -509,13 +521,13 @@ abstract class AppLocalizations {
   /// No description provided for @phoneHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. 0123456789'**
+  /// **'Enter phone number'**
   String get phoneHint;
 
   /// No description provided for @invalidPhone.
   ///
   /// In en, this message translates to:
-  /// **'Invalid phone number'**
+  /// **'Please enter a valid phone number'**
   String get invalidPhone;
 
   /// No description provided for @whatsappNumber.
@@ -527,14 +539,32 @@ abstract class AppLocalizations {
   /// No description provided for @whatsappHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. 0123456789'**
+  /// **'Enter WhatsApp number'**
   String get whatsappHint;
 
   /// No description provided for @invalidWhatsapp.
   ///
   /// In en, this message translates to:
-  /// **'Invalid WhatsApp number'**
+  /// **'Please enter a valid WhatsApp number'**
   String get invalidWhatsapp;
+
+  /// No description provided for @useSameAsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Use same as phone number'**
+  String get useSameAsPhone;
+
+  /// No description provided for @selectPhoneCode.
+  ///
+  /// In en, this message translates to:
+  /// **'+1'**
+  String get selectPhoneCode;
+
+  /// No description provided for @selectWhatsappCode.
+  ///
+  /// In en, this message translates to:
+  /// **'+1'**
+  String get selectWhatsappCode;
 
   /// No description provided for @username.
   ///

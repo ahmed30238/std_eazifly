@@ -57,7 +57,7 @@ import 'package:eazifly_student/presentation/view/layout/my_account/student_mana
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/complete_payment_process_view/complete_payment_process_view.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/confirm_payment_view/confirm_payment_view.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/general_complete_payment_process_view/general_complete_payment_process_view.dart';
-import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/general_confirm_payment_view%20copy/general_confirm_payment_view.dart';
+import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/general_confirm_payment_view copy/general_confirm_payment_view.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/subscription_management_view.dart';
 import 'package:eazifly_student/presentation/view/layout/my_account/subscriptions_management_view/subscription_package_details/subscription_package_details.dart';
 import 'package:eazifly_student/presentation/view/layout/my_programs/program_goals_view/program_goals_view.dart';

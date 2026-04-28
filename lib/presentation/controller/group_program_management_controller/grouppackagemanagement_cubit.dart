@@ -236,8 +236,8 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
   List<String> selectedTimes = [];
 
   void initializeSessionTimes(int numberOfSessions) {
-    selectedTimesOfDay = List.filled(numberOfSessions, null);
-    selectedTimes = List.filled(numberOfSessions, "24 ساعة");
+    selectedTimesOfDay = List<TimeOfDay?>.filled(numberOfSessions, null, growable: true);
+    selectedTimes = List.filled(numberOfSessions, "24 ساعة", growable: true);
   }
 
   void checkAndCallAddWeeklyAppointments(
@@ -786,13 +786,16 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
             "Warning: isDoneAdded.length (${isDoneAdded.length}) < selectedStudentIndex ($selectedStudentIndex)",
           );
         }
-        incrementSelectedStudentIndex(context);
         createMeetingSessionsLoader = false;
         emit(CreateMeetingSessionsSuccessState());
+
+        // Reset form after successful submission
+        _resetFormFields();
+
+        // Move to next student or finish
+        incrementSelectedStudentIndex(context);
       },
     );
-
-    createMeetingSessionsLoader = false;
   }
 
   bool getInstructorsLoader = false;
@@ -857,8 +860,8 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
   List<String> selectedFromTimesDisplay = [];
 
   void initializeFromTimes(int numberOfSessions) {
-    selectedFromTimes = List.filled(numberOfSessions, null);
-    selectedFromTimesDisplay = List.filled(numberOfSessions, "24 ساعة");
+    selectedFromTimes = List<TimeOfDay?>.filled(numberOfSessions, null, growable: true);
+    selectedFromTimesDisplay = List.filled(numberOfSessions, "24 ساعة", growable: true);
   }
 
   Future<void> showFromTimePickerDialog(
@@ -912,27 +915,44 @@ class GroupPackageManagementCubit extends Cubit<GroupPackageManagementState> {
     }
     return '';
   }
-
-  void clearData() {
+  void _resetFormFields() {
+    // Clear text controllers (these methods work fine)
     for (var c in hoursControllers) {
-      if (c.text.isNotEmpty) c.clear();
+      c.clear();
     }
     for (var c in fromControllers) {
-      if (c.text.isNotEmpty) c.clear();
+      c.clear();
     }
     for (var c in toControllers) {
-      if (c.text.isNotEmpty) c.clear();
+      c.clear();
     }
     for (var c in dayController) {
-      if (c.text.isNotEmpty) c.clear();
+      c.clear();
     }
     for (var c in specifyAllDayController) {
-      if (c.text.isNotEmpty) c.clear();
+      c.clear();
     }
-    if (selectedFromTimes.isNotEmpty) selectedFromTimes.clear();
-    if (selectedFromTimesDisplay.isNotEmpty) selectedFromTimesDisplay.clear();
-    if (selectedToTimes.isNotEmpty) selectedToTimes.clear();
-    if (selectedToTimesDisplay.isNotEmpty) selectedToTimesDisplay.clear();
+
+    // Reset time lists - reassign to new empty growable lists
+    selectedTimesOfDay = List<TimeOfDay?>.filled(dayController.length, null, growable: true);
+    selectedTimes = List.filled(dayController.length, "24 ساعة", growable: true);
+    selectedFromTimes = List<TimeOfDay?>.filled(specifyAllDayController.length, null, growable: true);
+    selectedFromTimesDisplay = List.filled(specifyAllDayController.length, "24 ساعة", growable: true);
+    selectedToTimes = List<TimeOfDay?>.filled(specifyAllDayController.length, null, growable: true);
+    selectedToTimesDisplay = List.filled(specifyAllDayController.length, "24 ساعة", growable: true);
+
+    // Reset UI state
+    selectedLecturerIndex = 0;
+    tapbarIndex = 0;
+
+    // Reset tab controllers to first tab
+    controller?.animateTo(0);
+    fixedDateController?.animateTo(0);
+
+    // Clear specified dates
+    specifiedDates = [];
+
+    emit(ResetFormState());
   }
 
   @override

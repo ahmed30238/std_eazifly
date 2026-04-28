@@ -28,6 +28,7 @@ class CustomTextFormField extends StatelessWidget {
   final IconData? suffixIcon;
   final TextEditingController? controller;
   final bool? isSecured;
+  final bool? obscureText;
   final InputBorder? border;
   final InputBorder? enabledBorder;
   final InputBorder? focusedBorder;
@@ -58,6 +59,7 @@ class CustomTextFormField extends StatelessWidget {
     this.minLines,
     this.borderColor,
     this.isSecured,
+    this.obscureText,
     this.suffixIconWidget,
     this.prefixIconWidget,
     this.enabled,
@@ -81,7 +83,7 @@ class CustomTextFormField extends StatelessWidget {
         maxLines: maxLines,
         minLines: minLines,
         validator: validator,
-        obscureText: isSecured ?? false,
+        obscureText: obscureText ?? (isSecured ?? false),
         controller: controller,
         keyboardType: keyboardType,
         decoration: InputDecoration(

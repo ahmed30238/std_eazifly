@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:io';
 
+import 'package:eazifly_student/core/exceptions/exceptions.dart';
 import 'package:eazifly_student/domain/entities/auth/register_entities.dart';
 import 'package:eazifly_student/domain/use_cases/register_usecase.dart';
 import 'package:eazifly_student/presentation/controller/auth/register/register_state.dart';
@@ -26,21 +28,35 @@ class RegisterCubit extends Cubit<RegisterState> {
   final TextEditingController passwordConfirmationController =
       TextEditingController();
 
-  // متغير الجنس
-  String selectedGender = "female"; // القيمة الافتراضية
+   // متغير الجنس
+   String selectedGender = "female"; // القيمة الافتراضية
 
-  // Form Key للتحقق من صحة البيانات
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+   // Phone country codes
+   String selectedCountryPhoneCode = "+20";
+   String selectedCountryWhatsappCode = "+20";
+
+   // Form Key للتحقق من صحة البيانات
+   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   RegisterEntity? registerEntity;
   RegisterUsecase registerUsecase;
   bool registerLoader = false;
 
-  /// دالة تغيير الجنس
-  void changeGender(String gender) {
-    selectedGender = gender;
-    emit(GenderChangedState(selectedGender));
-  }
+   /// دالة تغيير الجنس
+   void changeGender(String gender) {
+     selectedGender = gender;
+     emit(GenderChangedState(selectedGender));
+   }
+
+   /// Set phone country code
+   void setCountryPhoneCode(String isoCode, String countryCode) {
+     selectedCountryPhoneCode = '+$countryCode';
+   }
+
+   /// Set whatsapp country code
+   void setCountryWhatsappCode(String isoCode, String countryCode) {
+     selectedCountryWhatsappCode = '+$countryCode';
+   }
 
   /// دالة التحقق من تطابق كلمة المرور
   bool validatePasswordMatch() {
@@ -108,8 +124,8 @@ class RegisterCubit extends Cubit<RegisterState> {
   //   );
   // }
 
-  /// دالة التسجيل الرئيسية
-  Future<void> register(BuildContext context) async {
+   /// دالة التسجيل الرئيسية
+   Future<void> register(BuildContext context, {File? profileImage}) async {
     try {
       registerLoader = true;
       emit(RegisterLoadingState());
@@ -136,29 +152,26 @@ class RegisterCubit extends Cubit<RegisterState> {
       log("📤 بدء عملية التسجيل...");
 
       // إنشاء بيانات التسجيل
-      // final registrationData = createRegistrationData();
-
-      // طباعة البيانات للفحص (في وضع التطوير فقط)
-      // log("📄 بيانات التسجيل: ${registrationData.toJsonFiltered()}");
+      final registrationData = RegisterToJson(
+        firstName: firstNameController.text.trim(),
+        lastName: lastNameController.text.trim(),
+        email: emailController.text.trim(),
+        phone: phoneController.text.trim().isEmpty
+            ? null
+            : '$selectedCountryPhoneCode${phoneController.text.trim()}',
+        whatsApp: whatsAppController.text.trim().isEmpty
+            ? null
+            : '$selectedCountryWhatsappCode${whatsAppController.text.trim()}',
+        gender: selectedGender,
+        password: passwordController.text,
+        userName: userNameController.text.trim(),
+        passwordConfirmation: passwordConfirmationController.text,
+      );
 
       // استدعاء Use Case
       final data = await registerUsecase.call(
         parameter: RegisterParameters(
-          data: RegisterToJson(
-            firstName: firstNameController.text.trim(),
-            lastName: lastNameController.text.trim(),
-            email: emailController.text.trim(),
-            phone: phoneController.text.trim().isEmpty
-                ? null
-                : phoneController.text.trim(),
-            whatsApp: whatsAppController.text.trim().isEmpty
-                ? null
-                : whatsAppController.text.trim(),
-            gender: selectedGender,
-            password: passwordController.text,
-            userName: userNameController.text.trim(),
-            passwordConfirmation: passwordConfirmationController.text,
-          ),
+          data: registrationData,
         ),
       );
 
@@ -260,13 +273,23 @@ class RegisterCubit extends Cubit<RegisterState> {
       // معالجة الأخطاء غير المتوقعة
       log("💥 خطأ غير متوقع في التسجيل: $e");
       registerLoader = false;
-      emit(RegisterFailedState("حدث خطأ غير متوقع: ${e.toString()}"));
-      if (!context.mounted) return;
-      delightfulToast(
-        message: "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى",
-        context: context,
-        toastColor: MainColors.onError,
-      );
+      if (e is ServerException) {
+        emit(RegisterFailedState(e.message));
+        if (!context.mounted) return;
+        delightfulToast(
+          message: e.message,
+          context: context,
+          toastColor: MainColors.onError,
+        );
+      } else {
+        emit(RegisterFailedState("حدث خطأ غير متوقع"));
+        if (!context.mounted) return;
+        delightfulToast(
+          message: "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى",
+          context: context,
+          toastColor: MainColors.onError,
+        );
+      }
     }
   }
 

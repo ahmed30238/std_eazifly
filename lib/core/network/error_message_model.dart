@@ -30,7 +30,25 @@ class ErrorMessageModel {
 
       // الرسالة نفسها عبارة عن ماب فيها تفاصيل
       if (message is Map<String, dynamic>) {
-        return _extractMessage(message); // recursive
+        // Handle validation errors: {"email": ["The email has already been used."], ...}
+        // Join all error messages with newlines
+        List<String> allErrors = [];
+        message.forEach((key, value) {
+          if (value is List) {
+            for (var item in value) {
+              if (item is String) {
+                allErrors.add(item);
+              }
+            }
+          } else if (value is String) {
+            allErrors.add(value);
+          }
+        });
+        if (allErrors.isNotEmpty) {
+          return allErrors.join('\n');
+        }
+        // If no errors found, recursively try nested message
+        return _extractMessage(message);
       }
     }
 
